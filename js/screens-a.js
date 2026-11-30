@@ -7,30 +7,43 @@ const vcard = (v, full) => `<button class="vcard ${full ? 'full' : ''}" data-go=
 
 /* ---------------------------- Splash / onboarding ---------------------------- */
 R('/splash', () => ({
-  cls: 'splash', html: `<h1>Indian Commoner</h1><p>Community Forum</p>
+  cls: 'splash', html: `<div class="sp-rings"><i></i><i></i><i></i></div>
+    <div class="sp-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="23" cy="26" r="16" fill="#e8f5f1" fill-opacity=".92"/><circle cx="41" cy="26" r="16" fill="#e3d98f" fill-opacity=".9"/><circle cx="32" cy="42" r="16" fill="#5fc4b6" fill-opacity=".92"/><circle cx="32" cy="34" r="6" fill="#fff"/></svg></div>
+    <h1>Indian <em>Commoner</em></h1><p>Community Forum</p>
+    <div class="sp-tag">Security · Sustainability · Sovereignty</div>
+    <div class="sp-load"><i></i><i></i><i></i></div>
     <div class="by">A forum by<div class="lg"><img src="assets/img/cense-logo.png" alt="CenSE"><img src="assets/img/fes-logo.svg" alt="FES"></div></div>`,
-  mount() { if (!EMBED) setTimeout(() => { if (location.hash.startsWith('#/splash')) replace(S.onboarded ? '/home' : '/onboarding'); }, 1900); }
+  mount() { if (!EMBED) setTimeout(() => { if (location.hash.startsWith('#/splash')) replace(S.onboarded ? '/home' : '/onboarding'); }, 2400); }
 }));
 
+const onbMap = () => {
+  const X = lng => 14 + (lng - 68) / 30 * 232, Y = lat => 12 + (37.5 - lat) / 31.5 * 262;
+  const poly = INDIA_OUTLINE.map(([la, ln]) => X(ln).toFixed(1) + ',' + Y(la).toFixed(1)).join(' ');
+  const pins = STATES.slice(0, 9).map(st => { const x = X(st.lng), y = Y(st.lat), r = 9 + Math.sqrt(st.c) * 1.9; return `<g><circle cx="${x}" cy="${y}" r="${r + 4}" fill="#01796f" fill-opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}" fill="${st.c > 9 ? '#015c54' : '#2a9d8f'}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="${r > 14 ? 12 : 10}" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">${st.c}</text></g>`; }).join('');
+  return `<svg viewBox="0 0 260 290" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><polygon points="${poly}" fill="#fff" stroke="#9fcfc4" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 18px 24px rgba(111,102,32,.28))"/>${pins}</svg>`;
+};
 const ONB = [
-  { bg: '#e6f3f1', h: 'Talk about the commons, in your language', p: 'Ask a question, share what you saw in the field, or describe a problem in your village — type, speak or attach photos.',
-    art: `<img src="assets/img/type-forest.jpg" style="position:absolute;inset:34px 46px;border-radius:50%;width:calc(100% - 92px);height:calc(100% - 68px);object-fit:cover;box-shadow:0 20px 40px -18px rgba(1,92,84,.6)" alt="">
-      <div class="card" style="position:absolute;left:-6px;top:20px;padding:10px 14px;border-radius:20px 20px 20px 6px;font:800 14px var(--serif)">नमस्ते 🙏</div>
-      <div class="card" style="position:absolute;right:-10px;top:112px;padding:10px 14px;border-radius:20px 20px 6px 20px;font:800 13px var(--serif);background:var(--green);color:#fff;max-width:180px">Our pond is drying up — what can we do?</div>
-      <div class="card" style="position:absolute;left:8px;bottom:24px;padding:10px 14px;border-radius:20px 20px 20px 6px;font:800 13px var(--serif);display:flex;gap:8px;align-items:center;color:var(--green-d)">${I('mic')} Speak · ${I('camera')} Photo</div>` },
-  { bg: '#f6f3e1', h: 'Explore conversations by place', p: 'See where commoners are talking — from Andhra Pradesh to Meghalaya — and open any state to read its discussions.',
-    art: `<img src="assets/img/type-pasture.jpg" style="position:absolute;inset:34px 46px;border-radius:50%;width:calc(100% - 92px);height:calc(100% - 68px);object-fit:cover;box-shadow:0 20px 40px -18px rgba(111,102,32,.55)" alt="">
-      ${[['Andhra Pradesh · 22', 150, 214], ['Jharkhand · 11', 168, 62], ['Rajasthan · 7', 22, 96]].map(([t, x, y]) => `<div class="card" style="position:absolute;left:${x}px;top:${y}px;padding:7px 12px;border-radius:999px;font:800 12px var(--serif);display:flex;gap:6px;align-items:center">${I('map-pin')}${t}</div>`).join('')}` },
-  { bg: '#e8f0fa', h: 'Learn from a curated library', p: 'Videos, podcasts, webinars, news and 30+ laws and regulations on commons — each tagged to the eight forum themes.',
-    art: `<div style="position:absolute;inset:20px 10px;display:grid;gap:12px;align-content:center">
-      <div class="card" style="overflow:hidden;display:flex;gap:12px;align-items:center;padding:10px"><img src="${yt('XDSs1PeAaRc')}" style="width:96px;height:60px;object-fit:cover;border-radius:10px" alt=""><b style="font:800 13px var(--serif)">Safeguarding the Global Commons</b></div>
-      <div class="card" style="padding:14px;display:flex;gap:12px;align-items:center"><span class="lic" style="width:40px;height:40px;border-radius:14px;background:var(--green-soft);color:var(--green);display:grid;place-items:center">${I('podcast')}</span><b style="font:800 13px var(--serif)">Commoning #8: Water Commons</b></div>
-      <div class="card" style="padding:14px;display:flex;gap:12px;align-items:center"><span style="width:40px;height:40px;border-radius:14px;background:var(--gold-soft);color:var(--gold-d);display:grid;place-items:center">${I('scale')}</span><b style="font:800 13px var(--serif)">Rajasthan Panchayati Raj Act, 1994</b></div></div>` }
+  { bg: 'linear-gradient(180deg,#f8f9f4 0%,#d9efeb 38%,#f2f8f4 100%)', h: 'Talk about the <em>commons</em>, in your language', p: 'Ask a question, share what you saw in the field, or describe a problem in your village — type, speak or attach photos.',
+    art: () => `<div class="oc-chat">
+        <div class="och"><span class="oa">${I('sparkles')}</span><div><b>Chat with us</b><small><i></i> Replies in your language</small></div></div>
+        <div class="ocb me">Our pond is drying up — what can we do?</div>
+        <div class="ocb bot">Note the water level weekly and share it at the gram sabha.</div>
+        <div class="oci"><span>Type, speak or add a photo…</span><i>${I('mic')}</i><i>${I('camera')}</i></div></div>
+      <div class="oc-float" style="left:-14px;top:2px">नमस्ते 🙏</div>
+      <div class="oc-float" style="right:-8px;bottom:0;font-size:12px;gap:8px"><b>हिन्दी</b><b>ಕನ್ನಡ</b><b>తెలుగు</b></div>` },
+  { bg: 'linear-gradient(180deg,#f8f9f4 0%,#f5efcf 38%,#faf8ec 100%)', h: 'Explore conversations <em>by place</em>', p: 'See where commoners are talking — from Andhra Pradesh to Meghalaya — and open any state to read its discussions.',
+    art: () => `${onbMap()}<div class="oc-float" style="left:-16px;top:10px;font-size:12.5px">${I('map-pin')} <span>17 states</span></div><div class="oc-float" style="right:-14px;bottom:18px;font-size:12.5px">${I('messages-square')} <span>73 discussions</span></div>` },
+  { bg: 'linear-gradient(180deg,#f8f9f4 0%,#dde9f7 38%,#f3f7fb 100%)', h: 'Learn from a <em>curated library</em>', p: 'Videos, podcasts, webinars, news and 30+ laws and regulations on commons — each tagged to the eight forum themes.',
+    art: () => `<div class="ol-stack">
+      <div class="olc"><img src="${yt('XDSs1PeAaRc')}" alt=""><div><span class="olk">${I('circle-play')} Video</span><b>Safeguarding the Global Commons</b></div></div>
+      <div class="olc"><span class="oli" style="background:#e6f3f1;color:#015c54">${I('podcast')}</span><div><span class="olk">${I('podcast')} Podcast</span><b>Commoning #8: Water Commons</b></div></div>
+      <div class="olc"><span class="oli" style="background:#f6f3e1;color:#8a7a2a">${I('scale')}</span><div><span class="olk">${I('scale')} Law</span><b>Rajasthan Panchayati Raj Act, 1994</b></div></div></div>
+      <div class="oc-float" style="right:-10px;top:6px;font-size:12.5px">${I('library-big')} <span>30+ laws</span></div>` }
 ];
 R('/onboarding', (p, q) => {
   const i = Math.min(+(q.i || 0), 2), s = ONB[i];
   return { html: `<div class="appbar flat"><span class="sp"></span>${i < 2 ? '<button class="btn btn-ghost sm" data-go="/welcome">Skip</button>' : ''}</div>
-    <div class="onb"><div class="art" style="--bgc:${s.bg}"><div class="blob"></div><div class="illus">${s.art}</div></div>
+    <div class="onb"><div class="art" style="background:${s.bg}"><div class="blob"></div><div class="illus">${s.art()}</div></div>
     <div class="txt"><h2>${s.h}</h2><p>${s.p}</p></div>
     <div class="dots">${[0, 1, 2].map(k => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
     <div class="foot">${i > 0 ? `<button class="ibtn" style="width:54px;height:54px" data-act="onb-prev" data-i="${i}" aria-label="Back">${I('arrow-left')}</button>` : ''}<button class="btn btn-primary block" style="height:54px" data-act="onb-next" data-i="${i}">${i < 2 ? 'Next' : 'Get started'} ${I('arrow-right')}</button></div></div>` };
