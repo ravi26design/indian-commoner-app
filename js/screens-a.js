@@ -7,8 +7,14 @@ const vcard = (v, full) => `<button class="vcard ${full ? 'full' : ''}" data-go=
 
 /* ---------------------------- Splash / onboarding ---------------------------- */
 R('/splash', () => ({
-  cls: 'splash', html: `<h1 class="sp-word"><span>Indian</span><em>Commoner</em></h1>`,
-  mount() { if (!EMBED || window.__fromLogout) { const lo = window.__fromLogout; window.__fromLogout = false; setTimeout(() => { if (location.hash.startsWith('#/splash')) replace(lo ? '/welcome' : (S.onboarded ? '/home' : '/onboarding')); }, 2000); } }
+  cls: 'splash', html: `<h1 class="sp-word" aria-label="Indian Commoner"><span class="tl"><b class="ghost">Indian Commoner</b><b class="ty typing" id="spa"></b></span></h1>`,
+  mount() {
+    /* typewriter effect on a single line; the cursor keeps blinking at the end */
+    const T = 'Indian Commoner', el = $('#spa'); let n = 0;
+    const tick = () => { if (!document.getElementById('spa')) return; if (n < T.length) { el.textContent = T.slice(0, ++n); setTimeout(tick, 100); } };
+    setTimeout(tick, 550);
+    if (!EMBED || window.__fromLogout) { const lo = window.__fromLogout; window.__fromLogout = false; setTimeout(() => { if (location.hash.startsWith('#/splash')) replace(lo ? '/welcome' : (S.onboarded ? '/home' : '/onboarding')); }, 3400); }
+  }
 }));
 
 const onbMap = () => {

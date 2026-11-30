@@ -1248,3 +1248,22 @@ button.vthumb{cursor:pointer;position:relative}
 .splash{background:#000!important}
 .sp-word span,.sp-word em{color:#fff!important;-webkit-text-fill-color:#fff;background:none!important;text-shadow:none}
 .sp-word em::after{background:rgba(255,255,255,.6)}
+
+/* Splash: typewriter wordmark */
+.sp-word{display:flex;flex-direction:column;align-items:flex-start;gap:2px;animation:none!important;letter-spacing:-.04em;line-height:1}
+.sp-word .tl{position:relative;display:block;font-size:58px;font-weight:900;color:#fff}
+.sp-word .tl b{font-weight:900;font-style:normal;color:#fff;-webkit-text-fill-color:#fff}
+.sp-word .ghost{visibility:hidden;display:block;white-space:nowrap}
+.sp-word .ty{position:absolute;left:0;top:0;white-space:nowrap}
+.sp-word .ty.typing::after,.sp-word .tl:last-child .ty::after{content:"";display:inline-block;width:4px;height:.78em;margin-left:5px;background:#fff;vertical-align:-.04em;animation:spcur .8s steps(1) infinite}
+.sp-word .tl:last-child .ty:not(.typing):empty::after{display:none}
+@keyframes spcur{0%,49%{opacity:1}50%,100%{opacity:0}}
+.sp-word span,.sp-word em{background:none}
+.sp-word,.sp-word .tl,.sp-word .ty{text-align:left!important}
+.sp-word .ty{right:auto;width:max-content}
+
+/* Splash: single-line typewriter wordmark */
+.sp-word{align-items:center!important}
+.sp-word .tl{font-size:37px!important;letter-spacing:-.035em}
+.sp-word .ty{padding:0!important;margin:0!important}
+.sp-word .ty.typing::after{height:.8em;width:3px;margin-left:4px}
