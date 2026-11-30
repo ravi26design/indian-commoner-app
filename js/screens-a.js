@@ -25,13 +25,7 @@ const onbMap = () => {
 };
 const ONB = [
   { bg: 'linear-gradient(180deg,#f8f9f4 0%,#d9efeb 38%,#f2f8f4 100%)', h: 'Talk about the <em>commons</em>, in your language', p: 'Ask a question, share what you saw in the field, or describe a problem in your village — type, speak or attach photos.',
-    art: () => `<div class="oc-chat">
-        <div class="och"><span class="oa">${I('sparkles')}</span><div><b>Chat with us</b><small><i></i> Replies in your language</small></div></div>
-        <div class="ocb me">Our pond is drying up — what can we do?</div>
-        <div class="ocb bot">Note the water level weekly and share it at the gram sabha.</div>
-        <div class="oci"><span>Type, speak or add a photo…</span><i>${I('mic')}</i><i>${I('camera')}</i></div></div>
-      <div class="oc-float" style="left:-14px;top:2px">नमस्ते 🙏</div>
-      <div class="oc-float" style="right:-8px;bottom:0;font-size:12px;gap:8px"><b>हिन्दी</b><b>ಕನ್ನಡ</b><b>తెలుగు</b></div>` },
+    art: () => `<img class="onb-photo" src="assets/img/hero-home.jpg" alt="Community members discussing the commons">` },
   { bg: 'linear-gradient(180deg,#f8f9f4 0%,#f5efcf 38%,#faf8ec 100%)', h: 'Explore conversations <em>by place</em>', p: 'See where commoners are talking — from Andhra Pradesh to Meghalaya — and open any state to read its discussions.',
     art: () => `${onbMap()}<div class="oc-float" style="left:-16px;top:10px;font-size:12.5px">${I('map-pin')} <span>17 states</span></div><div class="oc-float" style="right:-14px;bottom:18px;font-size:12.5px">${I('messages-square')} <span>73 discussions</span></div>` },
   { bg: 'linear-gradient(180deg,#f8f9f4 0%,#dde9f7 38%,#f3f7fb 100%)', h: 'Learn from a <em>curated library</em>', p: 'Videos, podcasts, webinars, news and 30+ laws and regulations on commons — each tagged to the eight forum themes.',
