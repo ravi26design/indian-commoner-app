@@ -1308,3 +1308,6 @@ button.vthumb{cursor:pointer;position:relative}
 .avatar.pimg img{width:100%;height:100%;object-fit:cover;display:block}
 .acct-hero .avatar.pimg{width:72px;height:72px;border:2px solid rgba(255,255,255,.7)}
 .acct-hero .avatar.pimg,.avatar.pimg{border:0!important;box-shadow:none!important;outline:0!important}
+.stat3 .sti{width:36px;height:36px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 8px}
+.stat3 .sti svg{width:18px;height:18px}
+.stat3 div{padding:14px 8px 12px}
