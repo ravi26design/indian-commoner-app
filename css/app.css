@@ -1326,3 +1326,5 @@ button.vthumb{cursor:pointer;position:relative}
 .stat3 .sti3::after{display:none!important}
 .stat3 .sti3{align-items:center;text-align:center;justify-content:center}
 .stat3 .sti3 b,.stat3 .sti3 span{text-align:center}
+.wl2-txt h1{font-size:25px;white-space:nowrap}
+.wl2-txt h1{font-size:29px}
