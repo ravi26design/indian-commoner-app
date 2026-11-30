@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#01796f">
+<title>Indian Commoner — Mobile App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Kannada:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/leaflet.css">
+<link rel="stylesheet" href="css/app.css?v=1796029516">
+<script src="https://unpkg.com/lucide@0.474.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div class="stage">
+  <div class="hw" aria-hidden="true"><i class="b-act"></i><i class="b-vu"></i><i class="b-vd"></i><i class="b-pw"></i><i class="b-cam"></i></div>
+  <div class="device" id="device">
+    <div class="island" aria-hidden="true"><span></span></div>
+    <div class="statusbar" id="statusbar"><span class="time">9:41</span><span class="sb-r"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+    <main class="screen" id="screen"></main>
+    <nav class="tabbar hide" id="tabbar" aria-label="Primary"></nav>
+    <div class="overlay" id="overlay"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="homebar"></div>
+  </div>
+</div>
+<script src="js/data.js?v=1795606802"></script>
+<script src="js/core.js?v=1795607641"></script>
+<script src="js/screens-a.js?v=1795607641"></script>
+<script src="js/screens-b.js?v=1796029516"></script>
+<script>boot();</script>
+</body>
+</html>

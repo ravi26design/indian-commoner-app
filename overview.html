@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Commoner — Mobile App Design Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.474.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--ink:#1a1a1a;--muted:#5c5f55;--line:#dcddd2;--bg:#f1f2ea;--cream:#f8f9f4;--green:#01796f;--green-d:#015c54;--green-soft:#e6f3f1;--leaf:#2a9d8f;--gold:#a89c50;--gold-soft:#f6f3e1;--gold-d:#6f6620;--serif:'Nunito',system-ui,sans-serif;--sans:'Nunito Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);margin:0;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+i[data-lucide]{width:18px;height:18px;vertical-align:-3px}
+.wrap{max-width:1500px;margin:0 auto;padding:0 32px}
+header.top{background:linear-gradient(140deg,#014a43,#01796f 60%,#2a9d8f);color:#fff;padding:56px 0 46px;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:70px solid rgba(255,255,255,.06)}
+header.top .kicker{font:800 12px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#e2dba8}
+header.top h1{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:10px 0 14px;font-weight:900}
+header.top p{max-width:720px;font-size:18px;opacity:.92}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;font:800 15px var(--serif);background:#fff;color:var(--green-d)}
+.btn.o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.stats{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+.stats b{display:block;font:900 32px var(--serif)}.stats span{font-size:13px;opacity:.85}
+nav.sec{position:sticky;top:0;z-index:20;background:rgba(241,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.sec .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px 32px;scrollbar-width:none}
+nav.sec a{flex:none;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font:800 13px var(--serif);color:var(--green-d)}
+nav.sec a:hover{background:var(--green);color:#fff}
+section.blk{padding:54px 0 10px}
+section.blk>.wrap>.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.sh .k{font:800 12px var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)}
+.sh h2{font-size:32px;margin-top:4px}
+.sh p{color:var(--muted);max-width:560px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 1px 3px rgba(20,64,60,.05),0 18px 36px -26px rgba(20,64,60,.35);border:1px solid rgba(20,64,60,.05)}
+.card h3{font-size:18px;margin-bottom:6px}.card p{color:var(--muted);font-size:14px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sw div{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.sw i{display:block;height:64px}.sw b{display:block;font:800 13px var(--serif);padding:8px 10px 0}.sw span{display:block;font-size:11.5px;color:var(--muted);padding:0 10px 9px;font-family:ui-monospace,Menlo,monospace}
+.tt{display:grid;gap:10px}.tt div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}.tt small{color:var(--muted);font-size:12px;white-space:nowrap}
+.ia{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ia .col{background:#fff;border-radius:20px;padding:16px;border:1px solid rgba(20,64,60,.06)}
+.ia .col.fab{background:linear-gradient(145deg,var(--green),var(--green-d));color:#fff}
+.ia .col h4{display:flex;gap:8px;align-items:center;font-size:15px;margin-bottom:10px}
+.ia ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.ia .col.fab ul{color:rgba(255,255,255,.88)}
+.ia li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:2px}
+.ia-top{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.ia-top span{padding:9px 16px;border-radius:999px;background:var(--gold-soft);color:var(--gold-d);font:800 13px var(--serif);border:1px solid #e2dba8}
+.phones{display:flex;flex-wrap:wrap;gap:34px 30px}
+.pn{width:234px}
+.pn .fr{width:234px;height:507px;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 0 0 5px #14201e,0 0 0 6px #4a5b58,0 30px 50px -28px rgba(10,40,36,.5);position:relative}
+.pn iframe{width:390px;height:844px;border:0;transform:scale(.6);transform-origin:0 0;display:block;background:var(--cream)}
+.pn .cp{margin-top:18px;padding:0 4px}
+.pn .cp b{display:block;font:800 14px var(--serif)}
+.pn .cp span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.pn .cp a{display:inline-flex;gap:4px;align-items:center;margin-top:6px;font:800 12px var(--serif);color:var(--green)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.flow ol{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14px;display:grid;gap:5px}
+.flow ol b{color:var(--ink)}
+.cmp{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;border-radius:999px;background:#fff;border:1px solid var(--line);font:700 13px var(--serif)}.pill.on{background:var(--green-d);color:#fff;border-color:var(--green-d)}
+.b1{height:50px;padding:0 24px;border-radius:999px;font:800 15px var(--serif);background:var(--green);color:#fff;display:inline-flex;align-items:center;gap:8px;box-shadow:0 10px 20px -10px rgba(1,121,111,.65)}
+.b2{height:50px;padding:0 24px;border-radius:999px;font:800 15px var(--serif);background:#fff;border:1.5px solid #bfe0da;color:var(--green-d);display:inline-flex;align-items:center;gap:8px}
+.tg{padding:3px 11px;border-radius:999px;font:800 11px var(--serif)}
+footer{padding:60px 0 80px;color:var(--muted);font-size:14px}
+@media(max-width:900px){.ia{grid-template-columns:1fr 1fr}}
+.up{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.up h3{display:flex;align-items:center;gap:8px}
+.up ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px;color:var(--muted)}
+.up li{padding-left:16px;position:relative}
+.up li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.up li b{color:var(--ink)}
+.up .live{display:inline-flex;gap:6px;align-items:center;margin-top:14px;padding:6px 12px;border-radius:999px;background:var(--gold-soft);color:var(--gold-d);font:800 12px var(--serif)}
+.gd h3{font-size:18px;margin-bottom:4px}
+.gd .lead{font:800 clamp(22px,3vw,30px)/1.25 var(--serif);letter-spacing:-.02em;max-width:900px;margin:0 0 22px}
+.gd .lead em{font-style:normal;color:var(--green)}
+.gd .pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.gd .pr .card{padding:18px}
+.gd .pr .n{font:900 13px var(--serif);color:var(--gold-d);letter-spacing:.1em}
+.gd .pr h4{font-size:16px;margin:6px 0 6px}
+.gd .pr p{font-size:13.5px}
+.gd .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.gd .tbl th{text-align:left;font:800 11px var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d);padding:0 10px 8px 0;border-bottom:1px solid var(--line)}
+.gd .tbl td{padding:10px 10px 10px 0;border-bottom:1px solid #eceee4;vertical-align:middle;color:var(--muted)}
+.gd .tbl td:first-child{color:var(--ink);font-weight:700}
+.gd .tbl code,.gd code{font:600 12px ui-monospace,Menlo,monospace;background:#f1f2ea;padding:2px 6px;border-radius:6px;color:var(--green-d)}
+.gd .tbl .sq{display:inline-block;width:18px;height:18px;border-radius:6px;vertical-align:-4px;margin-right:8px;border:1px solid rgba(0,0,0,.08)}
+.gd .scroll{overflow-x:auto}
+.gd .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin-bottom:18px}
+.gd .sp{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:12px}
+.gd .sp div{text-align:center;font:700 11px ui-monospace,Menlo,monospace;color:var(--muted)}
+.gd .sp i{display:block;background:var(--green-soft);border:1px solid var(--green-line,#bfe0da);border-radius:4px;margin:0 auto 6px}
+.gd .rad{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.gd .rad div{width:84px;height:62px;background:var(--green-soft);border:1px solid #bfe0da;display:grid;place-items:center;font:800 12px var(--serif);color:var(--green-d)}
+.gd .dd{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gd .dd .card{padding:18px}
+.gd .dd ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:13.5px;color:var(--muted)}
+.gd .dd li{padding-left:22px;position:relative}
+.gd .dd .do li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+.gd .dd .dont li::before{content:"✕";position:absolute;left:0;color:#c8344f;font-weight:900}
+.gd .mk{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.gd .wm{font:900 38px/1 var(--serif);letter-spacing:-.04em;color:#1a1a1a}
+.gd .wm.sm{font-size:21px}
+.gd .ex{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.gd .mini{width:300px;background:#fff;border:1px solid #e6ebe1;border-radius:20px;padding:16px}
+.gd .mini .h{display:flex;gap:10px;align-items:center}
+.gd .mini .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#3d8a4f,#6aa876);color:#fff;display:grid;place-items:center;font:800 14px var(--serif)}
+.gd .mini b{display:block;font:800 14.5px var(--serif)}
+.gd .mini small{color:#7a857f;font-size:12px}
+.gd .mini h5{font:800 17px/1.3 var(--serif);margin:12px 0 0}
+.gd .mini .tg{display:inline-block;margin-top:12px;box-shadow:inset 0 0 0 1px rgba(47,111,176,.4)}
+.gd .mini .f{display:flex;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid #eef1ea;font-size:12.5px;color:#6b7771}
+.gd .mini .f b{display:inline;font:900 14px var(--serif);color:var(--green-d)}
+.gd .tab{display:flex;justify-content:space-around;align-items:flex-end;width:340px;padding:10px 6px 8px;background:#fff;border-radius:20px;border:1px solid #e6ebe1;font:700 10px var(--serif);color:#6b6e62}
+.gd .tab span{display:grid;justify-items:center;gap:3px}
+.gd .tab .on{color:var(--green-d)}
+.gd .tab .fab{width:50px;height:50px;border-radius:50%;background:linear-gradient(145deg,#01796f,#015c54);display:grid;place-items:center;color:#fff;margin-top:-22px;box-shadow:0 8px 16px -8px rgba(1,121,111,.7)}
+.gd .stat{display:grid;grid-template-columns:repeat(3,1fr);width:300px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#014a43,#01796f);color:#fff;text-align:center}
+.gd .stat div{padding:14px 6px}.gd .stat div+div{border-left:1px solid rgba(255,255,255,.16)}
+.gd .stat b{display:block;font:900 20px var(--serif)}.gd .stat span{font:700 11px var(--serif);opacity:.8}
+@media(max-width:700px){.gd .dd{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="kicker">FES · CenSE · Indian Commoner</span>
+  <h1>Indian Commoner<br>Mobile App Design</h1>
+  <p>A complete mobile design for the Indian Commoner community forum — every page of the website translated into a thumb-friendly app, in the sage-green and olive-gold language of the FES kit.</p>
+  <div class="btns"><a class="btn" href="index.html" target="_blank"><i data-lucide="smartphone"></i> Open the interactive prototype</a><a class="btn o" href="#screens">Browse all screens</a></div>
+  <div class="stats"><div><b id="n-screens">0</b><span>screens designed</span></div><div><b>5</b><span>bottom tabs + Chat FAB</span></div><div><b>8</b><span>forum themes</span></div><div><b>4</b><span>languages (EN · हिन्दी · ಕನ್ನಡ · తెలుగు)</span></div><div><b>3</b><span>roles: Member · Moderator · Admin</span></div></div>
+</div></header>
+
+<nav class="sec"><div class="wrap" id="secnav"><a href="#today">Today's update</a><a href="#guide">Style guide</a><a href="#ia">Architecture</a><a href="#system">Design system</a><a href="#flows">Key flows</a></div></nav>
+
+<section class="blk" id="today"><div class="wrap">
+  <div class="sh"><div><span class="k">Today's update · 14 Nov 2026</span><h2>What changed in the app today</h2></div><p>Home, Discuss and Resources were redesigned; the thread page was fixed; and the design direction and style guide below were written down.</p></div>
+  <div class="up">
+    <div class="card"><h3><i data-lucide="house"></i> Home</h3><ul><li><b>Hero</b> with live stats strip (35 discussions · 8 themes · 17 states)</li><li><b>Quick actions</b> in one card, tinted icons</li><li>Gold-bar section headings; photo cards for the eight themes</li><li>Portraits aligned; <b>Learn about the commons</b> is now a horizontal slider</li></ul></div>
+    <div class="card"><h3><i data-lucide="messages-square"></i> Discuss</h3><ul><li>Top bar and Themes / Latest / Map tabs removed; opens on <b>all threads</b></li><li>Each thread is an <b>independent card</b> (handle, replies, voices, tags, assistant summary, place, date)</li><li><b>Filter sheet</b> beside search: theme, sub-theme, state, activity, sort, reset</li><li>"Start" button and subtitle in the header</li></ul></div>
+    <div class="card"><h3><i data-lucide="library"></i> Resources</h3><ul><li>Top bar and level filter row removed</li><li>Podcasts, Webinars, Literature, Newsfeed and Laws show <b>flat independent cards</b>: no shadow, no icon, no level label</li></ul></div>
+    <div class="card"><h3><i data-lucide="message-square-text"></i> Discussion page</h3><ul><li>Blank grey placeholders replaced with <b>sample replies</b> (placeholder text)</li><li>Author avatar initial made visible</li><li>Topic rows: icon alignment, outlined tags, reply count on the tag row</li></ul></div>
+    <div class="card"><h3><i data-lucide="palette"></i> Design direction</h3><ul><li><b>New:</b> design direction, design elements and style guide (next section)</li></ul><span class="live"><i data-lucide="check"></i> Published on this board</span></div>
+    <div class="card"><h3><i data-lucide="list-checks"></i> Still open</h3><ul><li>Top bar remains on Community and Home</li><li>Published copy shows gradients instead of live-site photos</li><li>Language switching covers only the tab bar and greeting</li><li>Some em dashes remain in copy</li></ul></div>
+  </div>
+</div></section>
+
+<section class="blk gd" id="guide"><div class="wrap">
+  <div class="sh"><div><span class="k">Design direction</span><h2>Common ground: calm, rooted, readable</h2></div><p>The decisions behind the app, so every new screen stays consistent. All values below come from the prototype's stylesheet.</p></div>
+  <p class="lead">A civic forum for people who share land, water and forests. It should feel like <em>a village notice-board made thoughtful</em>: quiet, trustworthy and grounded in real places, never a noisy social feed.</p>
+  <div class="pr">
+    <div class="card"><span class="n">01</span><h4>Grounded in place</h4><p>Real photography, state and place on every thread, a map of where conversations happen. No stock imagery.</p></div>
+    <div class="card"><span class="n">02</span><h4>Calm over loud</h4><p>Flat white cards with thin outlines on warm cream. Colour is used for meaning (theme, action), not decoration.</p></div>
+    <div class="card"><span class="n">03</span><h4>Readable first</h4><p>Large bold titles, plain language, generous space. One clear action per screen.</p></div>
+    <div class="card"><span class="n">04</span><h4>Open to everyone</h4><p>Indic scripts supported, four languages, 44px+ touch targets, text contrast of 5:1 or more on key text.</p></div>
+    <div class="card"><span class="n">05</span><h4>Real content only</h4><p>Forum content comes from the live site. Anything invented (sample replies, profiles) is placeholder and kept out of the brand voice.</p></div>
+  </div>
+
+  <div class="two">
+    <div class="card"><h3>Brand mark</h3><p style="margin-bottom:16px">A bold wordmark, no symbol. Ink black on cream or white. Partner logos (CenSE, FES) appear only in the footer.</p><div class="mk"><span class="wm">Indian Commoner</span><span class="wm sm">Indian Commoner</span></div><p style="margin-top:14px;font-size:13px">Nunito 900, tracking −0.04em. Minimum height 18px. Never recolour, outline or place on photos without a dark overlay.</p></div>
+    <div class="card"><h3>Voice and tone</h3><table class="tbl" style="margin-top:8px"><tbody><tr><td>Plain</td><td>"Chat with us and we'll place it in the right theme."</td></tr><tr><td>Warm</td><td>"Namaste, Priya" · "be the first commoner to add what you know"</td></tr><tr><td>Respectful</td><td>Name places and people exactly; no jargon without a short explanation.</td></tr><tr><td>Tagline</td><td>Conversations on shared lands, waters, forests and knowledge - across India.</td></tr></tbody></table></div>
+  </div>
+
+  <div class="two">
+    <div class="card"><h3>Colour roles</h3><div class="scroll"><table class="tbl" style="margin-top:8px"><thead><tr><th>Role</th><th>Token</th><th>Use</th></tr></thead><tbody>
+      <tr><td><i class="sq" style="background:#01796f"></i>Primary</td><td><code>--green #01796F</code></td><td>Buttons, links, active tab, counts</td></tr>
+      <tr><td><i class="sq" style="background:#015c54"></i>Primary deep</td><td><code>--green-d #015C54</code></td><td>Hero, pressed states, numbers</td></tr>
+      <tr><td><i class="sq" style="background:#2a9d8f"></i>Leaf</td><td><code>--leaf #2A9D8F</code></td><td>Gradients, highlights</td></tr>
+      <tr><td><i class="sq" style="background:#a89c50"></i>Olive gold</td><td><code>--gold #A89C50</code></td><td>Section bars, kickers, pins</td></tr>
+      <tr><td><i class="sq" style="background:#f6f3e1"></i>Gold soft</td><td><code>--gold-soft #F6F3E1</code></td><td>Callouts, Livelihoods tag</td></tr>
+      <tr><td><i class="sq" style="background:#e6f3f1"></i>Green soft</td><td><code>--green-soft #E6F3F1</code></td><td>Icon tiles, selected rows</td></tr>
+      <tr><td><i class="sq" style="background:#f8f9f4"></i>Cream</td><td><code>--bg #F8F9F4</code></td><td>Screen background</td></tr>
+      <tr><td><i class="sq" style="background:#ffffff"></i>Card</td><td><code>#FFFFFF</code></td><td>Cards, sheets, inputs</td></tr>
+      <tr><td><i class="sq" style="background:#1a1a1a"></i>Ink</td><td><code>--ink #1A1A1A</code></td><td>Titles, wordmark</td></tr>
+      <tr><td><i class="sq" style="background:#5c5f55"></i>Muted</td><td><code>--muted #5C5F55</code></td><td>Body secondary, captions</td></tr>
+      <tr><td><i class="sq" style="background:#c8344f"></i>Danger</td><td><code>--red #C8344F</code></td><td>Delete, report, unread badge</td></tr>
+    </tbody></table></div></div>
+    <div class="card"><h3>Contrast checks</h3><p style="margin-bottom:8px">Measured ratios for the pairings used most.</p><table class="tbl"><thead><tr><th>Pair</th><th>Ratio</th><th>Verdict</th></tr></thead><tbody>
+      <tr><td>Ink on cream</td><td>16.5 : 1</td><td>AAA</td></tr>
+      <tr><td>Muted on cream</td><td>6.2 : 1</td><td>AA</td></tr>
+      <tr><td>White on green (buttons)</td><td>5.3 : 1</td><td>AA</td></tr>
+      <tr><td>Green on cream (links)</td><td>5.0 : 1</td><td>AA</td></tr>
+      <tr><td>Deep green on green soft</td><td>6.9 : 1</td><td>AA</td></tr>
+      <tr><td>Gold deep on gold soft</td><td>5.2 : 1</td><td>AA</td></tr>
+      <tr><td>Faint grey on white</td><td>3.3 : 1</td><td>Decorative only (separators, chevrons)</td></tr>
+    </tbody></table><p style="margin-top:12px;font-size:13px">Theme colours are always paired with a text label, never used alone to convey meaning.</p></div>
+  </div>
+
+  <div class="two">
+    <div class="card"><h3>Type scale</h3><p style="margin-bottom:6px">Nunito (display, 700–900) for headings and labels. Nunito Sans (400–700) for reading. Noto Devanagari / Kannada / Telugu for Indic text.</p><div class="scroll"><table class="tbl"><thead><tr><th>Style</th><th>Size / weight</th><th>Used for</th></tr></thead><tbody>
+      <tr><td style="font:900 27px var(--serif);letter-spacing:-.03em">Page title</td><td>25–27 / 900</td><td>Home greeting, Discuss, Resources</td></tr>
+      <tr><td style="font:800 22px var(--serif)">Hero title</td><td>23–26 / 800</td><td>Hero panel</td></tr>
+      <tr><td style="font:800 18px var(--serif)">Section title</td><td>18 / 800</td><td>With gold bar</td></tr>
+      <tr><td style="font:800 17px var(--serif)">Card title</td><td>15.5–17 / 800</td><td>Thread, resource, info cards</td></tr>
+      <tr><td style="font:400 15px var(--sans)">Body</td><td>15 / 400, 1.5</td><td>Reading text</td></tr>
+      <tr><td style="font:400 13px var(--sans)">Caption</td><td>12–13 / 400–700</td><td>Place, date, helper text</td></tr>
+      <tr><td style="font:800 11px var(--serif);letter-spacing:.1em;text-transform:uppercase;color:#6f6620">Kicker</td><td>10–11 / 800, +0.1em</td><td>Labels, counts, group heads</td></tr>
+    </tbody></table></div></div>
+    <div class="card"><h3>Spacing, radius, elevation</h3><p>8-point rhythm; 16px side gutter on every screen.</p>
+      <div class="sp"><div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:28px;height:28px"></i>28</div></div>
+      <p style="margin-top:12px;font-size:13px">Gutter 16 · card padding 16 · gap between cards 12–14 · gap between sections 28 · tab bar 84 · touch target 44+</p>
+      <div class="rad"><div style="border-radius:14px">14 small</div><div style="border-radius:20px">20 card</div><div style="border-radius:28px">28 hero</div><div style="border-radius:999px">pill</div></div>
+      <p style="margin-top:14px;font-size:13px"><b>Elevation:</b> cards are flat with a 1px <code>#E6EBE1</code> outline. Soft green-tinted shadow (<code>0 14px 30px -20px</code>) is reserved for the hero, the Chat button and sheets.</p></div>
+  </div>
+
+  <div class="two">
+    <div class="card"><h3>Iconography</h3><p>Lucide, 2px stroke, rounded caps. 20px default, 12–15px inline with text, 24–26px in tiles. Icons take the colour of their text, or green when they mark an action. Always paired with a visible label in navigation.</p><div style="display:flex;gap:16px;margin-top:16px;color:var(--green)"><i data-lucide="messages-square" style="width:24px;height:24px"></i><i data-lucide="circle-play" style="width:24px;height:24px"></i><i data-lucide="podcast" style="width:24px;height:24px"></i><i data-lucide="scale" style="width:24px;height:24px"></i><i data-lucide="map-pin" style="width:24px;height:24px"></i><i data-lucide="sliders-horizontal" style="width:24px;height:24px"></i><i data-lucide="sparkles" style="width:24px;height:24px"></i></div></div>
+    <div class="card"><h3>Imagery</h3><ul style="margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px"><li>Real photographs from the Indian Commoner site: sacred sites, wetlands, village meetings.</li><li>Text on photos always sits on a dark gradient (bottom 35% to 78% dark green).</li><li>Portraits of commons thinkers are greyscale, 118 x 148, 16px radius.</li><li>Every image has a theme-colour gradient fallback.</li></ul></div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px"><h3>Core components</h3><p style="margin-bottom:16px">The building blocks used across screens.</p>
+    <div class="ex">
+      <div class="mini"><div class="h"><span class="av">B</span><div><b>@bhima</b><small>Odisha · 2 days ago</small></div></div><h5>Forest Rights Act titles pending for years</h5><span class="tg" style="background:#e8f0fa;color:#2f6fb0">Power</span><div class="f"><span><b>11</b> replies</span><span><b>9</b> voices</span></div><p style="font-size:11.5px;margin-top:10px;color:var(--muted)">Thread card</p></div>
+      <div style="display:grid;gap:14px">
+        <div class="stat"><div><b>35</b><span>Discussions</span></div><div><b>8</b><span>Themes</span></div><div><b>17</b><span>States</span></div></div>
+        <div class="cmp"><span class="b1">Primary</span><span class="b2">Outline</span></div>
+        <div class="cmp"><span class="pill on">Selected</span><span class="pill">Chip</span><span class="pill">Chip</span></div>
+        <div class="tab"><span><i data-lucide="house"></i>Home</span><span class="on"><i data-lucide="messages-square"></i>Discuss</span><span><span class="fab"><i data-lucide="message-circle-more"></i></span>Chat</span><span><i data-lucide="library"></i>Resources</span><span><i data-lucide="users-round"></i>Community</span></div>
+      </div>
+    </div>
+    <table class="tbl" style="margin-top:20px"><thead><tr><th>Component</th><th>Rules</th></tr></thead><tbody>
+      <tr><td>Buttons</td><td>48px high, full pill. Primary = green fill. Outline = white with green line. One primary per screen.</td></tr>
+      <tr><td>Chips and tags</td><td>Chips filter or switch views (selected = deep green). Tags label a theme: soft tint with a thin outline of the same colour.</td></tr>
+      <tr><td>Thread card</td><td>Avatar and handle, title, theme tag, replies and voices; flat, 20px radius, 14px gap.</td></tr>
+      <tr><td>Resource card</td><td>Title and theme tags only; flat, no icon, no level label.</td></tr>
+      <tr><td>Filter sheet</td><td>Bottom sheet; checkboxes with counts; radios for single choice; Reset and "Show results".</td></tr>
+      <tr><td>Bottom tab bar</td><td>Five slots with a raised Chat button in the centre. Active tab = deep green with a top marker.</td></tr>
+      <tr><td>Top bar</td><td>Wordmark with search, bell and profile on Home only. Other tab screens start with a page title.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="two">
+    <div class="card"><h3>Motion and interaction</h3><ul style="margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px"><li>Screen change: short slide (transform only, no fade) so content is never half-transparent.</li><li>Sheets rise from the bottom and dismiss with the scrim or a handle.</li><li>Horizontal carousels snap to the card edge with 16px side padding.</li><li>Press states darken or lift slightly; no bouncing or long animations.</li></ul></div>
+    <div class="card"><h3>Accessibility and language</h3><ul style="margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px"><li>Touch targets 44px or larger; icon buttons have text labels.</li><li>Language switch for English, Hindi, Kannada and Telugu; Noto fonts load for Indic text.</li><li>Colour never works alone: tags and states always carry text.</li><li>Light theme only in the prototype; dark theme is a later step.</li></ul></div>
+  </div>
+
+  <div class="dd">
+    <div class="card do"><h3>Do</h3><ul><li>Keep one primary action per screen.</li><li>Show the place (state) wherever a thread appears.</li><li>Use flat outlined cards, 12–14px apart.</li><li>Put text on photos only over the dark gradient.</li><li>Use real forum content; label sample content as placeholder.</li></ul></div>
+    <div class="card dont"><h3>Don't</h3><ul><li>Add shadows, borders and tinted fills to the same card.</li><li>Use theme colours without a text label.</li><li>Use faint grey for anything people must read.</li><li>Introduce new icon styles or a second typeface.</li><li>Recolour or add an icon to the wordmark.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="blk" id="ia"><div class="wrap">
+  <div class="sh"><div><span class="k">Information architecture</span><h2>From website menu to app navigation</h2></div><p>The website's Discuss / Resources / Members / About menu becomes a five-slot tab bar. “Chat with us” — the heart of the platform — gets the raised centre button.</p></div>
+  <div class="ia-top"><span>Header: search</span><span>Header: notifications (bell)</span><span>Header: account avatar → hub</span><span>Language switcher (EN / हिन्दी / ಕನ್ನಡ / తెలుగు)</span></div>
+  <div class="ia">
+    <div class="col"><h4><i data-lucide="house"></i> Home</h4><ul><li>Promise of the Commons (18 figures)</li><li>Recent topics</li><li>Eight themes</li><li>What are commons · Who is a commoner</li><li>Take the test</li><li>Resources rail · Mini map</li></ul></div>
+    <div class="col"><h4><i data-lucide="messages-square"></i> Discuss</h4><ul><li>Themes (8) → theme detail</li><li>Latest topics + filters</li><li>Map exploration → state pages</li><li>Thread · replies · report</li></ul></div>
+    <div class="col fab"><h4><i data-lucide="message-circle-more"></i> Chat with us</h4><ul><li>Type · speak · attach</li><li>Auto theme · language · place</li><li>Similar discussions</li><li>Post as new thread</li></ul></div>
+    <div class="col"><h4><i data-lucide="library-big"></i> Resources</h4><ul><li>Videos · Podcasts · Webinars</li><li>Newsfeed (+ submit a link)</li><li>Laws &amp; Regulations (filters)</li><li>Literature · Saved</li></ul></div>
+    <div class="col"><h4><i data-lucide="users-round"></i> Community</h4><ul><li>Members directory</li><li>Public profile · friends · messages</li><li>IC Team (core · dev · advisory)</li></ul></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><h3><i data-lucide="user-round"></i> Account hub (avatar)</h3><p>My profile · Subscriptions · Saved · Submit a resource · Settings · Change password · About pages · Contact · Terms · Privacy · Language · Sign out.</p></div>
+    <div class="card"><h3><i data-lucide="shield-check"></i> Role tools</h3><p>Moderators get the Moderation queue (approve / reject with reason). Admins also get Users &amp; roles. Preview roles from “Prototype controls” in the account hub.</p></div>
+  </div>
+</div></section>
+
+<section class="blk" id="system"><div class="wrap">
+  <div class="sh"><div><span class="k">Design system</span><h2>Leaf green, olive gold, warm cream</h2></div><p>Tokens are lifted straight from the web stylesheet (CenSE logo palette), then adapted for touch: larger radii, 48–54px targets and soft green-tinted shadows.</p></div>
+  <div class="grid2">
+    <div class="card"><h3>Core palette</h3><p style="margin-bottom:14px">Brand and surface colours</p><div class="sw">
+      <div><i style="background:#015c54"></i><b>Green Deep</b><span>#015C54</span></div><div><i style="background:#01796f"></i><b>Green (CTA)</b><span>#01796F</span></div><div><i style="background:#2a9d8f"></i><b>Leaf</b><span>#2A9D8F</span></div><div><i style="background:#a89c50"></i><b>Olive Gold</b><span>#A89C50</span></div><div><i style="background:#f6f3e1"></i><b>Gold Soft</b><span>#F6F3E1</span></div><div><i style="background:#e6f3f1"></i><b>Green Soft</b><span>#E6F3F1</span></div><div><i style="background:#f8f9f4;border-bottom:1px solid #dcddd2"></i><b>Cream</b><span>#F8F9F4</span></div><div><i style="background:#1a1a1a"></i><b>Ink</b><span>#1A1A1A</span></div></div></div>
+    <div class="card"><h3>Eight theme colours</h3><p style="margin-bottom:14px">Each forum theme owns a colour for tags, icons and photo overlays</p><div class="sw">
+      <div><i style="background:#5b6470"></i><b>Conversion</b><span>#5B6470</span></div><div><i style="background:#7a4fa3"></i><b>Culture</b><span>#7A4FA3</span></div><div><i style="background:#3d8a4f"></i><b>Micro Habitats</b><span>#3D8A4F</span></div><div><i style="background:#01796f"></i><b>Governing</b><span>#01796F</span></div><div><i style="background:#9a7b1c"></i><b>Livelihoods</b><span>#9A7B1C</span></div><div><i style="background:#c2416b"></i><b>Gender</b><span>#C2416B</span></div><div><i style="background:#2f6fb0"></i><b>Power</b><span>#2F6FB0</span></div><div><i style="background:#6b6e62"></i><b>Others</b><span>#6B6E62</span></div></div></div>
+    <div class="card"><h3>Typography</h3><p style="margin-bottom:14px">Nunito for display, Nunito Sans for reading, Noto for Devanagari · Kannada · Telugu</p><div class="tt">
+      <div><span style="font:900 30px var(--serif);letter-spacing:-.03em">Display 30 / 900</span><small>Page titles</small></div><div><span style="font:800 20px var(--serif)">Title 20 / 800</span><small>Section heads</small></div><div><span style="font:800 15px var(--serif)">Headline 15 / 800</span><small>Rows · cards</small></div><div><span style="font:400 15px var(--sans)">Body 15 / 400 — conversations on shared lands, waters and forests</span><small>Reading</small></div><div><span style="font:800 11px var(--serif);letter-spacing:.1em;text-transform:uppercase;color:#6f6620">Kicker 11 / 800</span><small>Labels</small></div></div></div>
+    <div class="card"><h3>Components</h3><p style="margin-bottom:14px">Pill buttons, chips, theme tags, segmented controls</p>
+      <div class="cmp" style="margin-bottom:14px"><span class="b1">Primary</span><span class="b2">Outline</span></div>
+      <div class="cmp" style="margin-bottom:14px"><span class="pill on">Selected</span><span class="pill">Chip</span><span class="pill">Governing</span></div>
+      <div class="cmp"><span class="tg" style="background:#f1eaf7;color:#7a4fa3">Culture</span><span class="tg" style="background:#e6f3f1;color:#015c54">Governing</span><span class="tg" style="background:#f6f3e1;color:#9a7b1c">Livelihoods</span><span class="tg" style="background:#fdecf1;color:#c2416b">Gender</span><span class="tg" style="background:#e8f0fa;color:#2f6fb0">Power</span></div></div>
+  </div>
+</div></section>
+
+<section class="blk" id="flows"><div class="wrap">
+  <div class="sh"><div><span class="k">Key flows</span><h2>Four journeys the app is built around</h2></div></div>
+  <div class="flow">
+    <div class="card"><h3><i data-lucide="log-in"></i> Sign in with OTP</h3><ol><li><b>Splash</b> → 3 onboarding slides</li><li><b>Welcome</b>: sign in · create · guest</li><li>Enter mobile or email → <b>6-digit OTP</b></li><li>Register adds name, username check, captcha, dual OTP</li></ol></div>
+    <div class="card"><h3><i data-lucide="message-circle-more"></i> Ask and post</h3><ol><li>Tap the raised <b>Chat</b> button</li><li>Write, speak or attach in any language</li><li>Assistant picks <b>theme · language · place</b> (editable)</li><li>See similar threads → <b>Post as a new thread</b></li></ol></div>
+    <div class="card"><h3><i data-lucide="map-pinned"></i> Explore by place</h3><ol><li><b>Map</b>: pins sized by discussion count</li><li>Tap a pin → state summary card</li><li><b>State page</b> lists its topics</li><li>Open a thread, read replies, reply or report</li></ol></div>
+    <div class="card"><h3><i data-lucide="shield-check"></i> Curate resources</h3><ol><li>Member submits a link from <b>Newsfeed</b></li><li>It enters the <b>Moderation queue</b></li><li>Moderator approves or rejects with a reason</li><li>Submitter is notified in the bell</li></ol></div>
+  </div>
+</div></section>
+
+<div id="screens"></div>
+
+<footer><div class="wrap"><b>Content note.</b> All titles, names, bios, laws and counts come from the web prototype and content inventory. Spam registrations and spam replies flagged in the build guide are left out. Sample profile details and moderation items are placeholders, as on the web prototype. Language switching translates the tab bar and greeting only.<br><br>Prototype: <code>index.html</code> · Add <code>?embed=1&amp;auth=1&amp;role=Admin#/route</code> to open any screen directly.</div></footer>
+
+<script>
+const S = (g, t, u, o = {}) => ({ g, t, u, a: 1, ...o });
+const SCREENS = [
+ ['onboard','Onboarding & sign-in','From first launch to a verified account — splash, three intro slides, welcome, OTP login and registration with username check and captcha.',[
+  S('onboard','Splash','/splash',{a:0,n:'Wordmark on green, tagline beneath'}),
+  S('onboard','Onboarding 1','/onboarding?i=0',{a:0,n:'Talk in your language'}),
+  S('onboard','Onboarding 2','/onboarding?i=1',{a:0,n:'Explore by place'}),
+  S('onboard','Onboarding 3','/onboarding?i=2',{a:0,n:'Curated library'}),
+  S('onboard','Welcome','/welcome',{a:0,n:'Sign in · create · guest'}),
+  S('onboard','Login — mobile','/login',{a:0}),
+  S('onboard','Login — OTP','/login?step=otp&fill=1',{a:0,n:'Auto-advancing 6-digit boxes'}),
+  S('onboard','Register','/register?fill=1',{a:0,n:'Username availability + captcha'}),
+  S('onboard','Register — verify','/register?step=otp&fill=1',{a:0,n:'Mobile + email OTPs'}),
+  S('onboard','Account created','/register?step=done',{a:0})]],
+ ['home','Home','A warm welcome, quick entry points, the Promise of the Commons gallery, recent topics and a way into every theme.',[
+  S('home','Home — signed in','/home'),
+  S('home','Home — scrolled','/home',{s:640,n:'Topics, themes'}),
+  S('home','Home — bottom','/home',{s:3000,n:'Resources, map teaser, partners'}),
+  S('home','Home — guest','/home',{a:0,n:'Guests see Join us'}),
+  S('home','Search','/search?q=water',{n:'Discussions · resources · people'}),
+  S('home','Search — idle','/search',{n:'Suggestions + browse by theme'}),
+  S('home','Language sheet','/welcome',{a:0,sh:'lang',n:'Switch interface language'})]],
+ ['discuss','Discuss, map and threads','Eight themes, latest discussions with filters, the India map, theme and state pages, and full thread reading with replies.',[
+  S('discuss','Themes','/discuss'),
+  S('discuss','Latest topics','/discuss?t=latest',{n:'Theme · sort · state filters'}),
+  S('discuss','Map','/discuss?t=map',{n:'Pins sized by count'}),
+  S('discuss','Theme — Culture','/discuss/theme/culture',{n:'Photo hero, subscribe'}),
+  S('discuss','Theme — scrolled','/discuss/theme/culture',{s:560,n:'Sub-themes + resources'}),
+  S('discuss','Theme — Governing','/discuss/theme/governing'),
+  S('discuss','Sub-theme (empty)','/topics?theme=governing&sub=Policies',{n:'Empty state'}),
+  S('discuss','State — Andhra Pradesh','/state/Andhra%20Pradesh',{n:'22 real topics'}),
+  S('discuss','Thread — GBBC','/thread/gbbc',{n:'Assistant context + reply'}),
+  S('discuss','Thread — scrolled','/thread/gbbc',{s:700,n:'Where this sits · voices · composer'}),
+  S('discuss','Thread — no replies','/thread/santhals',{n:'Empty state'}),
+  S('discuss','Thread — loading replies','/thread/handpumps',{n:'Skeleton rows'}),
+  S('discuss','Thread — guest','/thread/gbbc',{a:0,n:'Sign in to reply'}),
+  S('discuss','Sign-in gate','/thread/gbbc',{a:0,sh:'gate',n:'Bottom sheet'}),
+  S('discuss','Report sheet','/thread/gbbc',{sh:'report',n:'Moderation reasons'})]],
+ ['chat','Chat with us','The assistant flow: write, speak or attach, then confirm the theme, language and place before posting.',[
+  S('chat','Chat — start','/chat',{n:'Prompts in plain language'}),
+  S('chat','Chat — assistant reply','/chat?demo=1',{n:'Theme · language · place · matches'})]],
+ ['resources','Resources','Videos, podcasts, webinars, news, laws and literature — all cross-tagged to the eight themes.',[
+  S('resources','Videos','/resources?k=videos'),
+  S('resources','Podcasts','/resources?k=podcasts',{n:'Level filters'}),
+  S('resources','Webinars','/resources?k=webinars'),
+  S('resources','Newsfeed','/resources?k=newsfeed',{n:'Submit-a-link card'}),
+  S('resources','Laws & regulations','/resources?k=laws',{n:'Search + filters'}),
+  S('resources','Laws — filter sheet','/resources?k=laws',{sh:'lawfilter',n:'Region · subject · type'}),
+  S('resources','Literature','/resources?k=literature'),
+  S('resources','Video detail','/video/XDSs1PeAaRc'),
+  S('resources','Law detail','/res/law/24'),
+  S('resources','Podcast detail','/res/podcast/1'),
+  S('resources','Submit a link','/submit')]],
+ ['community','Community','Members directory, public profiles with friends and media, friends-only messages and the IC Team.',[
+  S('community','Members','/community'),
+  S('community','Member profile','/member/Wijay',{n:'Info · Friends · Posts · Media'}),
+  S('community','Messages','/dm/Wijay',{n:'Friends-only chat'}),
+  S('community','IC Team','/community?k=team'),
+  S('community','Advisory board','/community?k=team&team=advisory')]],
+ ['account','Account','Notifications, my profile, subscriptions to themes, settings, password and profile editing.',[
+  S('account','Notifications','/notifications'),
+  S('account','Account hub','/me'),
+  S('account','Account — guest','/me',{a:0,n:'Sign-in card'}),
+  S('account','My profile','/profile'),
+  S('account','Subscriptions','/subscriptions'),
+  S('account','Settings','/settings'),
+  S('account','Edit profile','/edit-profile'),
+  S('account','Change password','/change-password?fill=1',{n:'Strength meter + rules'}),
+  S('account','Password updated','/change-password?done=1'),
+  S('account','Saved','/saved',{n:'Empty state'})]],
+ ['admin','Moderator & admin','Role-based tools: review submitted resources and manage who can do what.',[
+  S('admin','Hub — Moderator','/me',{r:'Moderator'}),
+  S('admin','Moderation queue','/moderation',{r:'Moderator',n:'Approve or reject'}),
+  S('admin','Approved','/moderation?s=approved',{r:'Moderator'}),
+  S('admin','Users','/users-roles',{r:'Admin'}),
+  S('admin','Roles','/users-roles?k=roles',{r:'Admin'}),
+  S('admin','Not allowed','/moderation',{n:'Role gate'})]],
+ ['about','About, quiz & legal','The story of the forum, the “Are you a Commoner?” survey (7 yes/no questions) and the supporting pages.',[
+  S('about','What are commons','/about/commons'),
+  S('about','Who is a commoner','/about/commoner'),
+  S('about','Purpose of IC','/about/purpose'),
+  S('about','Survey — intro','/quiz',{n:'Are you a Commoner?'}),
+  S('about','Survey — question','/quiz?i=0',{n:'Yes / No with illustration'}),
+  S('about','Survey — explanation','/quiz?i=2&a=1',{n:'Why it is commoning'}),
+  S('about','Survey — question 4','/quiz?i=3'),
+  S('about','Survey — thank you','/quiz?done=1&y=6',{n:'Result summary'}),
+  S('about','Contact us','/contact'),
+  S('about','Terms of use','/terms')]]
+];
+const sn = document.getElementById('secnav'), host = document.getElementById('screens');
+let total = 0;
+SCREENS.forEach(([id, title, blurb, list]) => {
+  total += list.length;
+  sn.insertAdjacentHTML('beforeend', `<a href="#s-${id}">${title}</a>`);
+  const phones = list.map(s => {
+    const q = `?embed=1&auth=${s.a ? 1 : 0}${s.r ? '&role=' + s.r : ''}${s.s ? '&scroll=' + s.s : ''}${s.sh ? '&sheet=' + s.sh : ''}`;
+    const hash = '#' + s.u;
+    const full = `index.html?auth=${s.a ? 1 : 0}${s.r ? '&role=' + s.r : ''}${hash}`;
+    return `<div class="pn"><div class="fr"><iframe loading="lazy" title="${s.t}" src="index.html${q}${hash}"></iframe></div><div class="cp"><b>${s.t}</b>${s.n ? `<span>${s.n}</span>` : ''}<a href="${full}" target="_blank"><i data-lucide="external-link"></i> Open</a></div></div>`;
+  }).join('');
+  host.insertAdjacentHTML('beforeend', `<section class="blk" id="s-${id}"><div class="wrap"><div class="sh"><div><span class="k">Screens · ${list.length}</span><h2>${title}</h2></div><p>${blurb}</p></div><div class="phones">${phones}</div></div></section>`);
+});
+document.getElementById('n-screens').textContent = total;
+lucide.createIcons();
+</script>
+</body>
+</html>
