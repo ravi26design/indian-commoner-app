@@ -1237,3 +1237,10 @@ button.vthumb{cursor:pointer;position:relative}
 .wl-in{min-height:100%}
 .sp-mark{width:150px;height:150px;border-radius:46px;margin:0}
 .sp-mark svg{width:106px;height:106px}
+
+/* Splash: text-only wordmark */
+.sp-word{display:flex;flex-direction:column;align-items:center;gap:0;margin:0;font-family:var(--serif);font-weight:900;line-height:.92;letter-spacing:-.05em;text-align:center;animation:spword 1s cubic-bezier(.2,.9,.3,1) both}
+.sp-word span{font-size:58px;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.22)}
+.sp-word em{font-style:normal;font-size:58px;background:linear-gradient(180deg,#f3ecb4 0%,#d9c96a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;position:relative;padding-bottom:14px}
+.sp-word em::after{content:"";position:absolute;left:50%;bottom:0;width:56px;height:4px;margin-left:-28px;border-radius:4px;background:rgba(255,255,255,.55)}
+@keyframes spword{0%{opacity:0;transform:translateY(14px) scale(.96);letter-spacing:-.02em}100%{opacity:1;transform:none;letter-spacing:-.05em}}

@@ -7,7 +7,7 @@ const vcard = (v, full) => `<button class="vcard ${full ? 'full' : ''}" data-go=
 
 /* ---------------------------- Splash / onboarding ---------------------------- */
 R('/splash', () => ({
-  cls: 'splash', html: `<div class="sp-mark"><svg viewBox="0 0 64 64" role="img" aria-label="Indian Commoner"><circle cx="23" cy="26" r="16" fill="#e8f5f1"/><circle cx="41" cy="26" r="16" fill="#e3d98f"/><circle cx="32" cy="42" r="16" fill="#5fc4b6"/><circle cx="32" cy="34" r="6" fill="#fff"/></svg></div>`,
+  cls: 'splash', html: `<h1 class="sp-word"><span>Indian</span><em>Commoner</em></h1>`,
   mount() { if (!EMBED || window.__fromLogout) { const lo = window.__fromLogout; window.__fromLogout = false; setTimeout(() => { if (location.hash.startsWith('#/splash')) replace(lo ? '/welcome' : (S.onboarded ? '/home' : '/onboarding')); }, 2000); } }
 }));
 
