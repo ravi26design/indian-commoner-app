@@ -255,7 +255,8 @@ function boot() {
   fitDevice(); addEventListener('resize', fitDevice);
   const clock = $('.statusbar .time'); if (clock) clock.textContent = '9:41';
   if (EMBED) document.body.classList.add('embed');
-  if (!location.hash) location.hash = (EMBED || S.onboarded) ? '#/home' : '#/splash';
+  if (!EMBED && !S.authed) { window.__fromLogout = !!S.onboarded; location.hash = '#/splash'; }   // signed-out visitors always start from the splash
+  else if (!location.hash) location.hash = (EMBED || S.onboarded) ? '#/home' : '#/splash';
   render();
   const SH = QS.get('sheet');   // design-board helper: open a bottom sheet on load
   if (SH) setTimeout(() => {
