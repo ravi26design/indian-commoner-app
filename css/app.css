@@ -1311,3 +1311,13 @@ button.vthumb{cursor:pointer;position:relative}
 .stat3 .sti{width:36px;height:36px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 8px}
 .stat3 .sti svg{width:18px;height:18px}
 .stat3 div{padding:14px 8px 12px}
+
+/* Account stats: tappable tinted cards */
+.stat3{gap:10px;padding:14px 16px 0}
+.stat3 .sti3{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;background:#fff;border:1px solid #e6ebe1;border-radius:22px;padding:14px 14px 12px;box-shadow:none;transition:transform .15s}
+.stat3 .sti3:active{transform:scale(.97)}
+.stat3 .sti3::after{content:"";position:absolute;right:-22px;top:-22px;width:74px;height:74px;border-radius:50%;background:var(--sb);opacity:.7}
+.stat3 .sti3 .sti{position:relative;z-index:1;width:36px;height:36px;border-radius:12px;background:var(--sb);color:var(--sc);display:grid;place-items:center;margin:0 0 12px}
+.stat3 .sti3 .sti svg{width:18px;height:18px}
+.stat3 .sti3 b{position:relative;z-index:1;font:900 28px/1 var(--serif);color:var(--ink);letter-spacing:-.03em}
+.stat3 .sti3 span{position:relative;z-index:1;margin-top:5px;font:800 12px var(--serif);color:var(--muted)}
