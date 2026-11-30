@@ -1235,3 +1235,5 @@ button.vthumb{cursor:pointer;position:relative}
 .wl-by img{height:22px;filter:brightness(0) invert(1)}
 .welcome{display:flex;flex-direction:column;height:100%;min-height:100%}
 .wl-in{min-height:100%}
+.sp-mark{width:150px;height:150px;border-radius:46px;margin:0}
+.sp-mark svg{width:106px;height:106px}
