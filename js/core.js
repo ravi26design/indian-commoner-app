@@ -220,7 +220,8 @@ function render(force) {
   if (res.tab && tb.dataset.active !== res.tab) renderTabs(res.tab);
   document.querySelector('.statusbar').classList.toggle('hide', false);
   document.querySelector('.statusbar').classList.toggle('on-black', !!res.black);
-  document.querySelector('.statusbar').classList.toggle('dark', res.cls === 'splash' || res.cls === 'welcome');
+  document.querySelector('.statusbar').classList.toggle('dark', res.cls === 'splash');
+  document.querySelector('.statusbar').classList.toggle('on-white', res.cls === 'welcome');
   { const sb = document.querySelector('.statusbar'); sb.style.background = ''; sb.style.color = ''; }
   icons();
   if (res.mount) res.mount(view, q, params);
