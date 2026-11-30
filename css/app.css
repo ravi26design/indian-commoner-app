@@ -1328,3 +1328,10 @@ button.vthumb{cursor:pointer;position:relative}
 .stat3 .sti3 b,.stat3 .sti3 span{text-align:center}
 .wl2-txt h1{font-size:25px;white-space:nowrap}
 .wl2-txt h1{font-size:29px}
+
+/* Map zoom controls + keep the state card above the bottom bar */
+.leaflet-control-zoom{display:flex!important;flex-direction:column;border:0!important;box-shadow:0 8px 20px -8px rgba(10,40,36,.45)!important;border-radius:16px!important;overflow:hidden;margin:14px 14px 0 0!important}
+.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:42px!important;font:700 24px var(--serif)!important;color:var(--green-d)!important;background:#fff!important;border:0!important;border-radius:0!important;display:grid;place-items:center;text-indent:0}
+.leaflet-control-zoom a+a{border-top:1px solid #e6ebe1!important}
+.leaflet-control-zoom a:active{background:var(--green-soft)!important}
+.maplegend{bottom:calc(var(--tabh) + 10px)}
