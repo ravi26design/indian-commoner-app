@@ -1298,3 +1298,7 @@ button.vthumb{cursor:pointer;position:relative}
 .wl2-ghost{background:#fff;color:var(--green-d);border:1.5px solid #cfd9cb}
 .wl2-guest{color:var(--green-d)}
 .wl2{padding-top:14px}
+.cap-box{gap:10px;min-width:0}
+.cap-box .inp{min-width:0;flex:1 1 0!important}
+.cap-box .inp input{min-width:0;width:100%}
+.cap-box canvas{flex:none;max-width:100%}
