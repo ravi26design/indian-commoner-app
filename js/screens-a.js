@@ -53,20 +53,15 @@ ACT['onb-next'] = el => { const i = +el.dataset.i; if (i < 2) replace('/onboardi
 ACT['onb-prev'] = el => replace('/onboarding?i=' + (+el.dataset.i - 1));
 
 R('/welcome', () => ({
-  cls: 'welcome', html: `<div class="wl-hero"><img src="assets/img/hero-home.jpg" alt=""></div>
-  <div class="wl-in">
-    <div class="wl-top"><div class="wl-brand"><span class="wl-mk"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="23" cy="26" r="16" fill="#e8f5f1"/><circle cx="41" cy="26" r="16" fill="#e3d98f"/><circle cx="32" cy="42" r="16" fill="#5fc4b6"/><circle cx="32" cy="34" r="6" fill="#fff"/></svg></span><b>Indian Commoner</b></div>
-      <button class="chip wl-lang" data-act="lang">${I('languages')} ${LANGS.find(l => l[0] === S.lang)[1]}</button></div>
-    <div class="wl-stats"><span>${I('messages-square')} ${THREADS.length}+ discussions</span><span>${I('map-pin')} ${STATES.length} states</span><span>${I('library-big')} 30+ laws</span></div>
-    <div class="wl-body">
-      <h1>Security,<br>Sustainability,<br><em>Sovereignty</em></h1>
-      <p>A forum for individuals and organisations across India and beyond who care about the commons — our shared lands, waters, forests and knowledge.</p>
-      <div class="wl-btns">
-        <button class="btn btn-light block" data-go="/login">${I('smartphone')} Sign in with mobile or email</button>
-        <button class="btn block wl-ghost" data-go="/register">Create an account</button>
-        <button class="btn btn-ghost block wl-guest" data-act="guest">Continue as guest ${I('arrow-right')}</button>
-      </div>
-      <div class="wl-by"><span>A forum by</span><img src="assets/img/cense-logo.png" alt="CenSE"><img src="assets/img/fes-logo.svg" alt="FES"></div>
+  cls: 'welcome', html: `<div class="wl2">
+    <div class="wl2-top"><b>Indian Commoner</b><button class="wl2-lang" data-act="lang" aria-label="Language">${I('languages')} ${LANGS.find(l => l[0] === S.lang)[1]}</button></div>
+    <div class="wl2-img"><img src="assets/img/hero-home.jpg" alt=""></div>
+    <div class="wl2-txt"><h1>Security,<br>Sustainability,<br>Sovereignty</h1>
+      <p>A forum for people and organisations who care about the commons — our shared lands, waters, forests and knowledge.</p></div>
+    <div class="wl2-btns">
+      <button class="btn btn-light block" data-go="/login">${I('smartphone')} Sign in with mobile or email</button>
+      <button class="btn block wl2-ghost" data-go="/register">Create an account</button>
+      <button class="wl2-guest" data-act="guest">Continue as guest ${I('arrow-right')}</button>
     </div></div>`
 }));
 ACT.guest = () => { S.onboarded = true; save(); tabTo('/home'); };
