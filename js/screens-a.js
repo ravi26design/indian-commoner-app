@@ -57,7 +57,7 @@ R('/welcome', () => ({
     <div class="wl2-top"><b>Indian Commoner</b><button class="wl2-lang" data-act="lang" aria-label="Language">${I('languages')} ${LANGS.find(l => l[0] === S.lang)[1]}</button></div>
     <div class="wl2-img"><img src="assets/img/hero-home.jpg" alt=""></div>
     <div class="wl2-txt"><h1>Security, Sustainability,<br>Sovereignty</h1>
-      <p>A forum for people and organisations who care about the commons — our shared lands, waters, forests and knowledge.</p></div>
+      <p>A forum for people and organisations who care about the commons - our shared lands, waters, forests and knowledge.</p></div>
     <div class="wl2-btns">
       <button class="btn btn-light block" data-go="/login">${I('smartphone')} Sign in with mobile or email</button>
       <button class="btn block wl2-ghost" data-go="/register">Create an account</button>
