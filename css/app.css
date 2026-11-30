@@ -1323,3 +1323,4 @@ button.vthumb{cursor:pointer;position:relative}
 .stat3 .sti3 span{position:relative;z-index:1;margin-top:5px;font:800 12px var(--serif);color:var(--muted)}
 .stat3 .sti3{padding:18px 14px 14px}
 .stat3 .sti3 b{margin-top:6px}
+.stat3 .sti3::after{display:none!important}
