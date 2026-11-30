@@ -1245,3 +1245,6 @@ button.vthumb{cursor:pointer;position:relative}
 .sp-word em::after{content:"";position:absolute;left:50%;bottom:0;width:56px;height:4px;margin-left:-28px;border-radius:4px;background:rgba(255,255,255,.55)}
 @keyframes spword{0%{opacity:0;transform:translateY(14px) scale(.96);letter-spacing:-.02em}100%{opacity:1;transform:none;letter-spacing:-.05em}}
 .statusbar.dark{z-index:6}
+.splash{background:#000!important}
+.sp-word span,.sp-word em{color:#fff!important;-webkit-text-fill-color:#fff;background:none!important;text-shadow:none}
+.sp-word em::after{background:rgba(255,255,255,.6)}
