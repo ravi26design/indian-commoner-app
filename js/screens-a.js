@@ -27,13 +27,9 @@ const ONB = [
   { bg: 'linear-gradient(180deg,#f8f9f4 0%,#d9efeb 38%,#f2f8f4 100%)', h: 'Talk about the <em>commons</em>, in your language', p: 'Ask a question, share what you saw in the field, or describe a problem in your village — type, speak or attach photos.',
     art: () => `<img class="onb-photo" src="assets/img/hero-home.jpg" alt="Community members discussing the commons">` },
   { bg: 'linear-gradient(180deg,#f8f9f4 0%,#f5efcf 38%,#faf8ec 100%)', h: 'Explore conversations <em>by place</em>', p: 'See where commoners are talking — from Andhra Pradesh to Meghalaya — and open any state to read its discussions.',
-    art: () => `${onbMap()}<div class="oc-float" style="left:-16px;top:10px;font-size:12.5px">${I('map-pin')} <span>17 states</span></div><div class="oc-float" style="right:-14px;bottom:18px;font-size:12.5px">${I('messages-square')} <span>73 discussions</span></div>` },
+    art: () => `<img class="onb-photo" src="assets/img/about-hero.jpg" style="object-position:30% center" alt="Community members by a lake">` },
   { bg: 'linear-gradient(180deg,#f8f9f4 0%,#dde9f7 38%,#f3f7fb 100%)', h: 'Learn from a <em>curated library</em>', p: 'Videos, podcasts, webinars, news and 30+ laws and regulations on commons — each tagged to the eight forum themes.',
-    art: () => `<div class="ol-stack">
-      <div class="olc"><img src="${yt('XDSs1PeAaRc')}" alt=""><div><span class="olk">${I('circle-play')} Video</span><b>Safeguarding the Global Commons</b></div></div>
-      <div class="olc"><span class="oli" style="background:#e6f3f1;color:#015c54">${I('podcast')}</span><div><span class="olk">${I('podcast')} Podcast</span><b>Commoning #8: Water Commons</b></div></div>
-      <div class="olc"><span class="oli" style="background:#f6f3e1;color:#8a7a2a">${I('scale')}</span><div><span class="olk">${I('scale')} Law</span><b>Rajasthan Panchayati Raj Act, 1994</b></div></div></div>
-      <div class="oc-float" style="right:-10px;top:6px;font-size:12.5px">${I('library-big')} <span>30+ laws</span></div>` }
+    art: () => `<img class="onb-photo" src="assets/img/purpose-hero.jpg" style="object-position:58% center" alt="Villagers learning together">` }
 ];
 R('/onboarding', (p, q) => {
   const i = Math.min(+(q.i || 0), 2), s = ONB[i];
