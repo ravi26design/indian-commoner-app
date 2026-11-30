@@ -1207,3 +1207,31 @@ button.vthumb{cursor:pointer;position:relative}
 .sp-mark{width:132px;height:132px;border-radius:40px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
 .sp-mark svg{width:92px;height:92px}
 .sp-mark svg circle{fill-opacity:1!important}
+
+/* Welcome screen redesign */
+.welcome{background:#013f39;position:relative;overflow:hidden}
+.wl-hero{position:absolute;left:0;right:0;top:0;height:58%}
+.wl-hero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08)}
+.wl-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,50,45,.55) 0%,rgba(1,50,45,.08) 30%,rgba(1,63,57,.55) 74%,#013f39 100%)}
+.wl-in{position:relative;flex:1;display:flex;flex-direction:column;padding:22px 22px 30px;color:#fff;z-index:1}
+.wl-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wl-brand{display:flex;align-items:center;gap:9px;background:rgba(1,50,45,.38);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px 6px 6px}
+.wl-brand b{font:900 15px var(--serif);letter-spacing:-.02em}
+.wl-mk{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.wl-mk svg{width:22px;height:22px}
+.wl-lang{background:rgba(1,50,45,.38)!important;backdrop-filter:blur(10px);border-color:rgba(255,255,255,.3)!important;color:#fff!important}
+.wl-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-bottom:16px}
+.wl-stats span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:7px 12px;font:800 12px var(--serif)}
+.wl-stats svg{width:14px;height:14px;color:#e3d98f}
+.wl-body h1{font-size:34px;line-height:1.06;letter-spacing:-.035em;margin:0 0 10px}
+.wl-body h1 em{font-style:normal;color:#e3d98f}
+.wl-body p{opacity:.88;font-size:14.5px;line-height:1.55;margin-bottom:22px}
+.wl-btns{display:grid;gap:10px}
+.wl-btns .btn{height:52px}
+.wl-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.wl-guest{color:#e3d98f!important;height:44px!important}
+.wl-by{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;opacity:.75}
+.wl-by span{font:700 11px var(--serif);letter-spacing:.08em;text-transform:uppercase}
+.wl-by img{height:22px;filter:brightness(0) invert(1)}
+.welcome{display:flex;flex-direction:column;height:100%;min-height:100%}
+.wl-in{min-height:100%}
