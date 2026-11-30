@@ -13,7 +13,7 @@ R('/splash', () => ({
     <div class="sp-tag">Security · Sustainability · Sovereignty</div>
     <div class="sp-load"><i></i><i></i><i></i></div>
     <div class="by">A forum by<div class="lg"><img src="assets/img/cense-logo.png" alt="CenSE"><img src="assets/img/fes-logo.svg" alt="FES"></div></div>`,
-  mount() { if (!EMBED) setTimeout(() => { if (location.hash.startsWith('#/splash')) replace(S.onboarded ? '/home' : '/onboarding'); }, 2400); }
+  mount() { if (!EMBED || window.__fromLogout) { const lo = window.__fromLogout; window.__fromLogout = false; setTimeout(() => { if (location.hash.startsWith('#/splash')) replace(lo ? '/welcome' : (S.onboarded ? '/home' : '/onboarding')); }, 2400); } }
 }));
 
 const onbMap = () => {

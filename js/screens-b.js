@@ -222,7 +222,7 @@ R('/me', () => {
     <div class="partners" style="padding-top:22px"><div class="logos"><img src="assets/img/cense-logo.png" alt=""><img src="assets/img/fes-logo.svg" alt=""></div><p>Indian Commoner · CC-BY 4.0 License</p></div></div>`,
     mount() {} };
 });
-ACT.signout = () => confirmSheet({ title: 'Sign out?', text: 'You can sign back in any time with a one-time password.', ok: 'Sign out', icon: 'log-out', onOk: () => { S.authed = false; S.role = 'Member'; save(); toast('Signed out', 'log-out'); tabTo('/home'); } });
+ACT.signout = () => confirmSheet({ title: 'Sign out?', text: 'You can sign back in any time with a one-time password.', ok: 'Sign out', icon: 'log-out', onOk: () => { S.authed = false; S.role = 'Member'; save(); window.__fromLogout = true; tabTo('/splash'); } });
 
 R('/saved', () => { const items = [...S.saved].map(k => { const m = /^(\D+)(\d+)$/.exec(k); return m && RES_SET[m[1]] ? [m[1], +m[2]] : null; }).filter(Boolean);
   return { html: bar('Saved resources') + `<div class="scroll"><div class="pad">${items.length ? `<div class="list">${items.map(([k, i]) => resRow(RES_SET[k][i], k, i)).join('')}</div>` : `<div class="empty"><div class="eic">${I('bookmark')}</div><h3>Nothing saved yet</h3><p>Tap “Save for later” on any resource to keep it here.</p><button class="btn btn-primary" data-tab="/resources">Browse resources</button></div>`}</div></div>` }; });
@@ -345,7 +345,7 @@ R('/settings', () => {
     <div class="pad" style="margin-top:22px"><button class="btn btn-outline block" style="color:var(--red);border-color:#f3c9d1" data-act="signout">${I('log-out')} Sign out</button></div></div>`,
     mount(v) { const f = $('#freq', v); if (f) f.onclick = e => { const x = e.target.closest('[data-f]'); if (!x) return; S.settings.freq = x.dataset.f; save(); $$('button', f).forEach(y => y.classList.toggle('on', y === x)); toast('Notification frequency updated', 'bell'); }; } };
 });
-ACT.deact = () => confirmSheet({ title: 'Deactivate your account?', text: 'Your profile and posts are hidden until you sign in again. Nothing is deleted.', ok: 'Deactivate', danger: true, icon: 'user-minus', onOk: () => { S.authed = false; S.role = 'Member'; save(); toast('Account deactivated', 'user-minus'); tabTo('/home'); } });
+ACT.deact = () => confirmSheet({ title: 'Deactivate your account?', text: 'Your profile and posts are hidden until you sign in again. Nothing is deleted.', ok: 'Deactivate', danger: true, icon: 'user-minus', onOk: () => { S.authed = false; S.role = 'Member'; save(); window.__fromLogout = true; tabTo('/splash'); } });
 ACT.delreq = () => confirmSheet({ title: 'Request deletion?', text: 'We will review your request and erase your account and personal data as required by our privacy policy. You will be emailed when it is done.', ok: 'Send request', danger: true, icon: 'trash-2', onOk: () => { toast('Deletion request sent', 'check'); } });
 ACT.set = el => { const k = el.dataset.k; S.settings[k] = S.settings[k] ? 0 : 1; el.classList.toggle('on'); save(); if (k === 'push' && !S.settings.push) sheet(`<h2>Push notifications are off</h2><p class="sub">You will not get alerts on this phone. Replies, followed discussions and moderation updates will still appear in the Notifications tab inside the app. You can turn push back on any time, and your phone’s own settings must also allow notifications for Indian Commoner.</p><div class="acts"><button class="btn btn-primary block" data-close>Got it</button></div>`); else toast('Saved', 'check'); };
 
