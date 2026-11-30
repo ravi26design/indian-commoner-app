@@ -1302,3 +1302,8 @@ button.vthumb{cursor:pointer;position:relative}
 .cap-box .inp{min-width:0;flex:1 1 0!important}
 .cap-box .inp input{min-width:0;width:100%}
 .cap-box canvas{flex:none;max-width:100%}
+
+/* Profile photo avatar */
+.avatar.pimg,.acct-hero .avatar.pimg{background:#e9b872!important;overflow:hidden;padding:0}
+.avatar.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.acct-hero .avatar.pimg{width:72px;height:72px;border:2px solid rgba(255,255,255,.7)}
