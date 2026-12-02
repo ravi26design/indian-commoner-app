@@ -1383,3 +1383,7 @@ button.vthumb{cursor:pointer;position:relative}
 .bn-t::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,40,36,0) 38%,rgba(1,40,36,.66) 100%)}
 .bn-t span,.bn-t i{z-index:1}
 .bn-t span{position:relative}
+
+/* Submit a resource: 'Where should it appear?' is one swipeable row that runs to the screen edges */
+#sk.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px;-webkit-overflow-scrolling:touch}
+#sk.chips .chip{flex:none}

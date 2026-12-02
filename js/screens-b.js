@@ -416,7 +416,7 @@ R('/contribute', () => {
 R('/submit', () => {
   if (!S.authed) return { html: bar('Submit a resource') + `<div class="empty" style="margin-top:50px"><div class="eic">${I('lock')}</div><h3>Sign in to submit a link</h3><button class="btn btn-primary" data-go="/login">Sign in</button></div>` };
   return { html: bar('Submit a resource') + `<div class="scroll" style="padding:0 20px 30px"><p class="muted" style="margin-bottom:18px">Share a report, video or law on commons. A moderator reviews every submission before it appears.</p>
-    <div class="field"><label>Where should it appear?</label><div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible" id="sk">${['Videos', 'Podcasts', 'Literature', 'Newsfeed', 'Laws and Regulations'].map((k, i) => `<button class="chip ${i === 3 ? 'on' : ''}" data-k="${k}">${k}</button>`).join('')}</div></div>
+    <div class="field"><label>Where should it appear?</label><div class="chips" id="sk">${['Videos', 'Podcasts', 'Literature', 'Newsfeed', 'Laws and Regulations'].map((k, i) => `<button class="chip ${i === 3 ? 'on' : ''}" data-k="${k}">${k}</button>`).join('')}</div></div>
     <div class="field"><label>Title</label><div class="inp"><input id="sb-t" placeholder="Headline or title"></div></div>
     <div class="field"><label>Link</label><div class="inp">${I('link')}<input id="sb-u" type="url" placeholder="https://"></div></div>
     <div class="field"><label>Source <span class="opt">(optional)</span></label><div class="inp"><input id="sb-s" placeholder="e.g. Mongabay India"></div></div>
