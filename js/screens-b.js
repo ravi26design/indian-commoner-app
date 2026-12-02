@@ -298,13 +298,13 @@ const ST = { pending: ['Pending', 'clock', '#9a7b1c', '#f6f3e1'], progress: ['In
 R('/offline', () => {
   S.offline = S.offline || []; S.outbox = S.outbox || [];
   const dl = S.offline.map(k => { const m = /^(\D+)(\d+)$/.exec(k); const x = m && RES_SET[m[1]] && RES_SET[m[1]][+m[2]]; return x ? [k, m[1], +m[2], x] : null; }).filter(Boolean);
-  const row = o => { const [l, ic, col, bg] = ST[o.st]; return `<div class="orow"><span class="nic" style="--ns:${bg};--nc:${col}">${I(ic)}</span><div style="flex:1;min-width:0"><b>${esc(o.t)}</b><small>${esc(o.k)} · ${esc(o.when)}</small><span class="ost" style="color:${col}">${l}</span></div>${o.st === 'failed' ? `<button class="btn btn-outline sm" data-act="retry" data-id="${o.id}">${I('rotate-cw')} Retry</button>` : ''}</div>`; };
+  const row = o => { const [l, ic, col, bg] = ST[o.st]; return `<div class="orow2" style="--ns:${bg};--nc:${col}"><div class="o-main"><span class="o-ic ${o.st === 'progress' ? 'spin' : ''}">${I(ic)}</span><div class="o-tx"><b>${esc(o.t)}</b><small>${esc(o.k)} · ${esc(o.when)}</small></div><span class="o-pill">${l}</span></div>${o.st === 'failed' ? `<button class="btn btn-outline sm o-retry" data-act="retry" data-id="${o.id}">${I('rotate-cw')} Retry</button>` : ''}</div>`; };
+  const waiting = S.outbox.filter(o => o.st === 'pending' || o.st === 'failed').length;
   return { html: bar('Offline & sync') + `<div class="scroll" style="padding-bottom:40px"><div class="pad">
-    <div class="syncc"><span class="nic" style="--ns:#e6f3f1;--nc:#015c54">${I('cloud')}</span><div style="flex:1"><b>${S.outbox.some(o => o.st === 'pending' || o.st === 'failed') ? S.outbox.filter(o => o.st === 'pending' || o.st === 'failed').length + ' item(s) waiting to sync' : 'Everything is synced'}</b><small>Contributions you prepare offline are saved on this phone and sent when you are back online.</small></div></div>
-    <button class="btn btn-primary block" style="margin:12px 0 4px" data-act="sync">${I('refresh-cw')} Sync now</button>
-    <div class="kicker" style="margin:22px 2px 10px">Pending contributions</div>
+    <div class="aboutc syc"><div class="syc-top"><span class="syc-ic">${I(waiting ? 'cloud-upload' : 'circle-check')}</span><div><h2>${waiting ? waiting + ' item(s) waiting to sync' : 'Everything is synced'}</h2><p>Contributions you prepare offline are saved on this phone and sent when you are back online.</p></div></div>
+      <button class="btn btn-light block" data-act="sync">${I('refresh-cw')} Sync now</button></div>
+    <div class="kicker" style="margin:24px 2px 10px">Pending contributions</div>
     <div class="tcards">${S.outbox.length ? S.outbox.map(row).join('') : `<div class="empty"><div class="eic">${I('inbox')}</div><h3>Nothing waiting</h3><p>Stories, comments and media you write offline appear here.</p></div>`}</div>
-    
   </div></div>` };
 });
 ACT.retry = el => { const o = S.outbox.find(x => x.id === +el.dataset.id); if (!o) return; o.st = 'progress'; render(true); setTimeout(() => { o.st = 'done'; o.when = 'Just now'; save(); if (location.hash.startsWith('#/offline')) render(true); toast('Uploaded', 'check'); }, 1400); };

@@ -1387,3 +1387,25 @@ button.vthumb{cursor:pointer;position:relative}
 /* Submit a resource: 'Where should it appear?' is one swipeable row that runs to the screen edges */
 #sk.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px;-webkit-overflow-scrolling:touch}
 #sk.chips .chip{flex:none}
+
+/* Offline & sync: green status card with the Sync button, contributions as rows with a tinted status tile and pill */
+.syc{position:relative;overflow:hidden;padding:20px}
+.syc::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;border:28px solid rgba(255,255,255,.07);pointer-events:none}
+.syc>*{position:relative;z-index:1}
+.syc-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.syc-ic{flex:none;width:52px;height:52px;border-radius:17px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.syc-ic i{width:25px;height:25px;stroke-width:1.8}
+.syc h2{font-size:19px;line-height:1.2;margin:2px 0 6px}
+.syc p{font-size:13.5px;line-height:1.5}
+.syc .btn{box-shadow:0 12px 22px -12px rgba(0,0,0,.35)}
+.orow2{background:#fff;border:1px solid #e6ebe1;border-radius:20px;box-shadow:var(--sh);padding:14px 16px}
+.o-main{display:flex;align-items:center;gap:13px}
+.o-ic{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--ns);color:var(--nc)}
+.o-ic i{width:21px;height:21px}
+.o-ic.spin i{animation:o-spin 1.1s linear infinite}
+@keyframes o-spin{to{transform:rotate(360deg)}}
+.o-tx{flex:1;min-width:0}
+.o-tx b{display:block;font:800 14.5px/1.3 var(--serif);color:var(--ink)}
+.o-tx small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.o-pill{flex:none;align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--ns);color:var(--nc);font:800 11px var(--serif);letter-spacing:.02em}
+.o-retry{margin:12px 0 0 57px}
