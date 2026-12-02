@@ -1455,3 +1455,9 @@ button.vthumb{cursor:pointer;position:relative}
 .rp2 .btnrow .btn{height:38px;font-size:13px}
 .rp2 .btnrow .btn-outline{border-width:1px}
 .rp2 .btnrow .btn-danger{background:var(--red-soft);color:var(--red);border:1px solid #f3c9d1;box-shadow:none}
+
+/* Reported content, empty state: illustration instead of a bare icon, sitting a little below the tabs */
+.rp-empty{padding:64px 32px 40px}
+.rp-empty .eart{width:250px;max-width:76%;margin:0 auto 10px}
+.rp-empty h3{font-size:21px;margin-bottom:8px}
+.rp-empty p{font-size:14.5px;line-height:1.55;max-width:260px;margin:0 auto}
