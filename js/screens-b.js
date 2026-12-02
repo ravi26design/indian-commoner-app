@@ -378,23 +378,13 @@ ACT.chpw = () => sheet(`<h2>Change password</h2><p class="sub">Keep your account
 }));
 
 /* ---------------------------- Admin ---------------------------- */
-/* Reported content card: type chip + status pill, the reported text as a quote, who reported it and why, then the actions */
-const RPST = { Pending: ['#6f6620', '#f6f3e1', 'clock'], 'Under review': ['#2f6fb0', '#e8f0fa', 'search'], Resolved: ['#2d7a3e', '#e6f3e8', 'circle-check'], Rejected: ['#5c5f55', '#eceee6', 'circle-x'] };
-const RPTY = { Comment: 'message-square', Discussion: 'messages-square' };
-const rpCard = x => {
-  const [c, bg, ic] = RPST[x.st] || RPST.Pending, isOpen = x.st === 'Pending' || x.st === 'Under review';
-  return `<div class="subcard2 rpc"><div class="rp-h"><span class="rp-ty">${I(RPTY[x.ty] || 'flag')} ${esc(x.ty)}</span><span class="rp-st" style="--c:${c};--bg:${bg}">${I(ic)} ${esc(x.st)}</span><span class="rp-when">${esc(x.when)}</span></div>
-    <blockquote class="rp-q">${esc(x.t)}</blockquote>
-    <div class="rp-meta"><span class="rp-by">${av(x.by, 'sm')}<span>Reported by <b>${esc(x.by)}</b></span></span><span class="rp-why">${I('flag')} ${esc(x.why)}</span></div>
-    ${x.log ? `<div class="note" style="margin-top:12px">${I('history')}<span>${esc(x.log)}</span></div>` : ''}
-    ${isOpen ? `<div class="btnrow"><button class="btn btn-outline sm" data-act="rp-op" data-op="keep" data-id="${x.id}">${I('check')} Keep</button><button class="btn btn-outline sm" data-act="rp-op" data-op="hide" data-id="${x.id}">${I('eye-off')} Hide</button><button class="btn btn-danger sm" data-act="rp-op" data-op="remove" data-id="${x.id}">${I('trash-2')} Remove</button></div>` : ''}</div>`;
-};
 R('/reports', (p, q) => {
   const mod = ['Moderator', 'Admin'].includes(S.role) && S.authed;
   if (!mod) return { html: bar('Reported content') + `<div class="empty" style="margin-top:50px"><div class="eic">${I('shield-alert')}</div><h3>Moderators only</h3><p>Sign in with the Moderator role to review reported content.</p><button class="btn btn-primary" data-go="/login">Sign in</button></div>` };
   S.reports = S.reports || []; const f = q.s || 'open', open = x => x.st === 'Pending' || x.st === 'Under review', list = S.reports.filter(x => f === 'open' ? open(x) : !open(x));
-  return { html: bar('Reported content') + `<div class="pad rp-tabs" style="margin-bottom:10px"><div class="seg"><button class="${f === 'open' ? 'on' : ''}" data-act="rep" data-go="/reports?s=open">Open <span class="counter">${S.reports.filter(open).length}</span></button><button class="${f === 'done' ? 'on' : ''}" data-act="rep" data-go="/reports?s=done">Closed <span class="counter">${S.reports.filter(x => !open(x)).length}</span></button></div></div>
-    <div class="scroll"><div class="stack">${list.length ? list.map(rpCard).join('') : `<div class="empty"><div class="eic">${I('inbox')}</div><h3>No reports here</h3><p>Reports made by members appear in this list.</p></div>`}</div></div>` };
+  return { html: bar('Reported content') + `<div class="pad" style="margin-bottom:10px"><div class="seg"><button class="${f === 'open' ? 'on' : ''}" data-act="rep" data-go="/reports?s=open">Open <span class="counter">${S.reports.filter(open).length}</span></button><button class="${f === 'done' ? 'on' : ''}" data-act="rep" data-go="/reports?s=done">Closed <span class="counter">${S.reports.filter(x => !open(x)).length}</span></button></div></div>
+    <div class="scroll"><div class="stack">${list.length ? list.map(x => `<div class="subcard2"><div class="sh"><span class="tag" style="--tags:#e6f3f1;--tagc:#015c54">${esc(x.ty)}</span><span class="tag" style="--tags:#f6f3e1;--tagc:#6f6620">${esc(x.st)}</span><span class="muted" style="font-size:12px;margin-left:auto">${esc(x.when)}</span></div><h3 style="font-size:15px">${esc(x.t)}</h3><div class="by">Reported by <b>${esc(x.by)}</b> · ${esc(x.why)}</div>${x.log ? `<div class="note" style="margin-top:10px">${I('history')}<span>${esc(x.log)}</span></div>` : ''}
+      ${open(x) ? `<div class="btnrow"><button class="btn btn-outline sm" data-act="rp-op" data-op="keep" data-id="${x.id}">${I('check')} Keep</button><button class="btn btn-outline sm" data-act="rp-op" data-op="hide" data-id="${x.id}">${I('eye-off')} Hide</button><button class="btn btn-danger sm" data-act="rp-op" data-op="remove" data-id="${x.id}">${I('trash-2')} Remove</button></div>` : ''}</div>`).join('') : `<div class="empty"><div class="eic">${I('inbox')}</div><h3>No reports here</h3><p>Reports made by members appear in this list.</p></div>`}</div></div>` };
 });
 ACT['rp-op'] = el => { const x = (S.reports || []).find(r => r.id === +el.dataset.id); if (!x) return; const op = el.dataset.op; x.st = op === 'keep' ? 'Rejected' : 'Resolved'; x.log = (op === 'keep' ? 'No action taken' : op === 'hide' ? 'Hidden from members' : 'Removed') + ' by ' + ME.name + ' · just now'; save(); render(true); toast('Report ' + x.st.toLowerCase(), 'check'); };
 R('/moderation', (p, q) => {
