@@ -325,7 +325,7 @@ R('/settings', () => {
   const gh = (ic, t) => `<div class="grp-h sg"><span class="sg-ic">${I(ic)}</span>${t}</div>`;
   const fq = [['instant', 'Instant'], ['daily', 'Daily digest'], ['weekly', 'Weekly']];
   return { html: bar('Account settings') + `<div class="scroll" style="padding-bottom:40px">
-    <div class="pad" style="padding-top:14px"><div class="list">${li('key-round', 'Change password', 'Keep your account secure', '/change-password')}${li('pencil', 'Edit profile', 'Name, photo and contact details', '/edit-profile')}</div></div>
+    <div class="pad" style="padding-top:14px"><div class="list"><button class="li" data-act="chpw"><span class="lic">${I('key-round')}</span><span class="lt"><b>Change password</b><small>Keep your account secure</small></span>${I('chevron-right', 'chev')}</button></div></div>
     ${gh('bell', 'Notifications')}<div class="pad"><div class="list">${sw('push', 'Push notifications', 'Get alerts on this phone even when the app is closed.', 'smartphone')}${sw('notifyReplies', 'Replies and comments', 'When someone responds to my discussions or contributions.', 'messages-square')}${sw('notifyFollowed', 'Followed content', 'Updates on discussions, themes, topics and places I follow.', 'bell-ring')}${sw('notifyNew', 'New discussions, resources and news', 'Content relevant to my interests and subscriptions.', 'newspaper')}${sw('notifyMod', 'Moderation actions', 'When a moderator acts on my content or a report I made.', 'shield-check')}${sw('notifyFriends', 'New followers', 'When someone starts following me.', 'user-plus')}${sw('notifyUploads', 'Decisions on my submissions', 'When a moderator approves or declines a resource I submitted.', 'inbox')}
       <div class="prefrow freqrow"><div class="fr-h"><span class="pr-ic">${I('clock')}</span><div><b>How often</b><p>Choose how often you want to be notified.</p></div></div><div class="seg" id="freq">${fq.map(([k, l]) => `<button class="${S.settings.freq === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div></div></div></div>
     ${gh('languages', 'Language')}<div class="pad"><div class="list"><button class="prefrow" style="width:100%;text-align:left" data-act="lang"><span class="pr-ic">${I('globe')}</span><div><b>Interface language</b><p>${S.lang} · saved to your account</p></div>${I('chevron-right', 'chev')}</button></div></div>
@@ -346,28 +346,37 @@ R('/edit-profile', () => ({ html: bar('Edit profile') + `<div class="scroll" sty
   <button class="btn btn-primary block" id="ep-save" style="margin-top:6px">Save changes</button></div>`,
   mount(v) { $('#ep-save', v).onclick = () => { ME.name = $('#ep-n', v).value || ME.name; ME.email = $('#ep-e', v).value; ME.phone = $('#ep-p', v).value; ME.loc = $('#ep-l', v).value; ME.org = $('#ep-o', v).value; ME.desig = $('#ep-d', v).value; ME.initials = ini(ME.name); toast('Profile updated', 'check'); back('/profile'); }; } }));
 
-R('/change-password', (p, q) => {
-  if (q.done) return { html: bar('Change password') + `<div style="flex:1;display:grid;place-items:center;text-align:center;padding:30px"><div><div class="ok-badge">${I('check')}</div><h1 style="font-size:26px;margin-bottom:8px">Password updated</h1><p class="muted" style="margin-bottom:24px">Use your new password the next time you sign in.</p><button class="btn btn-primary" data-back>Done</button></div></div>` };
+/* Change password: one form and one set of checks, used in the bottom sheet (Account settings) and on the /change-password page */
+const pwFields = (fill, cancel) => {
   const eye = id => `<button type="button" data-eye="${id}" class="cbtn" style="width:30px;height:30px;color:var(--faint)">${I('eye')}</button>`;
-  return { html: bar('Change password') + `<div class="scroll" style="padding:0 20px 30px"><p class="muted" style="margin-bottom:18px">Passwords follow the platform’s OWASP-aligned policy. Choose a strong password you don’t use anywhere else.</p>
-    <div class="field"><label>Current password</label><div class="inp">${I('lock')}<input id="cp-c" type="password" placeholder="Enter your current password" value="${q.fill ? '••••••••' : ''}">${eye('cp-c')}</div></div>
-    <div class="field"><label>New password</label><div class="inp">${I('key-round')}<input id="cp-n" type="password" placeholder="At least 12 characters" value="${q.fill ? 'Commons#2026!ok' : ''}">${eye('cp-n')}</div><div class="meter"><span id="pm"></span></div><p class="hint" id="ph">Use 12+ characters with a mix of letters, numbers and symbols.</p>
+  return `<div class="pwintro"><span class="pw-ic">${I('shield-check')}</span><p>Passwords follow the platform’s OWASP-aligned policy. Choose a strong password you don’t use anywhere else.</p></div>
+    <div class="field"><label>Current password</label><div class="inp">${I('lock')}<input id="cp-c" type="password" placeholder="Enter your current password" value="${fill ? '••••••••' : ''}">${eye('cp-c')}</div></div>
+    <div class="field"><label>New password</label><div class="inp">${I('key-round')}<input id="cp-n" type="password" placeholder="At least 12 characters" value="${fill ? 'Commons#2026!ok' : ''}">${eye('cp-n')}</div><div class="meter4" id="pm"><span></span><span></span><span></span><span></span></div><p class="hint" id="ph">Use 12+ characters with a mix of letters, numbers and symbols.</p>
       <ul class="rules" id="rl"><li data-r="len">${I('circle')} At least 12 characters</li><li data-r="case">${I('circle')} Upper and lower case letters</li><li data-r="num">${I('circle')} A number</li><li data-r="sym">${I('circle')} A symbol (for example ! ? # %)</li></ul></div>
-    <div class="field"><label>Confirm new password</label><div class="inp">${I('key-round')}<input id="cp-m" type="password" placeholder="Type the new password again" value="${q.fill ? 'Commons#2026!ok' : ''}">${eye('cp-m')}</div><p class="hint" id="pmt"></p></div>
-    <div style="display:flex;gap:10px"><button class="btn btn-outline" style="flex:1" data-back>Cancel</button><button class="btn btn-primary" style="flex:2" id="cp-go" disabled>${I('check')} Update password</button></div></div>`,
-    mount(v) {
+    <div class="field"><label>Confirm new password</label><div class="inp">${I('key-round')}<input id="cp-m" type="password" placeholder="Type the new password again" value="${fill ? 'Commons#2026!ok' : ''}">${eye('cp-m')}</div><p class="hint" id="pmt"></p></div>
+    <div style="display:flex;gap:10px"><button class="btn btn-outline" style="flex:1" ${cancel}>Cancel</button><button class="btn btn-primary" style="flex:2" id="cp-go" disabled>${I('check')} Update password</button></div>`;
+};
+const pwMount = (v, done) => {
       const n = $('#cp-n', v), m = $('#cp-m', v), go_ = $('#cp-go', v);
       const chk = () => { const x = n.value, ok = { len: x.length >= 12, case: /[A-Z]/.test(x) && /[a-z]/.test(x), num: /[0-9]/.test(x), sym: /[^A-Za-z0-9]/.test(x) }, sc = Object.values(ok).filter(Boolean).length;
         $$('#rl li', v).forEach(li_ => { const g = ok[li_.dataset.r]; li_.classList.toggle('ok', g); li_.querySelector('i,svg').outerHTML = I(g ? 'check-circle-2' : 'circle'); }); icons();
-        const pm = $('#pm', v); pm.style.width = x ? (sc * 25) + '%' : '0'; pm.style.background = ['', 'var(--red)', '#d9922b', '#7cb342', 'var(--green)'][sc] || 'var(--red)';
+        const col = ['', 'var(--red)', '#d9922b', '#7cb342', 'var(--green)'][sc] || 'var(--red)'; $$('#pm span', v).forEach((seg, i) => { seg.style.background = x && i < sc ? col : ''; });
         $('#ph', v).textContent = !x ? 'Use 12+ characters with a mix of letters, numbers and symbols.' : ['Weak — add numbers, symbols or length.', 'Weak — add numbers, symbols or length.', 'Getting there — try a longer mix of characters.', 'Good password.', 'Strong password.'][sc];
         const match = m.value && m.value === x; $('#pmt', v).textContent = m.value ? (match ? 'Passwords match.' : 'Passwords don’t match yet.') : ''; $('#pmt', v).className = 'hint' + (m.value && !match ? ' err' : '');
         go_.disabled = !(sc === 4 && match && $('#cp-c', v).value); };
       n.oninput = m.oninput = $('#cp-c', v).oninput = chk; chk();
-      $$('[data-eye]', v).forEach(b => b.onclick = () => { const i = $('#' + b.dataset.eye, v); i.type = i.type === 'password' ? 'text' : 'password'; });
-      go_.onclick = () => replace('/change-password?done=1');
-    } };
+      $$('[data-eye]', v).forEach(b => b.onclick = () => { const i = $('#' + b.dataset.eye, v); i.type = i.type === 'password' ? 'text' : 'password'; b.innerHTML = I(i.type === 'password' ? 'eye' : 'eye-off'); icons(); });
+      go_.onclick = done;
+};
+R('/change-password', (p, q) => {
+  if (q.done) return { html: bar('Change password') + `<div style="flex:1;display:grid;place-items:center;text-align:center;padding:30px"><div><div class="ok-badge">${I('check')}</div><h1 style="font-size:26px;margin-bottom:8px">Password updated</h1><p class="muted" style="margin-bottom:24px">Use your new password the next time you sign in.</p><button class="btn btn-primary" data-back>Done</button></div></div>` };
+  return { html: bar('Change password') + `<div class="scroll" style="padding:0 20px 30px">${pwFields(q.fill, 'data-back')}</div>`,
+    mount(v) { pwMount(v, () => replace('/change-password?done=1')); } };
 });
+ACT.chpw = () => sheet(`<h2>Change password</h2><p class="sub">Keep your account secure.</p>${pwFields(false, 'data-close')}`, sh => pwMount(sh, () => {
+  sh.innerHTML = `<div class="grab"></div><div class="center"><div class="modal-ic">${I('check')}</div><h2>Password updated</h2><p class="sub">Use your new password the next time you sign in.</p></div><div class="acts"><button class="btn btn-primary block" data-close>Done</button></div>`;
+  icons(); toast('Password updated', 'check');
+}));
 
 /* ---------------------------- Admin ---------------------------- */
 R('/reports', (p, q) => {
