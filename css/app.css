@@ -1085,7 +1085,7 @@ button.vthumb{cursor:pointer;position:relative}
 .list>.nrow small:last-child{font-weight:700;color:var(--muted);font-size:12px}
 
 /* Profile: taller banner, overlapping avatar, meta chips */
-.cover.pcover{height:176px;border-radius:0 0 28px 28px;overflow:hidden}
+.cover.pcover{height:196px;border-radius:0;overflow:hidden}
 .cover.pcover .ibtn.glass{background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.14)}
 .cover.pcover~.idrow{margin-top:-46px;align-items:flex-end}
 .cover.pcover~.idrow .avatar{width:96px;height:96px;font-size:34px;border-width:5px;box-shadow:0 6px 18px rgba(1,92,84,.22)}
@@ -1360,3 +1360,10 @@ button.vthumb{cursor:pointer;position:relative}
 .socg a:active{transform:scale(.97)}
 .socg a span{flex:none;width:38px;height:38px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center}
 .socg a i{width:19px;height:19px}
+
+/* Profile: photo banner (square corners) with a soft shade for the buttons, identity details as a quiet list */
+.cover.pcover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,44,40,.34) 0%,rgba(0,44,40,0) 40%,rgba(0,44,40,.14) 100%);pointer-events:none}
+.cover.pcover .ibtn.glass{box-shadow:0 4px 12px -2px rgba(0,30,28,.3)}
+.pmeta{flex-direction:column;flex-wrap:nowrap;gap:8px;padding:14px 20px 0}
+.pmeta span{background:none;border:0;border-radius:0;padding:0;gap:10px;font:700 13.5px var(--serif);color:var(--muted)}
+.pmeta svg{width:16px;height:16px;color:var(--green)}

@@ -264,11 +264,13 @@ const BANNERS = [
   const img = "url('data:image/svg+xml," + encodeURIComponent(svg).replace(/'/g, '%27') + "') center bottom/cover no-repeat";
   BANNERS.forEach(b => { b[2] = img + ', ' + b[2]; });
 })();
+/* real photograph, no sun/hills overlay: the default profile banner */
+BANNERS.unshift(['hills', 'Green hills', "url('assets/img/governing-hero.jpg') center 42%/cover no-repeat, linear-gradient(135deg,#015c54 0%,#2a9d8f 100%)"]);
 const coverBg = () => { const c = S.cover; if (c && c.t === 'img') return `url('${c.src}') center/cover no-repeat, ${BANNERS[0][2]}`; const b = BANNERS.find(x => x[0] === (c && c.id)); return b ? b[2] : ''; };
 const coverCss = () => 'background:' + (coverBg() || BANNERS[0][2]);
 const coverCls = () => 'cv-img';
 ACT.banner = () => {
-  let pick = S.cover ? { ...S.cover } : { t: 'lib', id: 'forest' };
+  let pick = S.cover ? { ...S.cover } : { t: 'lib', id: BANNERS[0][0] };
   const bgOf = c => c.t === 'img' ? `url('${c.src}') center/cover no-repeat, ${BANNERS[0][2]}` : (BANNERS.find(x => x[0] === c.id) || BANNERS[0])[2];
   sheet(`<div class="bn"><h2>Profile banner</h2><p class="sub">Choose from the library or upload your own photo.</p>
     <div class="bn-prev" id="bn-prev"></div>
