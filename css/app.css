@@ -1441,3 +1441,23 @@ button.vthumb{cursor:pointer;position:relative}
 .sheet .acts.cfrow{display:flex;gap:10px;margin-top:24px}
 .sheet .acts.cfrow .btn{flex:1;padding:0 12px}
 .sheet .acts.cfrow .btn-danger{box-shadow:0 10px 20px -10px rgba(200,52,79,.65)}
+
+/* Reported content: quote block, coloured status pill, reason chip, actions under a divider */
+.rp-tabs .seg button:not(.on) .counter{background:#c3cab9}
+.rpc{padding:16px}
+.rp-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.rp-ty,.rp-st{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px 0 9px;border-radius:999px;font:800 11.5px var(--serif)}
+.rp-ty{background:var(--green-soft);color:var(--green-d)}
+.rp-st{background:var(--bg);color:var(--c)}
+.rp-ty i,.rp-st i{width:13px;height:13px}
+.rp-when{margin-left:auto;font-size:12px;color:var(--muted-2)}
+.rp-q{margin:0 0 14px;padding:12px 14px;background:#f4f7f1;border-left:3px solid var(--green);border-radius:4px 14px 14px 4px;font:800 15px/1.4 var(--serif);color:var(--ink)}
+.rp-meta{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.rp-by{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+.rp-by b{color:var(--ink)}
+.rp-by .avatar.sm{width:28px;height:28px;font-size:11px}
+.rp-why{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:999px;background:var(--red-soft);color:var(--red);font:700 12px var(--serif)}
+.rp-why i{width:13px;height:13px}
+.rpc .btnrow{margin-top:14px;padding-top:14px;border-top:1px solid #eef1ea}
+.rpc .btnrow .btn{height:40px;font-size:13px}
+.rpc .btnrow .btn-danger{box-shadow:0 8px 16px -10px rgba(200,52,79,.65)}
