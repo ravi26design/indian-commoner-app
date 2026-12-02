@@ -1497,3 +1497,7 @@ button.vthumb{cursor:pointer;position:relative}
 .ap-ill img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;transform:scale(1.3)}
 .ap-empty h3{font-size:20px;margin-bottom:6px}
 .ap-empty p{font-size:14px;line-height:1.55;max-width:260px;margin:0 auto 16px}
+
+/* Reported content empty state: flat illustration, no photo frame */
+.rp-ill.rp-svg{height:auto;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;margin:0 0 18px}
+.rp-ill.rp-svg img{width:100%;max-width:290px;height:auto;margin:0 auto;object-fit:contain;transform:none}

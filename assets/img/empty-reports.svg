@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" fill="none">
+  <defs><clipPath id="cc"><circle cx="160" cy="108" r="92"/></clipPath>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f3f1"/><stop offset="1" stop-color="#f6f3e1"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f9a8e"/><stop offset="1" stop-color="#015c54"/></linearGradient>
+  </defs>
+  <ellipse cx="160" cy="214" rx="104" ry="9" fill="#01796f" fill-opacity=".1"/>
+  <circle cx="160" cy="108" r="92" fill="url(#g1)"/>
+  <circle cx="160" cy="108" r="92" stroke="#dbe9e3" stroke-width="1.5"/>
+  <!-- hills -->
+  <path clip-path="url(#cc)" d="M60 168c26-22 56-30 100-28 40 2 72 12 100 32v40H60z" fill="#d5e8e2" opacity=".75"/>
+  <!-- back cards -->
+  <g transform="rotate(-9 108 120)"><rect x="70" y="84" width="82" height="62" rx="12" fill="#fff" stroke="#e6ebe1"/><rect x="82" y="98" width="38" height="6" rx="3" fill="#cfe5df"/><rect x="82" y="112" width="56" height="5" rx="2.5" fill="#e6ebe1"/><rect x="82" y="123" width="44" height="5" rx="2.5" fill="#e6ebe1"/></g>
+  <g transform="rotate(9 212 120)"><rect x="170" y="84" width="82" height="62" rx="12" fill="#fff" stroke="#e6ebe1"/><rect x="182" y="98" width="38" height="6" rx="3" fill="#ece3b5"/><rect x="182" y="112" width="56" height="5" rx="2.5" fill="#e6ebe1"/><rect x="182" y="123" width="44" height="5" rx="2.5" fill="#e6ebe1"/></g>
+  <!-- shield -->
+  <path d="M160 52l46 16v38c0 31-20 52-46 62-26-10-46-31-46-62V68z" fill="#015c54" opacity=".16" transform="translate(0 6)"/>
+  <path d="M160 46l46 16v38c0 31-20 52-46 62-26-10-46-31-46-62V62z" fill="url(#g2)"/>
+  <path d="M160 46l46 16v38c0 31-20 52-46 62" fill="#fff" opacity=".08"/>
+  <path d="M160 58l34 12v30c0 23-14 40-34 48-20-8-34-25-34-48V70z" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M143 104l12 12 23-25" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- flag -->
+  <g transform="translate(222 52)"><path d="M0 40V0" stroke="#a89c50" stroke-width="3.5" stroke-linecap="round"/><path d="M2 3h26l-6 8 6 8H2z" fill="#a89c50"/></g>
+  <!-- leaves -->
+  <g transform="translate(84 150)"><path d="M0 40C-2 22 6 8 20 0c2 18-4 34-20 40z" fill="#2a9d8f"/><path d="M0 40C8 28 12 18 20 0" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/></g>
+  <g transform="translate(66 164)"><path d="M0 26C-1 14 5 5 14 0c1 12-3 22-14 26z" fill="#a89c50" opacity=".85"/></g>
+  <!-- sparkles -->
+  <g fill="#a89c50"><circle cx="86" cy="64" r="3.5"/><circle cx="246" cy="148" r="3"/><circle cx="104" cy="44" r="2"/></g>
+  <g stroke="#2a9d8f" stroke-width="2.5" stroke-linecap="round"><path d="M250 98v10M245 103h10"/><path d="M70 112v8M66 116h8"/></g>
+</svg>
