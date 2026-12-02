@@ -1377,3 +1377,9 @@ button.vthumb{cursor:pointer;position:relative}
 .pmeta{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 18px;padding:16px 24px 0}
 .pmeta span{font-size:13.5px}
 .pmeta span:nth-child(3){flex-basis:100%;justify-content:center}
+
+/* Banner library: image tiles with a soft shade so the white label reads on pale illustrations */
+.bn-t{height:70px}
+.bn-t::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,40,36,0) 38%,rgba(1,40,36,.66) 100%)}
+.bn-t span,.bn-t i{z-index:1}
+.bn-t span{position:relative}

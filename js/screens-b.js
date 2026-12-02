@@ -244,28 +244,15 @@ ACT.upload = () => toast('Choose files to upload (up to 25 MB)', 'upload');
 ACT.cover = () => toast('Cover image picker', 'image');
 /* Profile banner: library + upload from phone */
 const BANNERS = [
-  ['forest', 'Forest', 'linear-gradient(135deg,#015c54 0%,#2a9d8f 55%,#a89c50 100%)'],
-  ['dawn', 'Dawn', 'linear-gradient(135deg,#c9824a 0%,#e9b872 50%,#f4dfa8 100%)'],
-  ['river', 'River', 'linear-gradient(135deg,#17506b 0%,#2f89a6 55%,#8fd0d6 100%)'],
-  ['paddy', 'Paddy field', 'linear-gradient(135deg,#4b7a1f 0%,#8ab53a 55%,#d7e08a 100%)'],
-  ['soil', 'Red soil', 'linear-gradient(135deg,#7a3b25 0%,#b4623b 55%,#dca06b 100%)'],
-  ['dusk', 'Dusk', 'linear-gradient(135deg,#3b3a6b 0%,#7a5a9c 55%,#e0a1b0 100%)'],
-  ['monsoon', 'Monsoon', 'linear-gradient(135deg,#2b3d44 0%,#53727a 55%,#a8bfc2 100%)'],
-  ['millet', 'Millet', 'linear-gradient(135deg,#8a6d1a 0%,#c9a43a 55%,#efdc8f 100%)']
-];
-/* turn each gradient into a landscape banner image (sun + layered hills) */
-(() => {
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">'
-    + '<circle cx="312" cy="58" r="26" fill="#fff" fill-opacity=".8"/><circle cx="312" cy="58" r="44" fill="#fff" fill-opacity=".14"/>'
-    + '<path d="M0 118 C60 84 110 96 170 112 C230 128 290 86 400 104 L400 180 L0 180Z" fill="#000" fill-opacity=".14"/>'
-    + '<path d="M0 140 C70 112 130 128 200 138 C270 148 330 118 400 132 L400 180 L0 180Z" fill="#000" fill-opacity=".24"/>'
-    + '<path d="M0 164 C80 146 150 156 220 162 C290 168 350 150 400 158 L400 180 L0 180Z" fill="#000" fill-opacity=".36"/>'
-    + '<path d="M60 40 q6 -6 12 0 q6 -6 12 0 M110 62 q5 -5 10 0 q5 -5 10 0" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
-  const img = "url('data:image/svg+xml," + encodeURIComponent(svg).replace(/'/g, '%27') + "') center bottom/cover no-repeat";
-  BANNERS.forEach(b => { b[2] = img + ', ' + b[2]; });
-})();
-/* real photograph, no sun/hills overlay: the default profile banner */
-BANNERS.unshift(['hills', 'Green hills', "url('assets/img/governing-hero.jpg') center 42%/cover no-repeat, linear-gradient(135deg,#015c54 0%,#2a9d8f 100%)"]);
+  /* a real photograph, then the forum's own banner illustrations (same ones as the web profile): [id, name, full image, small image] */
+  ['hills', 'Green hills', 'assets/img/governing-hero.jpg', 'assets/img/governing-hero.jpg'],
+  ['lake', 'Lake and hills', 'banner-01'], ['forest', 'Forest', 'banner-02'], ['bloom', 'Wildflowers', 'banner-03'], ['coast', 'Coast', 'banner-04'], ['village', 'Village', 'banner-05'],
+  ['woods', 'Woodland', 'banner-09'], ['reflect', 'Reflections', 'banner-11'], ['leaves', 'Leaves', 'banner-13'], ['mist', 'Misty hills', 'banner-14'], ['contour', 'Contours', 'banner-12']
+].map(([id, name, full, thumb]) => {
+  const f = thumb ? full : 'assets/img/banners/' + full + '.jpg', t = thumb || 'assets/img/banners/card/' + full + '.jpg';
+  const css = u => "url('" + u + "') center/cover no-repeat, #5f8a63";
+  return [id, name, css(f), css(t)];
+});
 const coverBg = () => { const c = S.cover; if (c && c.t === 'img') return `url('${c.src}') center/cover no-repeat, ${BANNERS[0][2]}`; const b = BANNERS.find(x => x[0] === (c && c.id)); return b ? b[2] : ''; };
 const coverCss = () => 'background:' + (coverBg() || BANNERS[0][2]);
 const coverCls = () => 'cv-img';
@@ -274,7 +261,7 @@ ACT.banner = () => {
   const bgOf = c => c.t === 'img' ? `url('${c.src}') center/cover no-repeat, ${BANNERS[0][2]}` : (BANNERS.find(x => x[0] === c.id) || BANNERS[0])[2];
   sheet(`<div class="bn"><h2>Profile banner</h2><p class="sub">Choose from the library or upload your own photo.</p>
     <div class="bn-prev" id="bn-prev"></div>
-    <div class="bn-grid">${BANNERS.map(([id, n, g]) => `<button class="bn-t" data-bid="${id}" style="background:${g}" aria-label="${n}"><span>${n}</span><i>${I('check')}</i></button>`).join('')}</div>
+    <div class="bn-grid">${BANNERS.map(([id, n, g, tg]) => `<button class="bn-t" data-bid="${id}" style="background:${tg}" aria-label="${n}"><span>${n}</span><i>${I('check')}</i></button>`).join('')}</div>
     <input type="file" id="bn-file" accept="image/*" hidden>
     <button class="btn btn-outline block" id="bn-up">${I('upload')} Upload from phone</button>
     <div class="acts" style="margin-top:10px"><button class="btn btn-primary block" id="bn-save">Use this banner</button><button class="btn btn-ghost block" data-close>Cancel</button></div></div>`, sh => {
