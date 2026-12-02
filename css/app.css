@@ -1469,3 +1469,31 @@ button.vthumb{cursor:pointer;position:relative}
 .mq2 .why i,.mq2 .why svg{color:var(--green)}
 .mq2 .btnrow .btn-primary{box-shadow:0 8px 16px -10px rgba(1,121,111,.55)}
 .mq2 .btnrow .btn-outline{border-width:1px}
+
+/* Approval page */
+.mq-tabs{margin-bottom:10px}
+.aphero{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:24px;margin-bottom:12px;background:linear-gradient(135deg,#e6f3f1 0%,#f6f3e1 100%);border:1px solid #dbe9e3;position:relative;overflow:hidden}
+.aphero::after{content:"";position:absolute;right:-26px;top:-26px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.55)}
+.aphero .aph-ic{position:relative;z-index:1;width:46px;height:46px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 10px 18px -10px rgba(1,121,111,.7)}
+.aphero .aph-ic svg{width:22px;height:22px}
+.aphero div{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px}
+.aphero b{font:900 20px/1.15 var(--serif);color:var(--ink);letter-spacing:-.02em}
+.aphero span:not(.aph-ic){font:700 13px var(--serif);color:var(--muted)}
+.aphero.approved .aph-ic{background:#2a9d8f}
+.aphero.rejected{background:linear-gradient(135deg,#fbeceb 0%,#f6f3e1 100%);border-color:#f1d9d6}
+.aphero.rejected .aph-ic{background:var(--red);box-shadow:0 10px 18px -10px rgba(190,60,60,.6)}
+.apchips .chip{display:inline-flex;align-items:center;gap:6px}
+.apchips .chip svg{width:15px;height:15px;flex:none}
+.apchips .chip em{font:900 11px var(--serif);font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;background:#eef1ea;color:var(--muted)}
+.apchips .chip.on em{background:rgba(255,255,255,.22);color:#fff}
+.mq2 .sh .tag{display:inline-flex;align-items:center;gap:5px}
+.mq2 .sh .tag svg{width:13px;height:13px}
+.mq2 .why{margin:2px 0 10px;padding:8px 10px;border-radius:12px;background:#f5f7f1;color:var(--muted);min-width:0}
+.mq2 .why span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.mq2 .apby{display:flex;align-items:center;gap:8px}
+.mq2 .apav{width:22px;height:22px;border-radius:50%;background:var(--green-soft,#e6f3f1);color:var(--green-d);display:grid;place-items:center;font:900 11px var(--serif);font-style:normal;text-transform:uppercase}
+.ap-empty{padding:18px 4px 40px;text-align:center}
+.ap-ill{height:150px;border-radius:26px;overflow:hidden;margin:0 0 22px;background:#efe6cf;border:1px solid #e6ebe1}
+.ap-ill img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;transform:scale(1.3)}
+.ap-empty h3{font-size:20px;margin-bottom:6px}
+.ap-empty p{font-size:14px;line-height:1.55;max-width:260px;margin:0 auto 16px}
