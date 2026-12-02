@@ -1518,3 +1518,8 @@ button.vthumb{cursor:pointer;position:relative}
 .stat3 .sti3 b{margin-top:0;font-size:24px;color:var(--sc)}
 .stat3 .sti3 span{margin-top:4px;color:var(--ink-2)}
 .stat3 .sti3 .sti{background:var(--sc)!important;color:#fff!important;box-shadow:none!important}
+/* Account stats: solid coloured cards, circular icon chip */
+.stat3 .sti3{background:var(--sc)!important;border-color:transparent!important}
+.stat3 .sti3 .sti{background:#fff!important;color:var(--sc)!important;border-radius:50%!important;box-shadow:none!important}
+.stat3 .sti3 b,.stat3 .sti3 span{color:#fff!important}
+.stat3 .sti3 span{opacity:.92}
