@@ -97,21 +97,6 @@ function trow(t) {
 }
 
 /* Empty-state illustration: a village pond scene seen through a magnifier */
-const EMPTY_REPORTS_ART = `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="No reports">
-  <ellipse cx="120" cy="156" rx="104" ry="12" fill="#e6f3f1"/>
-  <circle cx="120" cy="88" r="76" fill="#eef6f3"/>
-  <circle cx="190" cy="48" r="13" fill="#f3e9ab"/>
-  <path d="M30 140c18-24 44-32 68-24 16 6 26 4 42-6 22-14 52-10 76 30z" fill="#cde8e1"/>
-  <path d="M12 154c26-18 58-20 86-10 26 9 50 4 76-8 22-10 46-6 58 18z" fill="#8ccbbf"/>
-  <rect x="38" y="116" width="7" height="30" rx="3" fill="#8a6a45"/>
-  <circle cx="41" cy="106" r="18" fill="#2a9d8f"/><circle cx="30" cy="116" r="11" fill="#01796f"/><circle cx="53" cy="115" r="11" fill="#2a9d8f"/>
-  <rect x="196" y="122" width="5" height="22" rx="2.5" fill="#8a6a45"/>
-  <circle cx="198.5" cy="116" r="12" fill="#01796f"/>
-  <path d="M120 38l36 13v28c0 24-15 41-36 49-21-8-36-25-36-49V51z" fill="#fff" stroke="#015c54" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M104 86l12 12 22-25" fill="none" stroke="#a89c50" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M70 40q5-6 10 0M82 30q4-5 8 0" stroke="#015c54" fill="none" stroke-width="2" stroke-linecap="round"/>
-  <path d="M168 24v8M164 28h8M60 82v8M56 86h8" stroke="#a89c50" stroke-width="2.4" stroke-linecap="round"/>
-</svg>`;
 const EMPTY_SEARCH_ART = `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nothing found">
   <ellipse cx="120" cy="156" rx="104" ry="12" fill="#e6f3f1"/>
   <circle cx="120" cy="88" r="76" fill="#eef6f3"/>

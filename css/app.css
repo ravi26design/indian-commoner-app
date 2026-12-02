@@ -1456,8 +1456,9 @@ button.vthumb{cursor:pointer;position:relative}
 .rp2 .btnrow .btn-outline{border-width:1px}
 .rp2 .btnrow .btn-danger{background:var(--red-soft);color:var(--red);border:1px solid #f3c9d1;box-shadow:none}
 
-/* Reported content, empty state: illustration instead of a bare icon, sitting a little below the tabs */
-.rp-empty{padding:64px 32px 40px}
-.rp-empty .eart{width:250px;max-width:76%;margin:0 auto 10px}
+/* Reported content, empty state: one of the app's hand-painted village illustrations in a rounded frame, like the onboarding art */
+.rp-empty{padding:26px 4px 40px}
+.rp-ill{height:210px;border-radius:26px;overflow:hidden;margin:0 0 26px;background:#efe6cf;border:1px solid #e6ebe1;box-shadow:0 22px 40px -26px rgba(1,60,54,.5)}
+.rp-ill img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;transform:scale(1.08)}
 .rp-empty h3{font-size:21px;margin-bottom:8px}
-.rp-empty p{font-size:14.5px;line-height:1.55;max-width:260px;margin:0 auto}
+.rp-empty p{font-size:14.5px;line-height:1.55;max-width:270px;margin:0 auto}
