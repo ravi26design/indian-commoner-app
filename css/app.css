@@ -1517,3 +1517,4 @@ button.vthumb{cursor:pointer;position:relative}
 .stat3 .sti3 .sti svg{width:19px;height:19px}
 .stat3 .sti3 b{margin-top:0;font-size:24px;color:var(--sc)}
 .stat3 .sti3 span{margin-top:4px;color:var(--ink-2)}
+.stat3 .sti3 .sti{background:var(--sc)!important;color:#fff!important;box-shadow:none!important}
