@@ -1347,9 +1347,10 @@ button.vthumb{cursor:pointer;position:relative}
 .ctc{position:relative;overflow:hidden;padding:22px 20px 20px}
 .ctc::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;border:28px solid rgba(255,255,255,.07)}
 .ctc>*{position:relative;z-index:1}
-.ctc-ic{width:52px;height:52px;border-radius:17px;background:rgba(255,255,255,.16);display:grid;place-items:center;margin-bottom:18px}
+.ctc-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.ctc-ic{flex:none;width:52px;height:52px;border-radius:17px;background:rgba(255,255,255,.16);display:grid;place-items:center}
 .ctc-ic i{width:25px;height:25px;stroke-width:1.8}
-.ctc h2{margin:6px 0 18px}
+.ctc h2{margin:3px 0 0}
 .ctc .btn{padding:0 14px;font-size:14px;box-shadow:0 12px 22px -12px rgba(0,0,0,.35)}
 .ctl .li{padding:14px 16px}
 .ctl-logo{flex:none;width:86px;height:50px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:7px 9px}

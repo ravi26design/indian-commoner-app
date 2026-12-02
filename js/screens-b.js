@@ -456,7 +456,7 @@ R('/about/:k', p => {
     ${p.k === 'purpose' ? `<button class="btn btn-outline block" data-go="/team">${I('badge-check')} Meet the IC Team</button>` : `<button class="btn btn-primary block" data-chat>${I('message-circle-more')} Chat with us</button>`}</div></div>` };
 });
 R('/contact', () => ({ html: bar('Contact us') + `<div class="scroll" style="padding-bottom:40px"><div class="pad">
-  <div class="aboutc ctc"><span class="ctc-ic">${I('mail')}</span><div class="kicker">Get in touch</div><h2>Email the forum</h2><a class="btn btn-light block" href="mailto:admin@indiancommoner.org">${I('send')} admin@indiancommoner.org</a></div>
+  <div class="aboutc ctc"><div class="ctc-head"><span class="ctc-ic">${I('mail')}</span><div><div class="kicker">Get in touch</div><h2>Email the forum</h2></div></div><a class="btn btn-light block" href="mailto:admin@indiancommoner.org">${I('send')} admin@indiancommoner.org</a></div>
   <div class="kicker" style="margin:24px 2px 10px">Our parent organisations</div>
   <div class="list ctl"><a class="li" href="http://www.censeindia.org/" target="_blank" rel="noopener noreferrer"><span class="ctl-logo"><img src="assets/img/cense-logo.png" alt=""></span><span class="lt"><b>CenSE</b><small>Centre for Social Ecology</small></span>${I('external-link', 'chev')}</a><a class="li" href="https://fes.org.in/" target="_blank" rel="noopener noreferrer"><span class="ctl-logo"><img src="assets/img/fes-logo.svg" alt=""></span><span class="lt"><b>FES</b><small>Foundation for Ecological Security</small></span>${I('external-link', 'chev')}</a></div>
   <div class="kicker" style="margin:24px 2px 10px">Follow Indian Commoner</div>
