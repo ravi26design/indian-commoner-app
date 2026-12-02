@@ -1434,3 +1434,14 @@ button.vthumb{cursor:pointer;position:relative}
 .rules li i{width:18px;height:18px;color:var(--line-2)}
 .rules li.ok{font-weight:700}
 .field .hint{margin-top:8px}
+
+/* Confirmation sheets (sign out, deactivate, delete...): haloed icon, centred copy, Cancel and the action side by side */
+.sheet .center.cf{padding:10px 6px 0}
+.sheet .center.cf .modal-ic{width:72px;height:72px;margin:8px auto 22px;box-shadow:0 0 0 10px rgba(1,121,111,.07)}
+.sheet .center.cf .modal-ic.red{box-shadow:0 0 0 10px rgba(200,52,79,.07)}
+.sheet .center.cf .modal-ic i{width:30px;height:30px;stroke-width:1.8}
+.sheet .center.cf h2{font-size:22px;margin-bottom:8px}
+.sheet .center.cf .sub{font-size:14px;line-height:1.55;margin:0 auto 4px;max-width:30ch}
+.sheet .acts.cfrow{display:flex;gap:10px;margin-top:24px}
+.sheet .acts.cfrow .btn{flex:1;padding:0 12px}
+.sheet .acts.cfrow .btn-danger{box-shadow:0 10px 20px -10px rgba(200,52,79,.65)}

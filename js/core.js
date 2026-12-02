@@ -148,8 +148,8 @@ function needAuth(msg = 'Sign in to join the conversation') {
   return false;
 }
 function confirmSheet({ title, text, ok = 'Confirm', danger, icon = 'trash-2', onOk }) {
-  sheet(`<div class="center"><div class="modal-ic ${danger ? 'red' : ''}">${I(icon)}</div><h2>${esc(title)}</h2><p class="sub">${esc(text)}</p></div>
-    <div class="acts"><button class="btn ${danger ? 'btn-danger' : 'btn-primary'} block" id="cf-ok">${esc(ok)}</button><button class="btn btn-ghost block" data-close>Cancel</button></div>`,
+  sheet(`<div class="center cf"><div class="modal-ic ${danger ? 'red' : ''}">${I(icon)}</div><h2>${esc(title)}</h2><p class="sub">${esc(text)}</p></div>
+    <div class="acts cfrow"><button class="btn btn-outline" data-close>Cancel</button><button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="cf-ok">${esc(ok)}</button></div>`,
     s => $('#cf-ok', s).onclick = () => { closeSheet(); onOk && onOk(); });
 }
 function langSheet() {
