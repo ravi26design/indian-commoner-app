@@ -263,8 +263,7 @@ R('/home', () => {
       <button class="qa" data-go="/resources?k=webinars"><span class="qi q1">${I('monitor-play')}</span>Webinars</button>
       <button class="qa" data-go="/resources?k=videos"><span class="qi q2">${I('circle-play')}</span>Videos</button>
       <button class="qa" data-go="/resources?k=newsfeed"><span class="qi q5">${I('newspaper')}</span>Newsfeed</button>
-      <button class="qa" data-go="/resources?k=laws"><span class="qi q4">${I('scale')}</span>Laws</button>
-      <button class="qa" data-go="/about"><span class="qi q1">${I('info')}</span>About</button></div></div>
+      <button class="qa" data-go="/resources?k=laws"><span class="qi q4">${I('scale')}</span>Laws</button></div></div>
     <div class="sect"><div class="sect-h"><h2>Recent topics</h2></div>
       <div class="pad"><div class="tcards">${['santhals', 'khasi', 'revegetation', 'horizon', 'gbbc'].map(id => trow2(THREAD[id])).join('')}</div>
       <button class="btn btn-outline block" style="margin-top:14px" data-tab="/discuss">Go to forum ${I('arrow-right')}</button></div></div>
