@@ -349,8 +349,7 @@ R('/edit-profile', () => ({ html: bar('Edit profile') + `<div class="scroll" sty
 /* Change password: one form and one set of checks, used in the bottom sheet (Account settings) and on the /change-password page */
 const pwFields = (fill, cancel) => {
   const eye = id => `<button type="button" data-eye="${id}" class="cbtn" style="width:30px;height:30px;color:var(--faint)">${I('eye')}</button>`;
-  return `<div class="pwintro"><span class="pw-ic">${I('shield-check')}</span><p>Passwords follow the platform’s OWASP-aligned policy. Choose a strong password you don’t use anywhere else.</p></div>
-    <div class="field"><label>Current password</label><div class="inp">${I('lock')}<input id="cp-c" type="password" placeholder="Enter your current password" value="${fill ? '••••••••' : ''}">${eye('cp-c')}</div></div>
+  return `<div class="field"><label>Current password</label><div class="inp">${I('lock')}<input id="cp-c" type="password" placeholder="Enter your current password" value="${fill ? '••••••••' : ''}">${eye('cp-c')}</div></div>
     <div class="field"><label>New password</label><div class="inp">${I('key-round')}<input id="cp-n" type="password" placeholder="At least 12 characters" value="${fill ? 'Commons#2026!ok' : ''}">${eye('cp-n')}</div><div class="meter4" id="pm"><span></span><span></span><span></span><span></span></div><p class="hint" id="ph">Use 12+ characters with a mix of letters, numbers and symbols.</p>
       <ul class="rules" id="rl"><li data-r="len">${I('circle')} At least 12 characters</li><li data-r="case">${I('circle')} Upper and lower case letters</li><li data-r="num">${I('circle')} A number</li><li data-r="sym">${I('circle')} A symbol (for example ! ? # %)</li></ul></div>
     <div class="field"><label>Confirm new password</label><div class="inp">${I('key-round')}<input id="cp-m" type="password" placeholder="Type the new password again" value="${fill ? 'Commons#2026!ok' : ''}">${eye('cp-m')}</div><p class="hint" id="pmt"></p></div>
@@ -370,7 +369,7 @@ const pwMount = (v, done) => {
 };
 R('/change-password', (p, q) => {
   if (q.done) return { html: bar('Change password') + `<div style="flex:1;display:grid;place-items:center;text-align:center;padding:30px"><div><div class="ok-badge">${I('check')}</div><h1 style="font-size:26px;margin-bottom:8px">Password updated</h1><p class="muted" style="margin-bottom:24px">Use your new password the next time you sign in.</p><button class="btn btn-primary" data-back>Done</button></div></div>` };
-  return { html: bar('Change password') + `<div class="scroll" style="padding:0 20px 30px">${pwFields(q.fill, 'data-back')}</div>`,
+  return { html: bar('Change password') + `<div class="scroll" style="padding:6px 20px 30px">${pwFields(q.fill, 'data-back')}</div>`,
     mount(v) { pwMount(v, () => replace('/change-password?done=1')); } };
 });
 ACT.chpw = () => sheet(`<h2>Change password</h2><p class="sub">Keep your account secure.</p>${pwFields(false, 'data-close')}`, sh => pwMount(sh, () => {
