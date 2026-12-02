@@ -1412,8 +1412,6 @@ button.vthumb{cursor:pointer;position:relative}
 
 /* Account settings: icon tile on every row, icon-tile section headings, tidier 'How often' and language rows */
 .grp-h.sg{padding:26px 20px 10px;gap:9px;font-size:11.5px}
-.sg-ic{width:26px;height:26px;border-radius:9px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex:none}
-.sg-ic i{width:14px;height:14px}
 .pr-ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--green-soft);color:var(--green);display:grid;place-items:center}
 .pr-ic i{width:19px;height:19px}
 .prefrow{padding:15px 16px;gap:13px}

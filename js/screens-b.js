@@ -322,7 +322,7 @@ ACT['sub-sample'] = () => { toast(S.subs.size ? 'Sample notification sent — ch
 
 R('/settings', () => {
   const sw = (k, t, d, ic) => `<div class="prefrow"><span class="pr-ic">${I(ic)}</span><div><b>${t}</b><p>${d}</p></div><button class="switch ${S.settings[k] ? 'on' : ''}" data-act="set" data-k="${k}" role="switch" aria-label="${t}"></button></div>`;
-  const gh = (ic, t) => `<div class="grp-h sg"><span class="sg-ic">${I(ic)}</span>${t}</div>`;
+  const gh = (ic, t) => `<div class="grp-h sg">${t}</div>`;
   const fq = [['instant', 'Instant'], ['daily', 'Daily digest'], ['weekly', 'Weekly']];
   return { html: bar('Account settings') + `<div class="scroll" style="padding-bottom:40px">
     <div class="pad" style="padding-top:14px"><div class="list"><button class="li" data-act="chpw"><span class="lic">${I('key-round')}</span><span class="lt"><b>Change password</b><small>Keep your account secure</small></span>${I('chevron-right', 'chev')}</button></div></div>
