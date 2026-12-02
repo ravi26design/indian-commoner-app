@@ -69,10 +69,12 @@ const T = k => (TR[S.lang] || TR.English)[k] || TR.English[k];
 const TINTS = ['#2f6f68','#a0674a','#3f7a8c','#7a4fa3','#9a7b1c','#c2416b','#2f6fb0','#3d8a4f','#5b6470'];
 const tint = n => { let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return TINTS[h % TINTS.length]; };
 const ini = n => { const p = String(n).trim().split(/\s+/); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); };
+const avMe = (cls = '') => `<span class="avatar ${cls} pimg"><img src="assets/img/avatar-me.svg" alt="${esc(ME.name)}"></span>`;
+/* the signed-in member ('You' or their own name) always shows their profile photo, like the profile page */
 const av = (n, cls = '') => n === 'Anonymous'
   ? `<span class="avatar ${cls}" style="background:#6b6e62">?</span>`
+  : (n === 'You' || n === ME.name) ? avMe(cls)
   : `<span class="avatar ${cls}" style="background:linear-gradient(135deg,${tint(n)},${tint(n)}cc)">${esc(ini(n))}</span>`;
-const avMe = (cls = '') => `<span class="avatar ${cls} pimg"><img src="assets/img/avatar-me.svg" alt="${esc(ME.name)}"></span>`;
 const MARK = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><g style="mix-blend-mode:multiply"><circle cx="15" cy="16" r="10" fill="#01796f"/><circle cx="26" cy="16" r="10" fill="#a89c50"/><circle cx="20.5" cy="26" r="10" fill="#2a9d8f"/></g></svg>`;
 const themeTag = k => { const t = THEME[k] || THEME.others; return `<span class="tag" style="--tags:${t.soft};--tagc:${t.color}">${esc(t.short)}</span>`; };
 const toKey = n => (THEMES.find(t => t.name === n || t.short === n) || THEME.others).key;
