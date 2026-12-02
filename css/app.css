@@ -1523,3 +1523,9 @@ button.vthumb{cursor:pointer;position:relative}
 .stat3 .sti3 .sti{background:#fff!important;color:var(--sc)!important;border-radius:50%!important;box-shadow:none!important}
 .stat3 .sti3 b,.stat3 .sti3 span{color:#fff!important}
 .stat3 .sti3 span{opacity:.92}
+
+/* Map: single-discussion pins (shown when zoomed in) */
+.tpin{position:relative;width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--pc,#01796f);border:3px solid #fff;box-shadow:0 6px 12px -2px rgba(0,50,44,.5);display:grid;place-items:center;animation:tpop .28s ease-out}
+.tpin i{transform:rotate(45deg);display:grid;place-items:center;color:#fff}
+.tpin svg{width:15px;height:15px;stroke-width:2.4}
+@keyframes tpop{from{transform:rotate(-45deg) scale(.3);opacity:0}to{transform:rotate(-45deg) scale(1);opacity:1}}

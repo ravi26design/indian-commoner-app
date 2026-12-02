@@ -163,7 +163,7 @@ R('/register', (p, q) => {
 
 /* ---------------------------- Map helper ---------------------------- */
 const INDIA_OUTLINE = [[34.6,74.0],[35.5,76.0],[35.6,77.8],[34.9,78.9],[33.0,79.2],[32.4,79.0],[31.0,79.0],[30.2,80.2],[30.1,81.0],[28.8,80.2],[28.2,81.2],[27.6,83.2],[27.4,84.8],[27.2,86.0],[26.4,87.5],[26.4,88.2],[27.3,88.1],[27.9,88.6],[27.7,89.0],[26.9,89.0],[26.7,90.0],[26.8,91.5],[27.1,92.4],[27.7,93.4],[28.3,94.9],[28.6,96.1],[28.3,97.0],[27.4,97.3],[27.0,96.2],[26.2,95.3],[25.3,94.7],[24.2,94.4],[23.4,93.9],[22.4,93.3],[22.0,92.9],[22.6,92.4],[23.7,91.9],[24.2,91.7],[25.1,92.0],[25.2,91.0],[25.2,90.2],[25.7,89.8],[26.2,89.7],[26.2,89.0],[25.5,88.5],[24.6,88.2],[23.8,88.6],[23.2,89.0],[22.1,89.0],[21.7,88.7],[21.5,87.1],[20.4,86.9],[19.5,85.6],[18.2,84.3],[17.3,83.1],[16.2,82.2],[15.7,80.9],[14.5,80.1],[13.2,80.3],[12.0,79.9],[10.8,79.9],[10.2,79.4],[9.3,79.3],[8.7,78.2],[8.1,77.5],[8.5,76.9],[9.6,76.3],[10.8,75.9],[12.0,75.2],[13.1,74.7],[14.8,74.1],[15.6,73.8],[16.8,73.3],[18.0,73.0],[19.0,72.8],[20.2,72.8],[21.2,72.7],[22.1,72.6],[21.7,72.0],[21.0,70.8],[20.8,70.3],[21.7,69.3],[22.3,69.0],[22.9,70.0],[23.2,70.2],[22.9,68.8],[23.6,68.2],[24.3,68.8],[24.8,70.2],[25.7,70.3],[26.7,70.0],[27.8,70.1],[28.2,70.6],[29.2,71.1],[29.9,71.9],[30.2,73.0],[30.9,74.2],[31.7,74.6],[32.3,75.2],[32.8,74.8],[33.5,74.2]];
-function initMap(el, { interactive = true, onPick, focus, markers = true } = {}) {
+function initMap(el, { interactive = true, onPick, onThread, focus, markers = true } = {}) {
   if (!window.L) { el.innerHTML = `<div class="empty" style="padding-top:60px"><div class="eic">${I('map')}</div><h3>Map needs a connection</h3></div>`; icons(); return null; }
   const map = L.map(el, { zoomControl: false, attributionControl: false, dragging: interactive, scrollWheelZoom: false, touchZoom: interactive, doubleClickZoom: interactive, boxZoom: false, keyboard: false, minZoom: 3, maxZoom: 14, zoomSnap: .5 }).setView(interactive ? [20.3, 80.5] : [21.8, 81.5], interactive ? 4.5 : 3);
   if (interactive) L.control.zoom({ position: 'topright', zoomInTitle: 'Zoom in', zoomOutTitle: 'Zoom out' }).addTo(map);
@@ -176,14 +176,35 @@ function initMap(el, { interactive = true, onPick, focus, markers = true } = {})
   for (let lo = 60; lo <= 105; lo += 5) L.polyline([[0, lo], [40, lo]], { color: '#c9ddd6', weight: 1, dashArray: '2 5', interactive: false, pane: 'schem' }).addTo(map);
   L.polygon(INDIA_OUTLINE, { color: '#7fb8ac', weight: 1.6, fillColor: '#dcece6', fillOpacity: 1, smoothFactor: 1.2, interactive: false, pane: 'schem' }).addTo(map);
   const ms = {};
+  // Clusters are built from the real discussions, so each number equals the pins it breaks into when you zoom in.
+  const SPLIT = 7, byState = {};
+  if (markers) allThreads().forEach(t => { (byState[t.st] = byState[t.st] || []).push(t); });
+  const clusters = L.layerGroup(), singles = L.layerGroup();
   (markers ? STATES : []).forEach(s => {
-    const sz = Math.round(26 + Math.sqrt(s.c) * 5.2);
-    const m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', iconSize: [sz, sz], html: `<div class="pin-ic" style="width:${sz}px;height:${sz}px;${s.c > 9 ? 'background:#015c54' : s.c > 3 ? 'background:#01796f' : 'background:#2a9d8f'}">${s.c}</div>` }) }).addTo(map);
-    if (onPick) m.on('click', () => { onPick(s); map.flyTo([s.lat, s.lng], 6, { duration: .6 }); });
+    const list = byState[s.n] || []; if (!list.length) return;
+    const c = list.length, sz = Math.round(26 + Math.sqrt(c) * 5.2), st = { ...s, c };
+    const m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', iconSize: [sz, sz], html: `<div class="pin-ic" style="width:${sz}px;height:${sz}px;${c > 9 ? 'background:#015c54' : c > 3 ? 'background:#01796f' : 'background:#2a9d8f'}">${c}</div>` }) }).addTo(clusters);
+    m.on('click', () => { onPick && onPick(st); map.flyTo([s.lat, s.lng], c > 1 ? SPLIT + .5 : 6, { duration: .6 }); });
     ms[s.n] = m;
+    // each discussion gets its own spot around the state centre (stable positions, spread out like a sunflower)
+    list.forEach((t, i) => {
+      const r = c === 1 ? 0 : .26 * Math.sqrt(i + .6), ang = i * 2.399963 + s.lat;
+      const pos = [s.lat + r * Math.sin(ang) * .9, s.lng + r * Math.cos(ang)];
+      const th = THEME[t.th] || THEME.others, col = th.color || '#01796f';
+      const pm = L.marker(pos, { icon: L.divIcon({ className: '', iconSize: [34, 42], iconAnchor: [17, 40], html: `<div class="tpin" style="--pc:${col}"><i>${I('message-circle')}</i></div>` }) }).addTo(singles);
+      pm.on('click', () => { onThread && onThread(t); });
+    });
   });
+  const sync = () => { const z = map.getZoom(), many = z >= SPLIT; if (many) { map.hasLayer(clusters) && map.removeLayer(clusters); map.hasLayer(singles) || map.addLayer(singles); } else { map.hasLayer(singles) && map.removeLayer(singles); map.hasLayer(clusters) || map.addLayer(clusters); } };
+  if (markers) { map.on('zoomend', () => { sync(); icons(); }); sync(); }
   setTimeout(() => { map.invalidateSize(); if (focus) { const s = STATES.find(x => x.n === focus); if (s) map.setView([s.lat, s.lng], 6); } }, 80);
   return map;
+}
+function threadCard(host, t) {
+  const th = THEME[t.th] || THEME.others;
+  host.classList.remove('hide');
+  host.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div style="min-width:0"><span class="tag" style="--tags:${th.soft};--tagc:${th.color}">${esc(th.short || th.name)}</span><h3 style="margin-top:8px;font-size:15.5px;line-height:1.35">${esc(t.t)}</h3><div class="sub" style="margin:4px 0 0">${esc(t.st)} · ${esc(t.by)} · ${esc(t.when)}</div></div><button class="ibtn" data-act="map-all" aria-label="Close">${I('x')}</button></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-primary block" data-go="/thread/${t.id}">Open discussion</button></div>`;
+  icons();
 }
 function mapCard(host, s, map) {
   host.classList.toggle('hide', !s); if (!s) { host.innerHTML = ''; return; }
@@ -291,7 +312,7 @@ R('/discuss', (p, q) => {
     mount(v) {
       topicsWire(v, 'dl', F);
       let map = null; const lg = $('#mlg', v);
-      const over = on => { const tb = $('#tabbar'); tb && tb.classList.toggle('over', on); }; const showMap = () => { over(true); if (map) { setTimeout(() => map.invalidateSize(), 50); return; } mapCard(lg, null); map = initMap($('#map', v), { onPick: s => mapCard(lg, s) }); };
+      const over = on => { const tb = $('#tabbar'); tb && tb.classList.toggle('over', on); }; const showMap = () => { over(true); if (map) { setTimeout(() => map.invalidateSize(), 50); return; } mapCard(lg, null); map = initMap($('#map', v), { onPick: s => mapCard(lg, s), onThread: t => threadCard(lg, t) }); };
       lg.onclick = e => { const b = e.target.closest('[data-pick]'); if (b && map) { const s = STATES.find(x => x.n === b.dataset.pick); mapCard(lg, s); map.flyTo([s.lat, s.lng], 6, { duration: .6 }); } };
       ACT['map-all'] = () => { mapCard(lg, null); map && map.flyTo([20.5, 80.5], 4.5, { duration: .6 }); };
       $('#dseg', v).onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; $$('#dseg button', v).forEach(x => x.classList.toggle('on', x === b)); $$('[data-pane]', v).forEach(pn => pn.classList.toggle('hide', pn.dataset.pane !== b.dataset.t)); over(false); if (b.dataset.t === 'map') showMap(); };
@@ -334,7 +355,7 @@ R('/state/:name', p => {
     <div class="sect"><div class="sect-h"><h2>Browse other states</h2></div><div class="chips" style="flex-wrap:wrap;overflow:visible">${STATES.filter(x => x.n !== s.n).map(x => `<button class="chip" data-go="/state/${encodeURIComponent(x.n)}">${esc(x.n)} <b style="color:var(--green)">${x.c}</b></button>`).join('')}</div></div></div>` };
 });
 R('/map', () => ({ tab: 'discuss', html: bar('Map exploration', `<button class="ibtn" data-tab="/discuss" aria-label="List">${I('list')}</button>`) + `<div class="mapwrap"><div id="map"></div><div class="maplegend" id="mlg"></div></div>`,
-  mount(v) { const tb = $('#tabbar'); tb && tb.classList.add('over'); const lg = $('#mlg', v); mapCard(lg, null); const map = initMap($('#map', v), { onPick: s => mapCard(lg, s) }); lg.onclick = e => { const b = e.target.closest('[data-pick]'); if (b && map) { const s = STATES.find(x => x.n === b.dataset.pick); mapCard(lg, s); map.flyTo([s.lat, s.lng], 6, { duration: .6 }); } }; ACT['map-all'] = () => { mapCard(lg, null); map && map.flyTo([20.5, 80.5], 4.5, { duration: .6 }); }; } }));
+  mount(v) { const tb = $('#tabbar'); tb && tb.classList.add('over'); const lg = $('#mlg', v); mapCard(lg, null); const map = initMap($('#map', v), { onPick: s => mapCard(lg, s), onThread: t => threadCard(lg, t) }); lg.onclick = e => { const b = e.target.closest('[data-pick]'); if (b && map) { const s = STATES.find(x => x.n === b.dataset.pick); mapCard(lg, s); map.flyTo([s.lat, s.lng], 6, { duration: .6 }); } }; ACT['map-all'] = () => { mapCard(lg, null); map && map.flyTo([20.5, 80.5], 4.5, { duration: .6 }); }; } }));
 
 /* ---------------------------- Thread ---------------------------- */
 const GBBC_REPLY = { by: 'Wijay', when: 'December 25, 2024', text: 'The author shares their experience participating in the Great Backyard Bird Count (GBBC) through an internship at the Foundation of Ecological Security (FES), highlighting the connection between birds and the health of commons. They reflect on how rural Andhra Pradesh’s cultural landscape helps preserve bird species, emphasising the need to protect both birds and the ecosystems they inhabit.' };
