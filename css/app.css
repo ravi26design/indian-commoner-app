@@ -1462,3 +1462,10 @@ button.vthumb{cursor:pointer;position:relative}
 .rp-ill img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;transform:scale(1.08)}
 .rp-empty h3{font-size:21px;margin-bottom:8px}
 .rp-empty p{font-size:14.5px;line-height:1.55;max-width:270px;margin:0 auto}
+
+/* Moderation queue: same quiet card as Reported content, muted counts on the inactive tabs */
+.mq-tabs .seg button:not(.on) .counter{background:#c3cab9}
+.mq2 .why{color:var(--muted)}
+.mq2 .why i,.mq2 .why svg{color:var(--green)}
+.mq2 .btnrow .btn-primary{box-shadow:0 8px 16px -10px rgba(1,121,111,.55)}
+.mq2 .btnrow .btn-outline{border-width:1px}
