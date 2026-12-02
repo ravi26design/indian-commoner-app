@@ -1441,3 +1441,17 @@ button.vthumb{cursor:pointer;position:relative}
 .sheet .acts.cfrow{display:flex;gap:10px;margin-top:24px}
 .sheet .acts.cfrow .btn{flex:1;padding:0 12px}
 .sheet .acts.cfrow .btn-danger{box-shadow:0 10px 20px -10px rgba(200,52,79,.65)}
+
+/* Reported content cards: even rhythm, reporter and reason on their own lines, hairline above lighter actions */
+.rp2{padding:16px 16px 14px}
+.rp2 .sh{margin-bottom:12px}
+.rp2 h3{font-size:15.5px;line-height:1.4;margin:0 0 8px}
+.rp2 .by{font-size:12.5px;color:var(--muted-2)}
+.rp2 .by b{color:var(--ink-2)}
+.rp2 .why{display:flex;align-items:center;gap:6px;margin-top:3px;font:700 12.5px var(--serif);color:var(--ink-2)}
+.rp2 .why i,.rp2 .why svg{width:14px;height:14px;flex:none;color:var(--red);stroke-width:2}
+.rp2 .note{margin-top:12px}
+.rp2 .btnrow{margin-top:14px;padding-top:14px;border-top:1px solid #eef1ea;gap:8px}
+.rp2 .btnrow .btn{height:38px;font-size:13px}
+.rp2 .btnrow .btn-outline{border-width:1px}
+.rp2 .btnrow .btn-danger{background:var(--red-soft);color:var(--red);border:1px solid #f3c9d1;box-shadow:none}
