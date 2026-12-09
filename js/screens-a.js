@@ -49,7 +49,7 @@ R('/welcome', () => ({
     <div class="wl2-txt"><h1>Security, Sustainability,<br>Sovereignty</h1>
       <p>A forum for people and organisations who care about the commons - our shared lands, waters, forests and knowledge.</p></div>
     <div class="wl2-btns">
-      <button class="btn btn-light block" data-go="/login">Sign in with mobile or email</button>
+      <button class="btn btn-light block" data-go="/login">Sign in</button>
       <button class="btn block wl2-ghost" data-go="/register">Create an account</button>
       <button class="wl2-guest" data-act="guest">Continue as guest ${I('arrow-right')}</button>
     </div></div>`
