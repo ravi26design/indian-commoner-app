@@ -277,7 +277,7 @@ R('/home', () => {
     <div class="figs"><div class="hscroll">${FIGURES.map((f, i) => `<button class="fig" data-act="fig" data-i="${i}"><div class="fp"><img src="${f.img}" alt="${esc(f.n)}" loading="lazy" ${imgFail}></div><b>${esc(f.n)}</b><small>${esc(f.d)}</small></button>`).join('')}</div></div></div>
     <div class="hero"><img class="hbg" src="assets/img/hero-home.jpg" alt="" ${imgFail}><h2>Security, Sustainability, Sovereignty</h2>
       <p>A forum for individuals and organisations interested in the state of common pool resources.</p>
-      <div class="row"><button class="btn btn-light" data-tab="/discuss">${I('messages-square')} Join the forum</button><button class="btn hbtn" data-chat>${I('sparkles')} Chat</button></div>
+      <div class="row"><button class="btn btn-light" data-tab="/discuss">${I('messages-square')} Join the forum</button><button class="btn hbtn" data-chat>${I('message-circle-more')} Chat</button></div>
       <div class="hstats"><div><b>${THREADS.length}</b><span>Discussions</span></div><div><b>${THEMES.length}</b><span>Themes</span></div><div><b>${STATES.length}</b><span>States</span></div></div></div>
     <div class="sect"><div class="quick">
       <button class="qa" data-go="/resources?k=podcasts"><span class="qi q3">${I('podcast')}</span>Podcasts</button>
