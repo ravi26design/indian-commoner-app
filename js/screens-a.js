@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Screens A — onboarding, auth, home, discuss, themes, states, thread, chat, map
+   Screens A - onboarding, auth, home, discuss, themes, states, thread, chat, map
    ========================================================================== */
 const ageDays = w => { const m = /(\d+)\s*(hour|day|week|month|year)/.exec(w || ''); if (!m) return /just/.test(w) ? 0 : 999; return +m[1] * ({ hour:.04, day:1, week:7, month:30, year:365 }[m[2]]); };
 const ytThumb = id => `<div class="vthumb"><img src="${yt(id)}" alt="" loading="lazy" ${imgFail}><span class="play">${I('play')}</span></div>`;
@@ -24,11 +24,11 @@ const onbMap = () => {
   return `<svg viewBox="0 0 260 290" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><polygon points="${poly}" fill="#fff" stroke="#9fcfc4" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 18px 24px rgba(111,102,32,.28))"/>${pins}</svg>`;
 };
 const ONB = [
-  { bg: 'linear-gradient(180deg,#f8f9f4 0%,#d9efeb 38%,#f2f8f4 100%)', h: 'Talk about the <em>commons</em>, in your language', p: 'Ask a question, share what you saw in the field, or describe a problem in your village — type, speak or attach photos.',
+  { bg: 'linear-gradient(180deg,#f8f9f4 0%,#d9efeb 38%,#f2f8f4 100%)', h: 'Talk about the <em>commons</em>, in your language', p: 'Ask a question, share what you saw in the field, or describe a problem in your village - type, speak or attach photos.',
     art: () => `<img class="onb-photo" src="assets/img/hero-home.jpg" alt="Community members discussing the commons">` },
-  { bg: 'linear-gradient(180deg,#f8f9f4 0%,#f5efcf 38%,#faf8ec 100%)', h: 'Explore conversations <em>by place</em>', p: 'See where commoners are talking — from Andhra Pradesh to Meghalaya — and open any state to read its discussions.',
+  { bg: 'linear-gradient(180deg,#f8f9f4 0%,#f5efcf 38%,#faf8ec 100%)', h: 'Explore conversations <em>by place</em>', p: 'See where commoners are talking - from Andhra Pradesh to Meghalaya - and open any state to read its discussions.',
     art: () => `<img class="onb-photo" src="assets/img/about-hero.jpg" style="object-position:30% center" alt="Community members by a lake">` },
-  { bg: 'linear-gradient(180deg,#f8f9f4 0%,#dde9f7 38%,#f3f7fb 100%)', h: 'Learn from a <em>curated library</em>', p: 'Videos, podcasts, webinars, news and 30+ laws and regulations on commons — each tagged to the eight forum themes.',
+  { bg: 'linear-gradient(180deg,#f8f9f4 0%,#dde9f7 38%,#f3f7fb 100%)', h: 'Learn from a <em>curated library</em>', p: 'Videos, podcasts, webinars, news and 30+ laws and regulations on commons - each tagged to the eight forum themes.',
     art: () => `<img class="onb-photo" src="assets/img/purpose-hero.jpg" style="object-position:58% center" alt="Villagers learning together">` }
 ];
 R('/onboarding', (p, q) => {
@@ -133,7 +133,7 @@ R('/register', (p, q) => {
         if (!x) { us.textContent = ''; return false; }
         if (x.length < 4) { us.textContent = 'Too short'; us.style.color = 'var(--red)'; uh.textContent = 'Use at least 4 letters or numbers.'; return false; }
         if (TAKEN.includes(x)) { us.textContent = 'Taken'; us.style.color = 'var(--red)'; uh.textContent = 'Already in use. Try one of these:'; sg.innerHTML = [uniq(x), uniq(x + '_' + clean(l.value)), uniq(x + '21')].map(s => `<button class="chip" data-s="${s}">${s}</button>`).join(''); return false; }
-        us.textContent = 'Available'; us.style.color = 'var(--green)'; uh.textContent = 'Great — this user name is available.'; return true;
+        us.textContent = 'Available'; us.style.color = 'var(--green)'; uh.textContent = 'Great - this user name is available.'; return true;
       };
       const auto = () => { if (!touched) { u.value = uniq(clean(f.value) + clean(l.value)).slice(0, 24); check(); } };
       f.oninput = l.oninput = auto; u.oninput = () => { touched = true; check(); };
@@ -155,7 +155,7 @@ R('/register', (p, q) => {
         if (!f.value.trim()) return bad(f); if (!l.value.trim()) return bad(l);
         if ($('#rg-m', v).value.length !== 10) return bad($('#rg-m', v));
         if (!check()) return bad(u);
-        if (ci.value.trim().toUpperCase() !== code) { $('#rg-ch', v).textContent = 'The characters did not match — try the new captcha.'; $('#rg-ch', v).classList.add('err'); cap(); return; }
+        if (ci.value.trim().toUpperCase() !== code) { $('#rg-ch', v).textContent = 'The characters did not match - try the new captcha.'; $('#rg-ch', v).classList.add('err'); cap(); return; }
         go('/register?step=otp');
       };
     } };
@@ -219,7 +219,7 @@ function fnorm(F) { F.themes = F.themes || (F.theme ? [F.theme] : []); F.subs = 
 const fcount = F => F.themes.length + F.subs.length + F.states.length + (F.act ? 1 : 0) + (F.sort !== 'recent' ? 1 : 0);
 function topicsBlock(id, F) {
   fnorm(F);
-  return `<div class="pad" style="margin-bottom:12px;display:flex;gap:10px"><div class="search" style="flex:1">${I('search')}<input id="${id}-q" placeholder="Search discussions — plain language works" value="${esc(F.q || '')}"></div><button class="ibtn" style="width:46px;height:46px" id="${id}-fb" aria-label="Filter">${I('sliders-horizontal')}<span class="dot hide" id="${id}-fn" style="top:-2px;right:-2px"></span></button></div>
+  return `<div class="pad" style="margin-bottom:12px;display:flex;gap:10px"><div class="search" style="flex:1">${I('search')}<input id="${id}-q" placeholder="Search discussions - plain language works" value="${esc(F.q || '')}"></div><button class="ibtn" style="width:46px;height:46px" id="${id}-fb" aria-label="Filter">${I('sliders-horizontal')}<span class="dot hide" id="${id}-fn" style="top:-2px;right:-2px"></span></button></div>
     <div class="pad"><div class="tcards" id="${id}-list"></div></div>`;
 }
 function topicsWire(root, id, F) {
@@ -295,7 +295,7 @@ R('/home', () => {
       </div></div>
     <div class="sect"><div class="minimap"><div class="mm" id="mm"></div><div class="mc"><h3>Meet Commoners <em>all over the Country</em></h3><p>Tap your state to see the discussions and join conversations on commons in India.</p>
       <div style="display:flex;gap:8px"><button class="btn btn-primary" data-tab="/discuss?t=map">${I('map-pinned')} Open map</button>${S.authed ? '' : `<button class="btn btn-outline" data-go="/register">Join us</button>`}</div></div></div></div>
-    <div class="partners"><div class="logos"><img src="assets/img/cense-logo.png" alt="CenSE — Centre for Social Ecology"><img src="assets/img/fes-logo.svg" alt="Foundation for Ecological Security"></div><p>CC-BY 4.0 License. Indian Commoner.</p></div></div>`,
+    <div class="partners"><div class="logos"><img src="assets/img/cense-logo.png" alt="CenSE - Centre for Social Ecology"><img src="assets/img/fes-logo.svg" alt="Foundation for Ecological Security"></div><p>CC-BY 4.0 License. Indian Commoner.</p></div></div>`,
     mount(v) { initMap($('#mm', v), { interactive: false }); } };
 });
 ACT.fig = el => { const f = FIGURES[+el.dataset.i]; sheet(`<div style="display:flex;gap:16px;align-items:center;margin-bottom:12px"><div style="width:96px;height:120px;border-radius:18px;overflow:hidden;background:#cfd6c8;flex:none"><img src="${f.img}" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)" alt=""></div><div><span class="kicker">${f.d}</span><h2 style="margin-top:4px">${esc(f.n)}</h2></div></div><p style="color:var(--ink-2);font-size:15px;line-height:1.6">${esc(f.r)}</p><div class="acts"><button class="btn btn-outline block" data-close>Close</button></div>`); };
@@ -387,12 +387,12 @@ R('/thread/:id', (p, q) => {
   return { html: bar('Discussion', shareBtn) + `<div class="scroll" id="th-sc" style="padding-bottom:20px">
     <div class="post"><div class="ph">${av(t.by)}<div><b>${esc(t.by)}</b><span>Topic author · ${esc(t.when)}</span></div></div>
       <div class="pq">${esc(t.t)}</div>${t.body ? `<p style="margin-top:10px;font-size:15px;line-height:1.6;color:var(--ink-2)">${esc(t.body)}</p>` : ''}
-      ${t.id === 'gbbc' ? `<div class="ai-card"><div class="ah">${I('sparkles')} Platform Assistant · background</div><p>The Great Backyard Bird Count (GBBC) is an annual citizen-science event in which volunteers count the birds they see over a few days each February and report them online, helping build a picture of bird populations around the world.</p><p>On this thread, a reply describes taking part in the count through an internship at the Foundation of Ecological Security (FES), and reflects on how birds are connected to the health of commons.</p><p class="fine">Context added by the platform — not written by ${esc(t.by)}.</p></div>` : ''}
+      ${t.id === 'gbbc' ? `<div class="ai-card"><div class="ah">${I('sparkles')} Platform Assistant · background</div><p>The Great Backyard Bird Count (GBBC) is an annual citizen-science event in which volunteers count the birds they see over a few days each February and report them online, helping build a picture of bird populations around the world.</p><p>On this thread, a reply describes taking part in the count through an internship at the Foundation of Ecological Security (FES), and reflects on how birds are connected to the health of commons.</p><p class="fine">Context added by the platform - not written by ${esc(t.by)}.</p></div>` : ''}
       <div class="tags" style="margin-top:14px">${themeTag(t.th)}${t.st ? `<button class="tag" style="--tags:#01796f;--tagc:#fff" data-go="/state/${encodeURIComponent(t.st)}">${I('map-pin')} ${esc(t.st)}</button>` : ''}${t.sub ? `<span class="tag">${esc(t.sub)}</span>` : ''}</div>
       <div class="pfoot"><div class="acts"><button class="act ${liked ? 'on' : ''}" data-act="like" data-id="${t.id}">${I('heart')}<span>${liked ? 1 : 0}</span></button><span class="act">${I('message-square')} <span id="rc">${total + (S.replies[t.id] && t.id !== 'gbbc' ? 0 : 0)}</span></span><span class="act">${I('users')} ${t.v + (S.replies[t.id] ? 1 : 0)}</span>${mine ? '' : `<button class="act ${(S.following || []).includes(t.id) ? 'on' : ''}" data-act="follow-t" data-id="${t.id}" style="width:auto;gap:6px;padding:0 12px">${I((S.following || []).includes(t.id) ? 'bell-ring' : 'bell')} <span style="font:800 13px var(--serif)">${(S.following || []).includes(t.id) ? 'Following' : 'Follow'}</span></button>`}</div>
       <div class="acts">${mine ? `<button class="act" data-act="del-thread" data-id="${t.id}" style="color:var(--red)" aria-label="Delete thread" title="Delete thread">${I('trash-2')}</button>` : `<button class="act" data-act="report">${I('flag')}</button>`}</div></div></div>
     <div class="sect" style="margin-top:20px"><div class="sect-h"><h2>Replies</h2><span class="muted" style="font-size:13px">${total}</span></div>
-      <div class="pad"><div class="list" id="cm-list">${reps.map(replyHtml).join('')}${!reps.length && t.r === 0 ? `<div class="empty" style="padding:26px 22px"><div class="eic" style="width:60px;height:60px">${I('message-circle-plus')}</div><h3 style="font-size:16px">No replies yet</h3><p style="font-size:13.5px">${esc(t.by)} opened this topic but no one has replied — be the first commoner to add what you know.</p></div>` : ''}${t.r > reps.length - (S.replies[t.id] || []).length && t.id !== 'gbbc' ? `<div class="muted" style="padding:12px 16px;font-size:13px;text-align:center;border-top:1px solid var(--line)">+ ${t.r - Math.min(t.r, 3)} more ${t.r - Math.min(t.r, 3) === 1 ? 'reply' : 'replies'} in this thread</div>` : ''}</div></div></div>
+      <div class="pad"><div class="list" id="cm-list">${reps.map(replyHtml).join('')}${!reps.length && t.r === 0 ? `<div class="empty" style="padding:26px 22px"><div class="eic" style="width:60px;height:60px">${I('message-circle-plus')}</div><h3 style="font-size:16px">No replies yet</h3><p style="font-size:13.5px">${esc(t.by)} opened this topic but no one has replied - be the first commoner to add what you know.</p></div>` : ''}${t.r > reps.length - (S.replies[t.id] || []).length && t.id !== 'gbbc' ? `<div class="muted" style="padding:12px 16px;font-size:13px;text-align:center;border-top:1px solid var(--line)">+ ${t.r - Math.min(t.r, 3)} more ${t.r - Math.min(t.r, 3) === 1 ? 'reply' : 'replies'} in this thread</div>` : ''}</div></div></div>
     <div class="sect"><div class="pad"><div class="card pad-card"><div class="kicker" style="margin-bottom:8px">Where this sits</div>
       <div class="kv"><span>Theme</span><span><button data-go="/discuss/theme/${t.th}" style="color:var(--green);font-weight:800">${esc(th.name)}</button></span></div>
       ${t.sub ? `<div class="kv"><span>Sub-theme</span><span>${esc(t.sub)}</span></div>` : ''}
@@ -448,7 +448,7 @@ ACT.report = () => {
 R('/chat', (p, q) => {
   const demo = q.demo === '1';
   return { html: bar('Chat with us') + `
-    <div class="convo" id="cv">${demo ? '' : `<div class="convo-empty" id="ce"><div class="ce">${I('sparkles', '')}</div><h2>What’s on your mind?</h2><p>Ask a question, share what you saw in the field, or describe a problem your village is facing. Write, speak or attach photos — in your own language.</p>
+    <div class="convo" id="cv">${demo ? '' : `<div class="convo-empty" id="ce"><div class="ce">${I('sparkles', '')}</div><h2>What’s on your mind?</h2><p>Ask a question, share what you saw in the field, or describe a problem your village is facing. Write, speak or attach photos - in your own language.</p>
       <div class="sugg">${['Our village handpumps run dry every summer - where has the groundwater gone?', 'Women have no say in how the village commons are managed', 'Lantana is choking our grazing grounds. What can we do?'].map(s => `<button data-q="${esc(s)}">${I('sparkles')}<span>${esc(s)}</span></button>`).join('')}</div></div>`}</div>
     <div class="composer-dock"><div class="att" id="catt"></div><div class="cbar"><button class="cbtn" data-act="cplus" aria-label="Add">${I('plus')}</button><textarea id="ctx" rows="1" placeholder="Ask or describe a problem…"></textarea><button class="cbtn" id="cmic" aria-label="Record voice">${I('mic')}</button><button class="cbtn send" id="csend" aria-label="Send">${I('send')}</button></div></div>`,
     mount(v) {
@@ -595,7 +595,7 @@ R('/chat', (p, q) => {
             return;
           }
           const ed = e.target.closest('[data-edit]');
-          if (ed && ed.dataset.edit === 'th') sheet(`<h2>Choose a theme</h2><p class="sub">The assistant picked one — change it if it doesn’t fit.</p><div class="list">${THEMES.map(t => `<button class="li" data-k="${t.key}"><span class="lic" style="background:${t.soft};color:${t.color}">${I(t.icon)}</span><span class="lt"><b>${esc(t.name)}</b></span>${state.th === t.key ? I('check', 'chev') : ''}</button>`).join('')}</div>`, s => $$('[data-k]', s).forEach(b => b.onclick = () => { state.th = b.dataset.k; $('[data-edit=th]', box).innerHTML = esc(THEME[state.th].short) + ' ' + I('pencil'); icons(); closeSheet(); }));
+          if (ed && ed.dataset.edit === 'th') sheet(`<h2>Choose a theme</h2><p class="sub">The assistant picked one - change it if it doesn’t fit.</p><div class="list">${THEMES.map(t => `<button class="li" data-k="${t.key}"><span class="lic" style="background:${t.soft};color:${t.color}">${I(t.icon)}</span><span class="lt"><b>${esc(t.name)}</b></span>${state.th === t.key ? I('check', 'chev') : ''}</button>`).join('')}</div>`, s => $$('[data-k]', s).forEach(b => b.onclick = () => { state.th = b.dataset.k; $('[data-edit=th]', box).innerHTML = esc(THEME[state.th].short) + ' ' + I('pencil'); icons(); closeSheet(); }));
           if (ed && ed.dataset.edit === 'st') sheet(`<h2>Where is this?</h2><p class="sub">Add a state so people nearby can find it.</p><div class="list">${STATES.map(s => `<button class="li" data-s="${esc(s.n)}"><span class="lt"><b>${esc(s.n)}</b></span>${state.st === s.n ? I('check', 'chev') : ''}</button>`).join('')}</div>`, s => $$('[data-s]', s).forEach(b => b.onclick = () => { state.st = b.dataset.s; $('[data-edit=st]', box).innerHTML = esc(state.st) + ' ' + I('pencil'); icons(); closeSheet(); }));
           if (e.target.closest('[data-post]')) { startCreate(state); return; }
         };

@@ -55,7 +55,7 @@ function save() {
 }
 load();
 
-/* ---------- Translations (tab bar + greeting only — demo of multilingual shell) ---------- */
+/* ---------- Translations (tab bar + greeting only - demo of multilingual shell) ---------- */
 const LANGS = [['English','EN','English'],['हिन्दी','HI','Hindi'],['ಕನ್ನಡ','KN','Kannada'],['తెలుగు','TE','Telugu']];
 const TR = {
   'English': { home:'Home', discuss:'Discuss', chat:'Chat', resources:'Resources', community:'Community', hi:'Namaste' },

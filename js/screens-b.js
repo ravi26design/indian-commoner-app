@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Screens B — resources, community, profile, notifications, account, admin, about
+   Screens B - resources, community, profile, notifications, account, admin, about
    ========================================================================== */
 const KINDS = [['podcasts','Podcasts','podcast'],['webinars','Webinars','monitor-play'],['videos','Videos','circle-play'],['newsfeed','Newsfeed','newspaper'],['laws','Laws and Regulations','scale']];
 const KIND_D = { podcasts: 'Listen to conversations on commons', webinars: 'Watch recorded sessions and talks', videos: 'Watch videos on commons', newsfeed: 'Latest news on commons in India', laws: 'Browse laws, acts and policies' };
@@ -30,7 +30,7 @@ R('/resources', (p, q) => {
       if (k === 'webinars') { const a = f(WEBINARS); rs.innerHTML = `<div class="pad"><div class="list">${a.length ? a.map(x => resRow(x, 'webinar', WEBINARS.indexOf(x))).join('') : empty('No webinars at this level.')}</div></div>`; }
       if (k === 'literature') { const a = f(LITERATURE); rs.innerHTML = `<div class="pad"><div class="list">${a.length ? a.map(x => resRow(x, 'literature', LITERATURE.indexOf(x))).join('') : empty('No literature at this level.')}</div></div>`; }
       if (k === 'newsfeed') { const a = f(NEWS); rs.innerHTML = `<div class="pad"><div class="list">${a.length ? a.map(x => resRow(x, 'news', NEWS.indexOf(x))).join('') : empty('No articles at this level.')}</div></div>
-        <div class="pad" style="margin-top:18px"><div class="card pad-card" style="background:linear-gradient(135deg,#014a43,#01796f);color:#fff;border:0"><h3 style="font-size:19px">Have a report or article <span style="color:#e2dba8">to share?</span></h3><p style="opacity:.9;font-size:13.5px;margin:6px 0 14px">If you’ve come across a report or article on commons worth sharing with fellow commoners, add it — it’ll appear right here for the whole community.</p><button class="btn btn-light" data-act="submit-link">${I(S.authed ? 'plus' : 'log-in')} ${S.authed ? 'Submit a link' : 'Sign in to submit a link'}</button></div></div>`; }
+        <div class="pad" style="margin-top:18px"><div class="card pad-card" style="background:linear-gradient(135deg,#014a43,#01796f);color:#fff;border:0"><h3 style="font-size:19px">Have a report or article <span style="color:#e2dba8">to share?</span></h3><p style="opacity:.9;font-size:13.5px;margin:6px 0 14px">If you’ve come across a report or article on commons worth sharing with fellow commoners, add it - it’ll appear right here for the whole community.</p><button class="btn btn-light" data-act="submit-link">${I(S.authed ? 'plus' : 'log-in')} ${S.authed ? 'Submit a link' : 'Sign in to submit a link'}</button></div></div>`; }
       if (k === 'laws') {
         const draw = () => { const qv = ($('#lw-q', v).value || '').toLowerCase(); const a = LAWS.map((x, i) => [x, i]).filter(([x]) => (!LF.region.length || LF.region.includes(x.region)) && (!LF.subject.length || LF.subject.includes(x.subject)) && (!LF.type.length || LF.type.includes(x.type)) && (!qv || x.t.toLowerCase().includes(qv)));
           rs.innerHTML = `<div class="pad"><div class="muted" style="font-size:12.5px;margin:0 2px 8px">${a.length} laws, policies and notifications</div><div class="list">${a.length ? a.map(([x, i]) => lawRow(x, i)).join('') : empty('No laws match these filters.')}</div></div>`;
@@ -159,7 +159,7 @@ function mediaTabs(r, own) {
 }
 R('/member/:name', p => {
   const n = p.name, r = rng(n), friend = S.friends.has(n);
-  const last = n.includes(' ') ? n.split(' ').slice(1).join(' ') : '—', loc = LOCS[Math.floor(r() * LOCS.length)], since = MONTHS[Math.floor(r() * 12)] + ' ' + (2019 + Math.floor(r() * 7)), about = ABOUTS[Math.floor(r() * ABOUTS.length)];
+  const last = n.includes(' ') ? n.split(' ').slice(1).join(' ') : '-', loc = LOCS[Math.floor(r() * LOCS.length)], since = MONTHS[Math.floor(r() * 12)] + ' ' + (2019 + Math.floor(r() * 7)), about = ABOUTS[Math.floor(r() * ABOUTS.length)];
   const pool = MEMBERS.filter(m => m.n !== n), fr = pool.sort(() => r() - .5).slice(0, 8), posts = POSTS.slice().sort(() => r() - .5).slice(0, 3);
   return { html: `<div class="scroll" id="pf">
     <div class="cover"><div style="position:absolute;left:16px;top:10px;z-index:2"><button class="ibtn glass" data-back>${I('chevron-left')}</button></div></div>
@@ -170,7 +170,7 @@ R('/member/:name', p => {
     <div data-p="friends" hidden><div class="list" style="margin:14px 16px 0">${fr.map(m => `<div class="mcard"><button style="display:flex;gap:12px;align-items:center;flex:1;text-align:left" data-go="/member/${encodeURIComponent(m.n)}">${av(m.n)}<div class="mt"><b>${esc(m.n)}</b><small>${esc(m.h)}</small></div></button><span data-fb="${esc(m.n)}">${mfriendBtn(m.n)}</span></div>`).join('')}</div></div>
     <div data-p="posts" hidden class="pad" style="padding-top:14px"><div class="list">${posts.map(t => `<div class="li"><span class="lic">${I('message-square')}</span><span class="lt"><b style="font-weight:700">${esc(t)}</b><small>${['2 days ago', '1 week ago', '1 month ago'][Math.floor(r() * 3)]}</small></span></div>`).join('')}</div></div>
     <div data-p="media" hidden>${mediaTabs(r)}</div></div>
-    <p class="hint" style="text-align:center;padding:20px 30px">Sample profile details — public profiles on the live forum are mostly bare.</p></div>`,
+    <p class="hint" style="text-align:center;padding:20px 30px">Sample profile details - public profiles on the live forum are mostly bare.</p></div>`,
     mount(v) { profileTabs(v); } };
 });
 function profileTabs(v) {
@@ -318,7 +318,7 @@ const redrawSubs = () => { const l = $('#sl'); if (l) { l.innerHTML = subsList()
 ACT['sub-t'] = el => { const k = el.dataset.k; S.subs.has(k) ? S.subs.delete(k) : S.subs.add(k); el.classList.toggle('on'); save(); };
 ACT['sub-all'] = () => { THEMES.forEach(t => S.subs.add(t.key)); redrawSubs(); toast('Subscribed to all themes', 'bell-ring'); };
 ACT['sub-none'] = () => { S.subs.clear(); redrawSubs(); toast('Unsubscribed from all', 'bell-off'); };
-ACT['sub-sample'] = () => { toast(S.subs.size ? 'Sample notification sent — check the bell' : 'Subscribe to a theme first', 'bell'); };
+ACT['sub-sample'] = () => { toast(S.subs.size ? 'Sample notification sent - check the bell' : 'Subscribe to a theme first', 'bell'); };
 
 R('/settings', () => {
   const sw = (k, t, d, ic) => `<div class="prefrow"><span class="pr-ic">${I(ic)}</span><div><b>${t}</b><p>${d}</p></div><button class="switch ${S.settings[k] ? 'on' : ''}" data-act="set" data-k="${k}" role="switch" aria-label="${t}"></button></div>`;
@@ -360,7 +360,7 @@ const pwMount = (v, done) => {
       const chk = () => { const x = n.value, ok = { len: x.length >= 12, case: /[A-Z]/.test(x) && /[a-z]/.test(x), num: /[0-9]/.test(x), sym: /[^A-Za-z0-9]/.test(x) }, sc = Object.values(ok).filter(Boolean).length;
         $$('#rl li', v).forEach(li_ => { const g = ok[li_.dataset.r]; li_.classList.toggle('ok', g); li_.querySelector('i,svg').outerHTML = I(g ? 'check-circle-2' : 'circle'); }); icons();
         const col = ['', 'var(--red)', '#d9922b', '#7cb342', 'var(--green)'][sc] || 'var(--red)'; $$('#pm span', v).forEach((seg, i) => { seg.style.background = x && i < sc ? col : ''; });
-        $('#ph', v).textContent = !x ? 'Use 12+ characters with a mix of letters, numbers and symbols.' : ['Weak — add numbers, symbols or length.', 'Weak — add numbers, symbols or length.', 'Getting there — try a longer mix of characters.', 'Good password.', 'Strong password.'][sc];
+        $('#ph', v).textContent = !x ? 'Use 12+ characters with a mix of letters, numbers and symbols.' : ['Weak - add numbers, symbols or length.', 'Weak - add numbers, symbols or length.', 'Getting there - try a longer mix of characters.', 'Good password.', 'Strong password.'][sc];
         const match = m.value && m.value === x; $('#pmt', v).textContent = m.value ? (match ? 'Passwords match.' : 'Passwords don’t match yet.') : ''; $('#pmt', v).className = 'hint' + (m.value && !match ? ' err' : '');
         go_.disabled = !(sc === 4 && match && $('#cp-c', v).value); };
       n.oninput = m.oninput = $('#cp-c', v).oninput = chk; chk();

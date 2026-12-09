@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Indian Commoner — mobile app content layer.
+   Indian Commoner - mobile app content layer.
    Every title, name, bio and count below comes from the web prototype
    (content-inventory.md + the HTML pages). Spam/junk registrations flagged
    in BUILD_GUIDE.md are intentionally left out.
@@ -11,8 +11,8 @@ const yt = id => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
 const THEMES = [
   { key:'conversion', name:'Conversion of Commons', short:'Conversion', color:'#5b6470', soft:'#eceff2', icon:'repeat',
     img:U+'2022/12/Conversion-of-Commons-card-picture-1.jpg',
-    lead:'How shared resources shift out of common tenure — and what that costs the communities who depended on them.',
-    text:['Conversion of commons involves two distinct kinds of processes — one is a conversion in the status of the resource from being held in common to being transformed into privately held or state-controlled resources. Second is the change in the nature of the utilisation or use for which the resource is employed. These processes of change invariably have consequences for resource users in terms of access, as well as the institutional context in which they function.','These processes can have a critical impact on the livelihoods and well-being of the primary users. Evidence also suggests that in cases where state-held or privately held resources have been successfully converted to common tenures with adequate institutional safeguards, these have favourably impacted community livelihoods and resource status.'],
+    lead:'How shared resources shift out of common tenure - and what that costs the communities who depended on them.',
+    text:['Conversion of commons involves two distinct kinds of processes - one is a conversion in the status of the resource from being held in common to being transformed into privately held or state-controlled resources. Second is the change in the nature of the utilisation or use for which the resource is employed. These processes of change invariably have consequences for resource users in terms of access, as well as the institutional context in which they function.','These processes can have a critical impact on the livelihoods and well-being of the primary users. Evidence also suggests that in cases where state-held or privately held resources have been successfully converted to common tenures with adequate institutional safeguards, these have favourably impacted community livelihoods and resource status.'],
     subs:[['Infrastructural Projects','2022/12/Infrastructural-Projects.jpg'],['Mining','2022/12/Mining.jpg'],['Industrial & Domestic Waste','2022/12/Industrial-and-Domestic-Waste.jpg'],['Encroachment & Land Redistribution','2022/12/Land-encroachment.jpg'],['Water Resources','2022/12/water-resources.jpg'],['Conservation Projects','2022/12/conservation-projects.jpg']],
     videos:['XDSs1PeAaRc','JQztIHee_tQ','A-Xh0Hy7dTY'], pods:[5,6,7], lit:[0,5,8] },
   { key:'culture', name:'Commons as Culture', short:'Culture', color:'#7a4fa3', soft:'#f1eaf7', icon:'landmark',
@@ -47,7 +47,7 @@ const THEMES = [
     videos:[], pods:[7], lit:[] },
   { key:'power', name:'Power and Commons', short:'Power', color:'#2f6fb0', soft:'#e8f0fa', icon:'megaphone',
     img:U+'2022/12/Power-and-commons-flipcard.jpg',
-    lead:'How communities negotiate with authority and power in local contexts — through institutions, struggles and everyday acts of resistance.',
+    lead:'How communities negotiate with authority and power in local contexts - through institutions, struggles and everyday acts of resistance.',
     text:['The collective and communal nature of common pool resources mark them out as distinct from resources that may be owned privately or controlled by governments. Commons are spaces where intervention necessarily involves engaging with collective expressions of power within communities, enabling marginalized and vulnerable groups to negotiate with authority and power in local contexts.','At the present time, apart from leveraging the existing channels and institutions, these negotiations can also take the form of struggles, movements, and everyday acts of resistance. Alongside community-driven initiatives, such efforts can also involve a wider set of actors such as civil society organizations, activists and citizen groups.'],
     subs:[['Differences Within Communities','2022/12/Difference-within-communities.jpg'],['Social Movements','2022/12/Social-Movements.jpg']],
     videos:['JQztIHee_tQ'], pods:[0,5], lit:[1,6] },
@@ -66,17 +66,17 @@ const THREADS = [
   { id:'handpumps', t:'Our village handpumps run dry every summer - where has the groundwater gone?', by:'Sunita', th:'governing', st:'Rajasthan', r:6, v:7, when:'3 days ago' },
   { id:'gauchar', t:'Gauchar grazing land being encroached for private construction', by:'Prakash', th:'conversion', st:'Gujarat', r:9, v:8, when:'1 week ago' },
   { id:'boar', t:'Wild boar and elephants destroying our standing crops near the forest', by:'Gopal', th:'micro', st:'Karnataka', r:12, v:10, when:'4 days ago' },
-  { id:'tank', t:'Village tank silted and drying — who is responsible for desilting?', by:'Meena', th:'governing', st:'Madhya Pradesh', r:5, v:6, when:'2 weeks ago' },
+  { id:'tank', t:'Village tank silted and drying - who is responsible for desilting?', by:'Meena', th:'governing', st:'Madhya Pradesh', r:5, v:6, when:'2 weeks ago' },
   { id:'sandmining', t:'Illegal sand mining is eating into our riverbank commons', by:'Arjun', th:'conversion', st:'Punjab', r:8, v:9, when:'5 days ago' },
-  { id:'overgrazing', t:'Overgrazing has left the village pasture bare — can we set grazing rules?', by:'Kamla', th:'livelihoods', st:'Rajasthan', r:4, v:5, when:'1 week ago' },
+  { id:'overgrazing', t:'Overgrazing has left the village pasture bare - can we set grazing rules?', by:'Kamla', th:'livelihoods', st:'Rajasthan', r:4, v:5, when:'1 week ago' },
   { id:'deforest', t:'Rapid deforestation of our community forest for timber', by:'Ravi', th:'conversion', st:'Chhattisgarh', r:7, v:6, when:'6 days ago' },
-  { id:'arsenic', t:'Arsenic in our drinking water — the village well is unsafe', by:'Fatima', th:'governing', st:'Assam', r:6, v:5, when:'3 weeks ago' },
+  { id:'arsenic', t:'Arsenic in our drinking water - the village well is unsafe', by:'Fatima', th:'governing', st:'Assam', r:6, v:5, when:'3 weeks ago' },
   { id:'fra', t:'Forest Rights Act titles pending for years - no response from officials', by:'Bhima', th:'power', st:'Odisha', r:11, v:9, when:'2 days ago' },
   { id:'mgnrega', t:'MGNREGA wages for pond-deepening delayed by months', by:'Devi', th:'livelihoods', st:'Jharkhand', r:5, v:4, when:'4 days ago' },
-  { id:'garbage', t:'Garbage and plastic dumped on our common land — no sanitation plan', by:'Mohan', th:'governing', st:'Uttar Pradesh', r:3, v:3, when:'1 week ago' },
+  { id:'garbage', t:'Garbage and plastic dumped on our common land - no sanitation plan', by:'Mohan', th:'governing', st:'Uttar Pradesh', r:3, v:3, when:'1 week ago' },
   { id:'women', t:'Women have no say in how the village commons are managed', by:'Sarita', th:'gender', st:'Maharashtra', r:8, v:7, when:'5 days ago' },
   { id:'lantana', t:'Lantana and Prosopis are choking our grazing grounds', by:'Anil', th:'micro', st:'Karnataka', r:4, v:3, when:'2 weeks ago' },
-  { id:'grove', t:'Our sacred grove is being cleared for a road — how do we protect it?', by:'Indu', th:'culture', st:'Meghalaya', r:9, v:8, when:'3 days ago' },
+  { id:'grove', t:'Our sacred grove is being cleared for a road - how do we protect it?', by:'Indu', th:'culture', st:'Meghalaya', r:9, v:8, when:'3 days ago' },
   { id:'migrate', t:'Youth are migrating and no one is left to care for the common lands', by:'Rani', th:'livelihoods', st:'Uttarakhand', r:6, v:6, when:'1 week ago' },
   { id:'fishing', t:'Conflict over fishing rights in the village tank', by:'Lakshmi', th:'power', st:'Andhra Pradesh', r:5, v:5, when:'4 days ago' },
   { id:'guardians', t:'Guardians of Forests in the Changing World – A Story of a Women NTFP Collector', by:'Ramesh Babu', th:'livelihoods', st:'Andhra Pradesh', r:1, v:1, when:'3 years ago' },
@@ -295,15 +295,15 @@ function detectState(text) {
 /* ---------- Quiz ---------- */
 const QUIZ = [
   ['Do you use or depend on any shared natural resource - a village pond, grazing land, forest, or river?',['Yes, regularly','Sometimes, or indirectly','No, not really']],
-  ['Have you ever helped manage or protect a shared resource — joining a clean-up, shramdaan, or a community meeting about it?',['Yes, more than once','Once or twice','Never']],
-  ['How do you feel about rules a community makes together to share a common resource fairly?',['They are essential — I would help shape and follow them','Useful, as long as they are reasonable','I would rather decide for myself']],
-  ['When a common resource is threatened — polluted, grabbed, or over-used — you …',['Speak up and try to rally others to act','Feel concerned and support those who act','Assume someone else will handle it']],
+  ['Have you ever helped manage or protect a shared resource - joining a clean-up, shramdaan, or a community meeting about it?',['Yes, more than once','Once or twice','Never']],
+  ['How do you feel about rules a community makes together to share a common resource fairly?',['They are essential - I would help shape and follow them','Useful, as long as they are reasonable','I would rather decide for myself']],
+  ['When a common resource is threatened - polluted, grabbed, or over-used - you …',['Speak up and try to rally others to act','Feel concerned and support those who act','Assume someone else will handle it']],
   ['Do you believe some resources should be held and governed by communities, not just owned privately or by the state?',['Strongly agree','It depends on the resource','Not really']]
 ];
 const QUIZ_RESULTS = [
-  [8, 'You’re a true Commoner!', 'You live the commons every day — using, protecting and helping govern shared resources. Your voice belongs in the forum. Share what you know and learn from commoners across the country.'],
+  [8, 'You’re a true Commoner!', 'You live the commons every day - using, protecting and helping govern shared resources. Your voice belongs in the forum. Share what you know and learn from commoners across the country.'],
   [4, 'You’re a Commoner at heart', 'You value shared resources and the rules that keep them fair, and you step up when it matters. Dive into the discussions to deepen your role in the commons.'],
-  [0, 'You’re a Commoner-in-the-making', 'The commons may be new to you — but every commoner starts somewhere. Explore the stories and conversations here to discover how shared resources shape all our lives.']
+  [0, 'You’re a Commoner-in-the-making', 'The commons may be new to you - but every commoner starts somewhere. Explore the stories and conversations here to discover how shared resources shape all our lives.']
 ];
 
 /* ---------- Static pages ---------- */
