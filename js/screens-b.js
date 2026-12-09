@@ -555,9 +555,9 @@ R('/quiz', () => ({ html: bar('Are you a commoner?') + `<div class="scroll"><div
       const ti = QUIZ_RESULTS.indexOf(r), tier = ti === 0 ? ['trees', 'g'] : ti === 1 ? ['users-round', 'y'] : ['sprout', 'b'];
       const C = 2 * Math.PI * 46;
       $('.qzh', v).style.display = 'none';
-      stage.innerHTML = `<section class="qzhero ${tier[1]}"><i class="d1"></i><i class="d2"></i><i class="d3"></i>
+      stage.innerHTML = `<section class="qzhero ${tier[1]}">
           <div class="qzring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" class="bg"/><circle cx="55" cy="55" r="46" class="fg" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}"/></svg><div><b>${score}</b><span>of ${max}</span></div></div>
-          <span class="qzbadge">${I(tier[0])} Your result</span><h2>${esc(r[1])}</h2><p>${esc(r[2])}</p></section>
+          <h2>${esc(r[1])}</h2><p>${esc(r[2])}</p></section>
         <div class="qzrow">${QUIZ.map((q, i) => `<span class="qzdot ${ans[i] === 2 ? 'a' : ans[i] === 1 ? 'b' : 'c'}" title="Question ${i + 1}">${ans[i] === 2 ? I('check') : ans[i] === 1 ? I('minus') : I('circle')}<em>Q${i + 1}</em></span>`).join('')}</div>
         <h4 class="qzsub">What next</h4>
         <div class="list qznext"><button class="li" data-go="/discuss"><span class="lic">${I('messages-square')}</span><span class="lt"><b>Join the forum</b><small>Share your experience with other commoners</small></span>${I('chevron-right')}</button><button class="li" data-go="/resources"><span class="lic">${I('library-big')}</span><span class="lt"><b>Explore resources</b><small>Videos, podcasts, laws and more</small></span>${I('chevron-right')}</button><button class="li" id="qz-re"><span class="lic">${I('rotate-ccw')}</span><span class="lt"><b>Take it again</b><small>Answer the seven questions once more</small></span>${I('chevron-right')}</button></div>`;
