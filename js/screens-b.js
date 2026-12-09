@@ -537,12 +537,18 @@ R('/quiz', () => ({ html: bar('Are you a commoner?') + `<div class="scroll"><div
       icons();
     };
     const finish = () => {
-      const score = ans.reduce((a, x) => a + x, 0), max = QUIZ.length * 2;
+      const score = ans.reduce((a, x) => a + x, 0), max = QUIZ.length * 2, pct = score / max;
       const r = QUIZ_RESULTS.find(x => score >= x[0]) || QUIZ_RESULTS[QUIZ_RESULTS.length - 1];
-      $('#qz-n', v).textContent = 'Your result'; $('#qz-bar', v).style.width = '100%';
-      stage.innerHTML = `<section class="qzc qzres"><span class="qzr-ic">${I(score >= 8 ? 'trees' : score >= 4 ? 'users-round' : 'sprout')}</span><span class="kicker">Score · ${score} of ${max}</span><h2>${esc(r[1])}</h2><p>${esc(r[2])}</p></section>
-        <div class="qzf"><button class="btn btn-primary block" style="height:54px" data-go="/discuss">${I('messages-square')} Join the forum</button><button class="btn btn-outline block" style="height:54px;margin-top:10px" id="qz-re">Take it again</button></div>`;
-      $('#qz-re', v).onclick = () => { ans.length = 0; step = 0; draw(); };
+      const tier = score >= 8 ? ['trees', 'g'] : score >= 4 ? ['users-round', 'y'] : ['sprout', 'b'];
+      const C = 2 * Math.PI * 46;
+      $('.qzh', v).style.display = 'none';
+      stage.innerHTML = `<section class="qzhero ${tier[1]}"><i class="d1"></i><i class="d2"></i><i class="d3"></i>
+          <div class="qzring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" class="bg"/><circle cx="55" cy="55" r="46" class="fg" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}"/></svg><div><b>${score}</b><span>of ${max}</span></div></div>
+          <span class="qzbadge">${I(tier[0])} Your result</span><h2>${esc(r[1])}</h2><p>${esc(r[2])}</p></section>
+        <div class="qzrow">${QUIZ.map((q, i) => `<span class="qzdot ${ans[i] === 2 ? 'a' : ans[i] === 1 ? 'b' : 'c'}" title="Question ${i + 1}">${ans[i] === 2 ? I('check') : ans[i] === 1 ? I('minus') : I('circle')}<em>Q${i + 1}</em></span>`).join('')}</div>
+        <h4 class="qzsub">What next</h4>
+        <div class="list qznext"><button class="li" data-go="/discuss"><span class="lic">${I('messages-square')}</span><span class="lt"><b>Join the forum</b><small>Share your experience with other commoners</small></span>${I('chevron-right')}</button><button class="li" data-go="/resources"><span class="lic">${I('library-big')}</span><span class="lt"><b>Explore resources</b><small>Videos, podcasts, laws and more</small></span>${I('chevron-right')}</button><button class="li" id="qz-re"><span class="lic">${I('rotate-ccw')}</span><span class="lt"><b>Take it again</b><small>Answer the five questions once more</small></span>${I('chevron-right')}</button></div>`;
+      $('#qz-re', v).onclick = () => { ans.length = 0; step = 0; $('.qzh', v).style.display = ''; draw(); };
       icons();
     };
     v.addEventListener('click', e => {

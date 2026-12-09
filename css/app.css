@@ -1577,3 +1577,33 @@ button.vthumb{cursor:pointer;position:relative}
 .qzres h2{font:900 24px/1.2 var(--serif);color:var(--ink);margin:6px 0 10px}
 .qzres p{font:600 14.5px/1.6 var(--serif);color:var(--muted);margin:0}
 .qzres .kicker{display:block}
+
+/* Quiz result */
+.qzhero{--h1:#01796f;--h2:#015c54;position:relative;overflow:hidden;text-align:center;color:#fff;border-radius:30px;padding:30px 22px 28px;background:linear-gradient(160deg,var(--h1) 0%,var(--h2) 100%);box-shadow:0 22px 38px -22px rgba(1,60,54,.7)}
+.qzhero.y{--h1:#b09e3f;--h2:#7a6a1e}
+.qzhero.b{--h1:#3d7fc0;--h2:#245a93}
+.qzhero i{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}
+.qzhero .d1{width:170px;height:170px;right:-60px;top:-70px}
+.qzhero .d2{width:90px;height:90px;left:-34px;bottom:40px;background:rgba(255,255,255,.07)}
+.qzhero .d3{width:14px;height:14px;left:38px;top:52px;background:rgba(255,255,255,.35)}
+.qzring{position:relative;width:130px;height:130px;margin:0 auto 16px}
+.qzring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.qzring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.qzring .bg{stroke:rgba(255,255,255,.22)}
+.qzring .fg{stroke:#fff}
+.qzring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.qzring b{font:900 38px/1 var(--serif);letter-spacing:-.03em}
+.qzring span{font:800 12px var(--serif);opacity:.85;margin-top:3px}
+.qzbadge{display:inline-flex;align-items:center;gap:6px;font:800 11.5px var(--serif);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 13px}
+.qzbadge svg{width:14px;height:14px}
+.qzhero h2{position:relative;font:900 26px/1.15 var(--serif);color:#fff;margin:14px 0 10px;letter-spacing:-.02em}
+.qzhero p{position:relative;font:600 14.5px/1.6 var(--serif);color:rgba(255,255,255,.88);margin:0}
+.qzrow{display:flex;justify-content:center;gap:10px;margin:16px 0 4px}
+.qzdot{display:flex;flex-direction:column;align-items:center;gap:5px}
+.qzdot svg{width:34px;height:34px;padding:8px;border-radius:50%;stroke-width:3}
+.qzdot em{font:800 10.5px var(--serif);font-style:normal;color:var(--muted)}
+.qzdot.a svg{background:var(--green);color:#fff}
+.qzdot.b svg{background:#f1e9bd;color:#7a6a1e}
+.qzdot.c svg{background:#e8ece4;color:#9aa59e}
+.qzsub{font:900 12px var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);margin:20px 4px 10px}
+.qznext{margin-bottom:30px}
