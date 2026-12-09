@@ -1544,3 +1544,36 @@ button.vthumb{cursor:pointer;position:relative}
 .tcards.tch .tcardx h3{-webkit-line-clamp:3;min-height:calc(3 * 1.3em)}
 .tcards.tch .tcardx .tags{flex-wrap:nowrap;overflow:hidden}
 .tcards.tch .tcardx .tags .tag{flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Quiz */
+.qzl{display:flex;flex-direction:column;gap:14px}
+.qzc{background:#fff;border:1px solid #e6ebe1;border-radius:24px;overflow:hidden;box-shadow:var(--sh)}
+.qzi{position:relative;background:#cfe6f3}
+.qzi img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 55%}
+.qzn{position:absolute;left:12px;top:12px;font:900 11.5px var(--serif);color:var(--green-d);background:rgba(255,255,255,.92);border-radius:999px;padding:5px 10px}
+.qzc h3{font:800 16px/1.4 var(--serif);color:var(--ink);margin:0;padding:14px 16px 4px}
+.qzo{display:flex;flex-direction:column;gap:8px;padding:10px 16px 16px}
+.qzo button{display:flex;align-items:center;gap:11px;text-align:left;min-height:46px;padding:9px 12px;border-radius:15px;border:1.5px solid #dbe5dc;background:#fff;font:700 13.5px/1.35 var(--serif);color:var(--ink-2);transition:.15s}
+.qzo button i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eef3ec;color:var(--green-d);font:900 12px var(--serif);font-style:normal}
+.qzo button.on{background:var(--green-soft,#e6f3f1);border-color:var(--green);color:var(--green-d)}
+.qzo button.on i{background:var(--green);color:#fff}
+.qzf{margin:18px 0 30px}
+.qzp{height:6px;border-radius:3px;background:#e3e9df;overflow:hidden;margin-bottom:14px}
+.qzp i{display:block;height:100%;width:0;background:var(--green);border-radius:3px;transition:width .25s}
+.qzf .btn[disabled]{opacity:.45;pointer-events:none}
+.qzr-ic{width:60px;height:60px;border-radius:50%;background:var(--green);color:#fff;display:inline-grid;place-items:center;margin-bottom:12px}
+.qzr-ic svg{width:28px;height:28px}
+.qzc{flex:none}
+.qzr-ic{display:grid;margin:0 auto 12px}.qzr-ic + .kicker{display:block}
+
+/* Quiz: one question per page */
+.qzh{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.qzh span{font:800 12.5px var(--serif);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-d)}
+.qzh .qzp{margin:0}
+.qzi img{aspect-ratio:1/1;max-height:280px;object-position:center}
+.qzf .qzb{display:flex;gap:10px}
+.qzf{margin:16px 0 30px}
+.qzres{text-align:center;padding:30px 22px 26px}
+.qzres h2{font:900 24px/1.2 var(--serif);color:var(--ink);margin:6px 0 10px}
+.qzres p{font:600 14.5px/1.6 var(--serif);color:var(--muted);margin:0}
+.qzres .kicker{display:block}

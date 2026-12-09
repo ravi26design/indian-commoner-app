@@ -523,3 +523,33 @@ R('/search', (p, q) => ({ html: `<div class="appbar"><button class="ibtn" data-b
     sr.addEventListener('click', e => { if (e.target.closest('#nclr')) { inp.value = ''; draw(); inp.focus(); } });
     inp.oninput = draw; sr.onclick = e => { const b = e.target.closest('[data-s]'); if (b) { inp.value = b.dataset.s; draw(); } }; draw();
   } }));
+
+/* ---------------------------- Quiz: Are you a commoner? (one question per page; questions and results live in data.js) ---------------------------- */
+R('/quiz', () => ({ html: bar('Are you a commoner?') + `<div class="scroll"><div class="pad qzs" style="padding-top:4px"><div class="qzh"><span id="qz-n"></span><div class="qzp"><i id="qz-bar"></i></div></div><div id="qz-stage"></div></div></div>`,
+  mount(v) {
+    const ans = [], stage = $('#qz-stage', v); let step = 0;
+    const draw = () => {
+      const [q, opts] = QUIZ[step], last = step === QUIZ.length - 1;
+      $('#qz-n', v).textContent = 'Question ' + (step + 1) + ' of ' + QUIZ.length;
+      $('#qz-bar', v).style.width = ((step + (ans[step] != null ? 1 : 0)) / QUIZ.length * 100) + '%';
+      stage.innerHTML = `<section class="qzc"><div class="qzi"><img src="assets/img/quiz-q${step + 1}.jpg" alt=""></div><h3>${esc(q)}</h3><div class="qzo">${opts.map((o, k) => `<button data-v="${2 - k}" class="${ans[step] === 2 - k ? 'on' : ''}"><i>${'ABC'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div></section>
+        <div class="qzf"><div class="qzb">${step ? `<button class="ibtn" style="width:54px;height:54px" id="qz-prev" aria-label="Previous question">${I('arrow-left')}</button>` : ''}<button class="btn btn-primary block" style="height:54px" id="qz-next" ${ans[step] == null ? 'disabled' : ''}>${last ? I('sparkles') + ' See my result' : 'Next ' + I('arrow-right')}</button></div></div>`;
+      icons();
+    };
+    const finish = () => {
+      const score = ans.reduce((a, x) => a + x, 0), max = QUIZ.length * 2;
+      const r = QUIZ_RESULTS.find(x => score >= x[0]) || QUIZ_RESULTS[QUIZ_RESULTS.length - 1];
+      $('#qz-n', v).textContent = 'Your result'; $('#qz-bar', v).style.width = '100%';
+      stage.innerHTML = `<section class="qzc qzres"><span class="qzr-ic">${I(score >= 8 ? 'trees' : score >= 4 ? 'users-round' : 'sprout')}</span><span class="kicker">Score · ${score} of ${max}</span><h2>${esc(r[1])}</h2><p>${esc(r[2])}</p></section>
+        <div class="qzf"><button class="btn btn-primary block" style="height:54px" data-go="/discuss">${I('messages-square')} Join the forum</button><button class="btn btn-outline block" style="height:54px;margin-top:10px" id="qz-re">Take it again</button></div>`;
+      $('#qz-re', v).onclick = () => { ans.length = 0; step = 0; draw(); };
+      icons();
+    };
+    v.addEventListener('click', e => {
+      const o = e.target.closest('.qzo [data-v]'), nx = e.target.closest('#qz-next'), pv = e.target.closest('#qz-prev');
+      if (o) { ans[step] = +o.dataset.v; draw(); }
+      else if (nx && ans[step] != null) { if (step < QUIZ.length - 1) { step++; draw(); } else finish(); }
+      else if (pv) { step--; draw(); }
+    });
+    draw();
+  } }));
