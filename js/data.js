@@ -294,11 +294,13 @@ function detectState(text) {
 
 /* ---------- Quiz ---------- */
 const QUIZ = [
-  ['Do you use or depend on any shared natural resource - a village pond, grazing land, forest, or river?',['Yes, regularly','Sometimes, or indirectly','No, not really']],
-  ['Have you ever helped manage or protect a shared resource - joining a clean-up, shramdaan, or a community meeting about it?',['Yes, more than once','Once or twice','Never']],
-  ['How do you feel about rules a community makes together to share a common resource fairly?',['They are essential - I would help shape and follow them','Useful, as long as they are reasonable','I would rather decide for myself']],
-  ['When a common resource is threatened - polluted, grabbed, or over-used - you …',['Speak up and try to rally others to act','Feel concerned and support those who act','Assume someone else will handle it']],
-  ['Do you believe some resources should be held and governed by communities, not just owned privately or by the state?',['Strongly agree','It depends on the resource','Not really']]
+  ['Have you ever borrowed curd from a neighbour to set your curd?', ['Yes', 'No'], 1],
+  ['Have you ever asked your neighbour to pick up your child from school when you weren\u2019t able to?', ['Yes', 'No'], 2],
+  ['Have you participated in activities like lake cleaning, planting drives etc.?', ['Yes', 'No'], 3],
+  ['Do you like country chicken?', ['Yes', 'No'], 4],
+  ['Have you ever had wild berries, kashayam (kadha)?', ['Yes', 'No'], 5],
+  ['Have you been on a wildlife safari?', ['Yes', 'No'], 6],
+  ['Do you live in a house built with sand, stones, bricks and wood?', ['Yes', 'No'], 7]
 ];
 const QUIZ_RESULTS = [
   [8, 'You’re a true Commoner!', 'You live the commons every day - using, protecting and helping govern shared resources. Your voice belongs in the forum. Share what you know and learn from commoners across the country.'],

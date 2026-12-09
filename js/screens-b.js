@@ -528,21 +528,31 @@ R('/search', (p, q) => ({ html: `<div class="appbar"><button class="ibtn" data-b
   } }));
 
 /* ---------------------------- Quiz: Are you a commoner? (one question per page; questions and results live in data.js) ---------------------------- */
+/* What the quiz says back after each answer: [badge, message] for options A, B, C of each question */
+const QUIZ_FB = [
+  [['Yes', 'The bacteria of the curd is not owned by any individual, sharing is the norm that governs this common pool resource.'], ['No', 'Many households do borrow a spoonful of curd to set their own. The bacteria of the curd is not owned by any individual - sharing is the norm that governs this common pool resource.']],
+  [['Yes', 'The act of your neighbor picking up your child is based on practices of commoning. Such customs assume a shared and secured space for children that is guaranteed by the norms of a community.'], ['No', 'Even if you have not needed to, neighbours looking after each other\u2019s children is a practice of commoning. Such customs assume a shared and secured space for children that is guaranteed by the norms of a community.']],
+  [['Yes', 'With increasing concerns over environment, it is no longer sufficient to depend solely on governments or enterprise to address these questions. Thus it becomes important to have vigilant and involved communities for collective action towards strengthening conservation efforts.'], ['No', 'With increasing concerns over environment, it is no longer sufficient to depend solely on governments or enterprise to address these questions. Vigilant and involved communities are needed for collective action towards strengthening conservation efforts - and anyone can join in.']],
+  [['Yes', 'Commercial meat industries e.g. poultry is among the least nutritious sources of meat. Commercial poultry is also one of the most polluting forms of animal rearing. In contrast, country chickens are reared and managed around common pool resources.'], ['No', 'That is fine. Still, commercial poultry is among the least nutritious sources of meat and one of the most polluting forms of animal rearing, while country chickens are reared and managed around common pool resources.']],
+  [['Yes', 'Home remedies like kashayams and kadhas are often passed on from one generation to the next, and represent commonly held knowledge of the communities. Similarly, things like wild berries and medicinal herbs are mostly found and procured from common spaces like pastures, forests, ponds.'], ['No', 'Home remedies like kashayams and kadhas are often passed on from one generation to the next, and represent commonly held knowledge of the communities. Wild berries and medicinal herbs are mostly found in common spaces like pastures, forests, ponds.']],
+  [['Yes', 'For most part, wildlife reserves have been carved out from community forests. The entire wildlife tourism industry owes a huge debt to the communities who have managed and protected these spaces.'], ['No', 'For most part, wildlife reserves have been carved out from community forests. The entire wildlife tourism industry owes a huge debt to the communities who have managed and protected these spaces.']],
+  [['Yes', 'All the materials that go into building a house are sourced from common spaces or from common spaces that have now been privatized.'], ['No', 'Even if your home is built differently, the sand, stones, bricks and wood that go into most houses are sourced from common spaces, or from common spaces that have now been privatized.']]
+];
 R('/quiz', () => ({ html: bar('Are you a commoner?') + `<div class="scroll"><div class="pad qzs" style="padding-top:4px"><div class="qzh"><span id="qz-n"></span><div class="qzp"><i id="qz-bar"></i></div></div><div id="qz-stage"></div></div></div>`,
   mount(v) {
     const ans = [], stage = $('#qz-stage', v); let step = 0;
     const draw = () => {
-      const [q, opts] = QUIZ[step], last = step === QUIZ.length - 1;
+      const [q, opts, img] = QUIZ[step], last = step === QUIZ.length - 1;
       $('#qz-n', v).textContent = 'Question ' + (step + 1) + ' of ' + QUIZ.length;
       $('#qz-bar', v).style.width = ((step + (ans[step] != null ? 1 : 0)) / QUIZ.length * 100) + '%';
-      stage.innerHTML = `<section class="qzc"><div class="qzi"><img src="assets/img/quiz-q${step + 1}.jpg" alt=""></div><h3>${esc(q)}</h3><div class="qzo">${opts.map((o, k) => `<button data-v="${2 - k}" class="${ans[step] === 2 - k ? 'on' : ''}"><i>${'ABC'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div></section>
+      stage.innerHTML = `<section class="qzc"><div class="qzi"><img src="assets/img/quiz-q${img}.jpg" alt=""></div><h3>${esc(q)}</h3><div class="qzo">${opts.map((o, k) => `<button data-v="${k ? 0 : 2}" class="${ans[step] === (k ? 0 : 2) ? 'on' : ''}"><i>${'ABC'[k]}</i><span>${esc(o)}</span></button>`).join('')}</div>${ans[step] != null ? (([b, m]) => `<div class="qzfb"><span class="qzfb-b">You said ${esc(b)}</span><p>${esc(m)}</p></div>`)(QUIZ_FB[step][ans[step] === 2 ? 0 : 1]) : ''}</section>
         <div class="qzf"><div class="qzb">${step ? `<button class="ibtn" style="width:54px;height:54px" id="qz-prev" aria-label="Previous question">${I('arrow-left')}</button>` : ''}<button class="btn btn-primary block" style="height:54px" id="qz-next" ${ans[step] == null ? 'disabled' : ''}>${last ? I('sparkles') + ' See my result' : 'Next ' + I('arrow-right')}</button></div></div>`;
       icons();
     };
     const finish = () => {
       const score = ans.reduce((a, x) => a + x, 0), max = QUIZ.length * 2, pct = score / max;
       const r = QUIZ_RESULTS.find(x => score >= x[0]) || QUIZ_RESULTS[QUIZ_RESULTS.length - 1];
-      const tier = score >= 8 ? ['trees', 'g'] : score >= 4 ? ['users-round', 'y'] : ['sprout', 'b'];
+      const ti = QUIZ_RESULTS.indexOf(r), tier = ti === 0 ? ['trees', 'g'] : ti === 1 ? ['users-round', 'y'] : ['sprout', 'b'];
       const C = 2 * Math.PI * 46;
       $('.qzh', v).style.display = 'none';
       stage.innerHTML = `<section class="qzhero ${tier[1]}"><i class="d1"></i><i class="d2"></i><i class="d3"></i>
@@ -550,13 +560,13 @@ R('/quiz', () => ({ html: bar('Are you a commoner?') + `<div class="scroll"><div
           <span class="qzbadge">${I(tier[0])} Your result</span><h2>${esc(r[1])}</h2><p>${esc(r[2])}</p></section>
         <div class="qzrow">${QUIZ.map((q, i) => `<span class="qzdot ${ans[i] === 2 ? 'a' : ans[i] === 1 ? 'b' : 'c'}" title="Question ${i + 1}">${ans[i] === 2 ? I('check') : ans[i] === 1 ? I('minus') : I('circle')}<em>Q${i + 1}</em></span>`).join('')}</div>
         <h4 class="qzsub">What next</h4>
-        <div class="list qznext"><button class="li" data-go="/discuss"><span class="lic">${I('messages-square')}</span><span class="lt"><b>Join the forum</b><small>Share your experience with other commoners</small></span>${I('chevron-right')}</button><button class="li" data-go="/resources"><span class="lic">${I('library-big')}</span><span class="lt"><b>Explore resources</b><small>Videos, podcasts, laws and more</small></span>${I('chevron-right')}</button><button class="li" id="qz-re"><span class="lic">${I('rotate-ccw')}</span><span class="lt"><b>Take it again</b><small>Answer the five questions once more</small></span>${I('chevron-right')}</button></div>`;
+        <div class="list qznext"><button class="li" data-go="/discuss"><span class="lic">${I('messages-square')}</span><span class="lt"><b>Join the forum</b><small>Share your experience with other commoners</small></span>${I('chevron-right')}</button><button class="li" data-go="/resources"><span class="lic">${I('library-big')}</span><span class="lt"><b>Explore resources</b><small>Videos, podcasts, laws and more</small></span>${I('chevron-right')}</button><button class="li" id="qz-re"><span class="lic">${I('rotate-ccw')}</span><span class="lt"><b>Take it again</b><small>Answer the seven questions once more</small></span>${I('chevron-right')}</button></div>`;
       $('#qz-re', v).onclick = () => { ans.length = 0; step = 0; $('.qzh', v).style.display = ''; draw(); };
       icons();
     };
     v.addEventListener('click', e => {
       const o = e.target.closest('.qzo [data-v]'), nx = e.target.closest('#qz-next'), pv = e.target.closest('#qz-prev');
-      if (o) { ans[step] = +o.dataset.v; draw(); }
+      if (o) { ans[step] = +o.dataset.v; draw(); const f = $('.qzfb', v); f && f.scrollIntoView({ block: 'end', behavior: 'smooth' }); }
       else if (nx && ans[step] != null) { if (step < QUIZ.length - 1) { step++; draw(); } else finish(); }
       else if (pv) { step--; draw(); }
     });

@@ -1694,3 +1694,10 @@ button.vthumb{cursor:pointer;position:relative}
 .acct-hero .avatar{box-shadow:none!important}
 .acct-hero .ah-t{padding-right:0}
 .acct-hero .rolepill{border:0;padding:4px 12px}
+
+/* Quiz: message shown after answering */
+.qzfb{margin:0 16px 16px;padding:14px 15px 15px;border-radius:18px;background:#e6f3f1;border:1.5px solid #c6e3de;animation:qzfb .28s ease-out}
+.qzfb-b{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:6px 13px;font:900 11.5px/1 var(--serif);letter-spacing:.07em;text-transform:uppercase}
+.qzfb p{margin:10px 0 0;font:600 14px/1.6 var(--serif);color:var(--ink-2,#2d3a35)}
+@keyframes qzfb{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qzfb{scroll-margin-bottom:100px}
