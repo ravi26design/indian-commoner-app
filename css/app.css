@@ -1614,3 +1614,5 @@ button.vthumb{cursor:pointer;position:relative}
 .bn-acts .btn{flex:1;min-width:0;width:auto}
 .bn-acts .btn-ghost{flex:0 0 38%;border:1.5px solid #cfe3de;background:#fff;color:var(--green-d)}
 .bn-acts .btn-primary{flex:1 1 62%}
+/* Banner picker: action row stays pinned to the bottom of the sheet */
+.bn-acts{position:sticky;bottom:-34px;z-index:5;margin:10px -20px -34px!important;padding:14px 20px 34px;background:linear-gradient(180deg,rgba(244,247,241,0) 0,var(--bg) 22px);}
