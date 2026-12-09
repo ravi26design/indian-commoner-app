@@ -1616,3 +1616,8 @@ button.vthumb{cursor:pointer;position:relative}
 .bn-acts .btn-primary{flex:1 1 62%}
 /* Banner picker: action row stays pinned to the bottom of the sheet */
 .bn-acts{position:sticky;bottom:-34px;z-index:5;margin:10px -20px -34px!important;padding:14px 20px 34px;background:linear-gradient(180deg,rgba(244,247,241,0) 0,var(--bg) 22px);}
+
+/* Edit profile: verified fields are read-only */
+.inp.locked{background:#eef1ea;border-color:#e0e5da}
+.inp.locked input{color:var(--muted);pointer-events:none}
+.inp.locked > svg:last-child{color:var(--faint);flex:none}
