@@ -1538,3 +1538,9 @@ button.vthumb{cursor:pointer;position:relative}
 .tcards.tch .tcardx h3{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .tcards.tch .tcardx .tags{margin-bottom:14px}
 .tcards.tch .tcardx .tc-sn{-webkit-line-clamp:2}
+/* Recent topics row: every card the same size and structure */
+.tcards.tch .tcardx .tc-sn{display:none}
+.tcards.tch .tcardx{min-height:236px}
+.tcards.tch .tcardx h3{-webkit-line-clamp:3;min-height:calc(3 * 1.3em)}
+.tcards.tch .tcardx .tags{flex-wrap:nowrap;overflow:hidden}
+.tcards.tch .tcardx .tags .tag{flex:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
