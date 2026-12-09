@@ -1607,3 +1607,10 @@ button.vthumb{cursor:pointer;position:relative}
 .qzdot.c svg{background:#e8ece4;color:#9aa59e}
 .qzsub{font:900 12px var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);margin:20px 4px 10px}
 .qznext{margin-bottom:30px}
+
+/* Banner picker: upload sits under the preview, the two actions share one row */
+.bn-upl{margin:10px 0 14px}
+.bn-acts{display:flex!important;flex-direction:row;gap:10px;margin-top:14px}
+.bn-acts .btn{flex:1;min-width:0;width:auto}
+.bn-acts .btn-ghost{flex:0 0 38%;border:1.5px solid #cfe3de;background:#fff;color:var(--green-d)}
+.bn-acts .btn-primary{flex:1 1 62%}

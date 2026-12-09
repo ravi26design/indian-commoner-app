@@ -261,10 +261,10 @@ ACT.banner = () => {
   const bgOf = c => c.t === 'img' ? `url('${c.src}') center/cover no-repeat, ${BANNERS[0][2]}` : (BANNERS.find(x => x[0] === c.id) || BANNERS[0])[2];
   sheet(`<div class="bn"><h2>Profile banner</h2><p class="sub">Choose from the library or upload your own photo.</p>
     <div class="bn-prev" id="bn-prev"></div>
-    <div class="bn-grid">${BANNERS.map(([id, n, g, tg]) => `<button class="bn-t" data-bid="${id}" style="background:${tg}" aria-label="${n}"><span>${n}</span><i>${I('check')}</i></button>`).join('')}</div>
     <input type="file" id="bn-file" accept="image/*" hidden>
-    <button class="btn btn-outline block" id="bn-up">${I('upload')} Upload from phone</button>
-    <div class="acts" style="margin-top:10px"><button class="btn btn-primary block" id="bn-save">Use this banner</button><button class="btn btn-ghost block" data-close>Cancel</button></div></div>`, sh => {
+    <button class="btn btn-outline block bn-upl" id="bn-up">${I('upload')} Upload from phone</button>
+    <div class="bn-grid">${BANNERS.map(([id, n, g, tg]) => `<button class="bn-t" data-bid="${id}" style="background:${tg}" aria-label="${n}"><span>${n}</span><i>${I('check')}</i></button>`).join('')}</div>
+    <div class="acts bn-acts"><button class="btn btn-ghost block" data-close>Cancel</button><button class="btn btn-primary block" id="bn-save">Use this banner</button></div></div>`, sh => {
     const prev = $('#bn-prev', sh), paint = () => {
       prev.style.background = bgOf(pick); prev.classList.add('cv-img');
       $$('.bn-t', sh).forEach(b => b.classList.toggle('on', pick.t === 'lib' && b.dataset.bid === pick.id));
