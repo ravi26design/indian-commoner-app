@@ -1621,3 +1621,7 @@ button.vthumb{cursor:pointer;position:relative}
 .inp.locked{background:#eef1ea;border-color:#e0e5da}
 .inp.locked input{color:var(--muted);pointer-events:none}
 .inp.locked > svg:last-child{color:var(--faint);flex:none}
+
+/* Maps stay below the tab bar and chat button */
+.leaflet-container{isolation:isolate;z-index:0}
+.tabbar{position:relative;z-index:50}
