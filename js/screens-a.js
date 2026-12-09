@@ -171,6 +171,11 @@ function initMap(el, { interactive = true, onPick, onThread, focus, markers = tr
   map.createPane('schem'); map.getPane('schem').style.zIndex = 150;
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles © Esri' }).addTo(map);
   L.control.attribution({ prefix: false, position: 'bottomright' }).addTo(map);
+  // India's official boundary: everything outside is softly dimmed and the border is drawn in the app's green, the same at every zoom.
+  map.createPane('mask'); map.getPane('mask').style.zIndex = 250; map.getPane('mask').style.pointerEvents = 'none';
+  const ringsLL = INDIA_RINGS.map(r => r.map(([x, y]) => [y, x]));
+  L.polygon([[[-85, -180], [-85, 180], [85, 180], [85, -180]]].concat(ringsLL), { pane: 'mask', stroke: false, fillColor: '#f4f6ee', fillOpacity: .6, interactive: false }).addTo(map);
+  L.polygon(ringsLL, { pane: 'mask', color: '#015c54', weight: 1.6, opacity: .9, fill: false, interactive: false, smoothFactor: 1 }).addTo(map);
   // Offline schematic base map: simplified India outline + graticule (no external tiles needed)
   for (let la = 5; la <= 40; la += 5) L.polyline([[la, 60], [la, 105]], { color: '#c9ddd6', weight: 1, dashArray: '2 5', interactive: false, pane: 'schem' }).addTo(map);
   for (let lo = 60; lo <= 105; lo += 5) L.polyline([[0, lo], [40, lo]], { color: '#c9ddd6', weight: 1, dashArray: '2 5', interactive: false, pane: 'schem' }).addTo(map);
