@@ -5,6 +5,10 @@ const KINDS = [['podcasts','Podcasts','podcast'],['webinars','Webinars','monitor
 const KIND_D = { podcasts: 'Listen to conversations on commons', webinars: 'Watch recorded sessions and talks', videos: 'Watch videos on commons', newsfeed: 'Latest news on commons in India', laws: 'Browse laws, acts and policies' };
 const RES_ICON = { podcast:['podcast','#e8f0fa','#2f6fb0'], webinar:['monitor-play','#f1eaf7','#7a4fa3'], literature:['book-open','#f6f3e1','#9a7b1c'], news:['newspaper','#e6f3f1','#01796f'], law:['scale','#f6f3e1','#9a7b1c'] };
 function resRow(x, kind, idx) {
+  if (kind === 'news') {
+    const NS = { 'Mongabay India': ['#e1f1ec', '#015c54', 'leaf'], 'Down To Earth': ['#f6efcb', '#7a6a1e', 'globe'] }, [nb, nc, ni] = NS[x.src] || ['#dde9f7', '#2f6fb0', 'newspaper'];
+    return `<button class="nws" data-go="${x.url ? webUrl(x.url, x.t) : `/res/${kind}/${idx}`}"><div class="nws-top"><span class="nws-src" style="--nb:${nb};--nc:${nc}"><i>${I(ni)}</i>${esc(x.src || 'News')}</span><span class="nws-date">${I('calendar')}${esc(x.date || '')}</span></div><h3>${esc(x.t)}</h3><div class="nws-go">Read article ${I('arrow-up-right')}</div></button>`;
+  }
   const [ic, bg, c] = RES_ICON[kind] || RES_ICON.news;
   return `<button class="rescard" data-go="${x.url ? webUrl(x.url, x.t) : `/res/${kind}/${idx}`}"><div style="flex:1;min-width:0"><h3>${esc(x.t)}</h3><div class="tags">${(x.th || []).slice(0, 3).map(themeTag).join('')}</div>${x.src ? `<div class="rm">${esc([x.date, x.src].filter(Boolean).join(' · '))}</div>` : ''}</div></button>`;
 }
