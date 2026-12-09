@@ -1529,3 +1529,12 @@ button.vthumb{cursor:pointer;position:relative}
 .tpin i{transform:rotate(45deg);display:grid;place-items:center;color:#fff}
 .tpin svg{width:15px;height:15px;stroke-width:2.4}
 @keyframes tpop{from{transform:rotate(-45deg) scale(.3);opacity:0}to{transform:rotate(-45deg) scale(1);opacity:1}}
+
+/* Home: Recent topics as a horizontal, snapping row */
+.tcards.tch{flex-direction:row;gap:12px;overflow-x:auto;padding:2px 16px 14px;margin:0;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:stretch}
+.tcards.tch::-webkit-scrollbar{display:none}
+.tcards.tch .tcardx{flex:0 0 82%;width:82%;scroll-snap-align:start;display:flex;flex-direction:column}
+.tcards.tch .tcardx .tc-f{margin-top:auto}
+.tcards.tch .tcardx h3{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tcards.tch .tcardx .tags{margin-bottom:14px}
+.tcards.tch .tcardx .tc-sn{-webkit-line-clamp:2}

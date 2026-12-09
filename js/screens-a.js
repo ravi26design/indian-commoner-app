@@ -286,8 +286,8 @@ R('/home', () => {
       <button class="qa" data-go="/resources?k=newsfeed"><span class="qi q5">${I('newspaper')}</span>Newsfeed</button>
       <button class="qa" data-go="/resources?k=laws"><span class="qi q4">${I('scale')}</span>Laws</button></div></div>
     <div class="sect"><div class="sect-h"><h2>Recent topics</h2></div>
-      <div class="pad"><div class="tcards">${['santhals', 'khasi', 'revegetation', 'horizon', 'gbbc'].map(id => trow2(THREAD[id])).join('')}</div>
-      <button class="btn btn-outline block" style="margin-top:14px" data-tab="/discuss">Go to forum ${I('arrow-right')}</button></div></div>
+      <div class="tcards tch">${['santhals', 'khasi', 'revegetation', 'horizon', 'gbbc'].map(id => trow2(THREAD[id])).join('')}</div>
+      <div class="pad"><button class="btn btn-outline block" style="margin-top:6px" data-tab="/discuss">Go to forum ${I('arrow-right')}</button></div></div>
     <div class="sect"><div class="sect-h"><h2>Learn about the commons</h2></div><div class="hscroll">
       <button class="infocard" data-go="/about/commons"><div class="ip"><img src="assets/img/ic-panel-what.jpg" alt=""></div><div class="it"><h3>What Are Commons</h3><p>We live in a world today where it has become intuitive to think of property as something owned and controlled by individuals, corporate bodies and governments.</p><span class="go">Read more ${I('arrow-right')}</span></div></button>
       <button class="infocard" data-go="/about/commoner"><div class="ip"><img src="assets/img/ic-panel-who.jpg" alt=""></div><div class="it"><h3>Who Is a Commoner</h3><p>While the significance and impact of common property institutions is most prominent amongst communities living in rural areas…</p><span class="go">Read more ${I('arrow-right')}</span></div></button>
