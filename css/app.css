@@ -1652,3 +1652,6 @@ button.vthumb{cursor:pointer;position:relative}
 .vcard .vfoot .tags{margin:0;min-width:0}
 .vcard .vwatch{display:inline-flex;align-items:center;gap:4px;flex:none;font:800 12.5px var(--serif);color:var(--green-d,#015c54);background:var(--green-soft);border-radius:999px;padding:7px 11px}
 .vcard .vwatch svg{width:14px;height:14px}
+.vcard .vby{display:flex;align-items:center;gap:6px;margin-top:7px;font:700 13px var(--serif);color:var(--muted-2)}
+.vcard .vby svg{width:15px;height:15px;flex:none}
+.vcard .vfoot{margin-top:12px}

@@ -3,7 +3,7 @@
    ========================================================================== */
 const ageDays = w => { const m = /(\d+)\s*(hour|day|week|month|year)/.exec(w || ''); if (!m) return /just/.test(w) ? 0 : 999; return +m[1] * ({ hour:.04, day:1, week:7, month:30, year:365 }[m[2]]); };
 const ytThumb = id => `<div class="vthumb"><img src="${yt(id)}" alt="" loading="lazy" ${imgFail}><span class="play">${I('play')}</span></div>`;
-const vcard = (v, full) => `<button class="vcard ${full ? 'full' : ''}" data-go="${webUrl('https://www.youtube.com/watch?v=' + v.id, v.t)}">${ytThumb(v.id)}<span class="vsrc">${I('youtube')} ${esc(v.src)}</span><div class="vbody"><h3>${esc(v.t)}</h3><div class="vfoot"><div class="tags">${v.th.slice(0, 2).map(themeTag).join('')}</div><span class="vwatch">Watch ${I('arrow-up-right')}</span></div></div></button>`;
+const vcard = (v, full) => `<button class="vcard ${full ? 'full' : ''}" data-go="${webUrl('https://www.youtube.com/watch?v=' + v.id, v.t)}">${ytThumb(v.id)}<span class="vsrc">${I('youtube')} YouTube</span><div class="vbody"><h3>${esc(v.t)}</h3><div class="vby">${I('circle-user-round')} ${esc(v.src)}</div><div class="vfoot"><div class="tags">${v.th.slice(0, 2).map(themeTag).join('')}</div><span class="vwatch">Watch ${I('arrow-up-right')}</span></div></div></button>`;
 
 /* ---------------------------- Splash / onboarding ---------------------------- */
 R('/splash', () => ({
