@@ -194,7 +194,7 @@ function notifs() {
   const when = ['2 h ago', 'Yesterday', '2 days ago', '3 days ago', '4 days ago'];
   const out = ['handpumps', 'overgrazing', 'grove', 'mgnrega', 'tank'].map(id => THREAD[id]).filter(t => S.subs.has(t.th)).map((t, i) => ({ id: 'n-' + t.id, ic: 'message-square', th: t.th, title: 'New discussion in ' + THEME[t.th].short, sub: t.t, when: when[i], go: '/thread/' + t.id }));
   out.push({ id: 'n-fr', ic: 'user-plus', th: 'x', title: 'Wijay started following you', sub: 'You will see each other’s contributions', when: '3 days ago', go: '/member/Wijay' });
-  out.push({ id: 'n-up', ic: 'badge-check', th: 'ok', title: 'A moderator approved your resource', sub: 'Your newsfeed link is now live', when: '1 week ago', go: '/resources?k=newsfeed' });
+  out.push({ id: 'n-up', ic: 'badge-check', th: 'ok', title: 'Your resource was approved', sub: 'Your newsfeed link is now live', when: '1 week ago', go: '/resources?k=newsfeed' });
   return out;
 }
 R('/notifications', (p, q) => {
@@ -212,13 +212,11 @@ ACT['n-menu'] = () => sheet(`<h2>Notifications</h2><div class="list" style="marg
 /* ---------------------------- Account hub ---------------------------- */
 const li = (ic, t, s, go, extra = '') => `<button class="li ${extra}" data-go="${go}"><span class="lic">${I(ic)}</span><span class="lt"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${I('chevron-right', 'chev')}</button>`;
 R('/me', () => {
-  const mod = ['Moderator', 'Admin'].includes(S.role);
   return { html: bar('Account', '') + `<div class="scroll" style="padding-bottom:40px">
     ${S.authed
       ? `<div class="acct-hero">${avMe('lg')}<div class="ah-t"><h2>${ME.name}</h2><span class="ah-mail">${ME.email}</span><span class="rolepill">${roleLabel(S.role)}</span></div></div>`
       : `<div class="acct-hero" style="flex-direction:column;align-items:flex-start;gap:12px"><div><h2>Join the conversation</h2><span>Sign in to post, reply, subscribe to themes and message friends.</span></div><div style="display:flex;gap:10px;width:100%"><button class="btn btn-light" style="flex:1" data-go="/login">Sign in</button><button class="btn" style="flex:1;border:1.5px solid rgba(255,255,255,.55);color:#fff" data-go="/register">Create account</button></div></div>`}
-    ${S.authed ? `<div class="grp-h">My account</div><div class="pad"><div class="list">${li('user', 'My profile', 'Info, following, posts and media', '/profile')}${S.role === 'CRP' ? li('sprout', 'Contribute field knowledge', 'Stories, local knowledge, case studies', '/contribute') : ''}${li('plus-circle', 'Submit a resource', 'Share a link with the community', '/submit')}${li('refresh-cw', 'Offline & sync', S.outbox.filter(o => o.st !== 'done').length + ' waiting to sync', '/offline')}${li('settings', 'Account settings', 'Notifications, privacy, password', '/settings')}</div></div>` : ''}
-    ${mod ? `<div class="grp-h">Moderation</div><div class="pad"><div class="list">${li('flag', 'Reported content', (S.reports || []).filter(x => x.st === 'Pending' || x.st === 'Under review').length + ' reports waiting', '/reports')}</div></div>` : ''}
+    ${S.authed ? `<div class="grp-h">My account</div><div class="pad"><div class="list">${li('user', 'My profile', 'Info, following, posts and media', '/profile')}${li('plus-circle', 'Submit a resource', 'Share a link with the community', '/submit')}${li('refresh-cw', 'Offline & sync', S.outbox.filter(o => o.st !== 'done').length + ' waiting to sync', '/offline')}${li('settings', 'Account settings', 'Notifications, privacy, password', '/settings')}</div></div>` : ''}
     <div class="grp-h">About</div><div class="pad"><div class="list">${li('info', 'About Indian Commoner', 'Purpose, team and information', '/about')}${li('book-open', 'What are commons', '', '/about/commons')}${li('users', 'Who is a commoner', '', '/about/commoner')}${li('target', 'Purpose of the Indian Commoner', '', '/about/purpose')}${li('badge-check', 'IC Team', 'Core, development and advisory', '/team')}${li('clipboard-check', 'Take a test! Are you a commoner?', '', '/quiz')}</div></div>
     <div class="grp-h">App</div><div class="pad"><div class="list"><button class="li" data-act="lang"><span class="lic">${I('languages')}</span><span class="lt"><b>Language</b><small>${S.lang}</small></span>${I('chevron-right', 'chev')}</button>${li('mail', 'Contact us', 'admin@indiancommoner.org', '/contact')}${li('file-text', 'Terms of use', '', '/terms')}${li('lock', 'Privacy policy', '', '/privacy')}</div></div>
     ${S.authed ? `<div class="pad" style="margin-top:20px"><button class="btn btn-outline block" style="color:var(--red);border-color:#f3c9d1" data-act="signout">${I('log-out')} Sign out</button></div>` : ''}
@@ -381,54 +379,6 @@ ACT.chpw = () => sheet(`<h2>Change password</h2><p class="sub">Keep your account
 }));
 
 /* ---------------------------- Admin ---------------------------- */
-R('/reports', (p, q) => {
-  const mod = ['Moderator', 'Admin'].includes(S.role) && S.authed;
-  if (!mod) return { html: bar('Reported content') + `<div class="empty" style="margin-top:50px"><div class="eic">${I('shield-alert')}</div><h3>Moderators only</h3><p>Sign in with the Moderator role to review reported content.</p><button class="btn btn-primary" data-go="/login">Sign in</button></div>` };
-  S.reports = S.reports || []; const f = q.s || 'open', open = x => x.st === 'Pending' || x.st === 'Under review', list = S.reports.filter(x => f === 'open' ? open(x) : !open(x));
-  return { html: bar('Reported content') + `<div class="pad" style="margin-bottom:10px"><div class="seg"><button class="${f === 'open' ? 'on' : ''}" data-act="rep" data-go="/reports?s=open">Open <span class="counter">${S.reports.filter(open).length}</span></button><button class="${f === 'done' ? 'on' : ''}" data-act="rep" data-go="/reports?s=done">Closed <span class="counter">${S.reports.filter(x => !open(x)).length}</span></button></div></div>
-    <div class="scroll"><div class="stack">${list.length ? list.map(x => `<div class="subcard2 rp2"><div class="sh"><span class="tag" style="--tags:#e6f3f1;--tagc:#015c54">${esc(x.ty)}</span><span class="tag" style="--tags:#f6f3e1;--tagc:#6f6620">${esc(x.st)}</span><span class="muted" style="font-size:12px;margin-left:auto">${esc(x.when)}</span></div><h3 style="font-size:15px">${esc(x.t)}</h3><div class="by">Reported by <b>${esc(x.by)}</b></div><div class="why">${I('flag')} ${esc(x.why)}</div>${x.log ? `<div class="note" style="margin-top:10px">${I('history')}<span>${esc(x.log)}</span></div>` : ''}
-      ${open(x) ? `<div class="btnrow"><button class="btn btn-outline sm" data-act="rp-op" data-op="keep" data-id="${x.id}">${I('check')} Keep</button><button class="btn btn-outline sm" data-act="rp-op" data-op="hide" data-id="${x.id}">${I('eye-off')} Hide</button><button class="btn btn-danger sm" data-act="rp-op" data-op="remove" data-id="${x.id}">${I('trash-2')} Remove</button></div>` : ''}</div>`).join('') : `<div class="empty rp-empty"><div class="rp-ill rp-svg"><img src="assets/img/empty-reports.svg" alt=""></div><h3>No reports here</h3><p>Reports made by members appear in this list.</p></div>`}</div></div>` };
-});
-ACT['rp-op'] = el => { const x = (S.reports || []).find(r => r.id === +el.dataset.id); if (!x) return; const op = el.dataset.op; x.st = op === 'keep' ? 'Rejected' : 'Resolved'; x.log = (op === 'keep' ? 'No action taken' : op === 'hide' ? 'Hidden from members' : 'Removed') + ' by ' + ME.name + ' · just now'; save(); render(true); toast('Report ' + x.st.toLowerCase(), 'check'); };
-R('/moderation', (p, q) => {
-  const mod = ['Moderator', 'Admin'].includes(S.role) && S.authed;
-  if (!mod) return { html: bar('Approval') + `<div class="empty" style="margin-top:50px"><div class="eic">${I('shield-alert')}</div><h3>Moderators only</h3><p>Sign in with the Moderator role to review submitted resources.</p><button class="btn btn-primary" data-go="/me">Open prototype controls</button></div>` };
-  const st = q.s || 'pending', pg = q.pg || '', all = S.submissions, n = k => all.filter(x => x.st === k).length;
-  const list = all.filter(x => x.st === st && (!pg || x.page === pg));
-  const MI = { 'Videos': 'circle-play', 'Podcasts': 'podcast', 'Literature': 'book-open', 'Newsfeed': 'newspaper', 'Laws and Regulations': 'scale' };
-  const inSt = all.filter(x => x.st === st), pc = k => k ? inSt.filter(x => x.page === k).length : inSt.length;
-  const hero = { pending: ['inbox', n('pending') + (n('pending') === 1 ? ' submission' : ' submissions'), 'waiting for your review'], approved: ['badge-check', n('approved') + ' approved', 'published for everyone to see'], rejected: ['circle-x', n('rejected') + ' rejected', 'sent back to the submitter'] }[st];
-  const emp = { pending: ['All caught up', 'New submissions from members will show up here for review.'], approved: ['Nothing approved yet', 'Approved submissions are published and listed here.'], rejected: ['Nothing rejected', 'Submissions you reject, with your reason, are kept here.'] }[st];
-  return { html: bar('Approval') + `<div class="pad mq-tabs"><div class="aphero ${st}"><span class="aph-ic">${I(hero[0])}</span><div><b>${hero[1]}</b><span>${hero[2]}</span></div></div><div class="seg">${[['pending', 'Pending'], ['approved', 'Approved'], ['rejected', 'Rejected']].map(([k, l]) => `<button class="${st === k ? 'on' : ''}" data-act="rep" data-go="/moderation?s=${k}${pg ? '&pg=' + encodeURIComponent(pg) : ''}">${l} <span class="counter">${n(k)}</span></button>`).join('')}</div></div>
-    <div class="chips apchips">${['', 'Videos', 'Podcasts', 'Literature', 'Newsfeed', 'Laws and Regulations'].map(k => `<button class="chip ${pg === k ? 'on' : ''}" data-act="rep" data-go="/moderation?s=${st}${k ? '&pg=' + encodeURIComponent(k) : ''}">${k ? I(MI[k]) : ''}${k || 'All modules'}<em>${pc(k)}</em></button>`).join('')}</div>
-    <div class="scroll"><div class="stack">${list.length ? list.map(x => `<div class="subcard2 rp2 mq2"><div class="sh"><span class="tag" style="--tags:#e6f3f1;--tagc:#015c54">${I(MI[x.page] || 'file-text')} ${esc(x.page)}</span><span class="muted" style="font-size:12px;margin-left:auto">${esc(x.ago)}</span></div><h3>${esc(x.t)}</h3><div class="why">${I('link-2')} <span>${esc(x.src)}</span></div><div class="by apby"><i class="apav">${esc((x.by || '?')[0])}</i>Submitted by <b>${esc(x.by)}</b></div>${x.reason ? `<div class="note" style="margin-top:12px">${I('message-square-warning')}<span>${esc(x.reason)}</span></div>` : ''}
-      <div class="btnrow">${x.st === 'pending' ? `<button class="btn btn-primary sm" data-act="mod" data-op="approve" data-id="${x.id}">${I('check')} Approve</button><button class="btn btn-outline sm" data-act="mod" data-op="reject" data-id="${x.id}">${I('x')} Reject</button>` : `<button class="btn btn-outline sm" data-act="mod" data-op="reopen" data-id="${x.id}">${I('rotate-ccw')} Move back to pending</button>`}</div></div>`).join('') : `<div class="empty ap-empty"><div class="ap-ill"><img src="assets/img/ch-5.jpg" alt="" ${imgFail}></div><h3>${pg ? 'No ' + esc(pg) + ' here' : emp[0]}</h3><p>${pg ? 'Nothing in this module for now.' : emp[1]}</p>${pg ? `<button class="btn btn-outline sm" data-act="rep" data-go="/moderation?s=${st}">${I('layout-grid')} Show all modules</button>` : ''}</div>`}</div></div>` };
-});
-ACT.mod = el => {
-  const x = S.submissions.find(s => s.id === +el.dataset.id), op = el.dataset.op; if (!x) return;
-  if (op === 'approve') { x.st = 'approved'; x.reason = ''; save(); render(true); toast('Approved and published', 'check'); }
-  else if (op === 'reopen') { x.st = 'pending'; x.reason = ''; save(); render(true); }
-  else sheet(`<h2>Reject submission</h2><p class="sub">${esc(x.t)}</p><div class="field"><label>Reason for the submitter <span class="opt">(optional)</span></label><div class="inp ta"><textarea placeholder="e.g. Duplicate of an existing resource" id="rj" maxlength="300"></textarea></div></div><div class="acts"><button class="btn btn-danger block" id="rj-go">Confirm reject</button><button class="btn btn-ghost block" data-close>Cancel</button></div>`, s => $('#rj-go', s).onclick = () => { x.st = 'rejected'; x.reason = $('#rj', s).value.trim(); save(); closeSheet(); render(true); toast('Submission rejected', 'x'); });
-};
-
-/* ---------------------------- CRP: contribute field knowledge ---------------------------- */
-R('/contribute', () => {
-  if (!S.authed || !['CRP', 'Moderator', 'Admin'].includes(S.role)) return { html: bar('Contribute') + `<div class="empty" style="margin-top:50px"><div class="eic">${I('sprout')}</div><h3>For Community Resource Persons</h3><p>Sign in with the CRP role to share field experiences, local knowledge and case stories.</p><button class="btn btn-primary" data-go="/login">Sign in</button></div>` };
-  const types = [['sprout', 'Field experience'], ['book-marked', 'Local knowledge'], ['file-text', 'Case story'], ['users', 'Community information']];
-  return { html: bar('Contribute') + `<div class="scroll" style="padding:0 20px 40px"><p class="muted" style="margin:4px 0 14px">Share what you see in the field. Works offline - it will sync when you are connected.</p>
-    <div class="field"><label>What are you sharing?</label><div class="chips" id="ctype" style="flex-wrap:wrap">${types.map(([ic, l], i) => `<button class="chip ${i ? '' : 'on'}" data-v="${l}">${I(ic)} ${l}</button>`).join('')}</div></div>
-    <div class="field"><label>Title</label><div class="inp"><input id="ctt" placeholder="e.g. How our village revived the johad"></div></div>
-    <div class="field"><label>Your story</label><div class="inp ta"><textarea id="ctb" style="min-height:120px" placeholder="Write, or record audio in your own language…"></textarea></div></div>
-    <div class="field"><label>Place</label><div class="inp"><input id="ctp" placeholder="Village, district, state"></div></div>
-    <div class="chips" style="margin-bottom:14px"><button class="chip" data-act="noop">${I('mic')} Record audio</button><button class="chip" data-act="noop">${I('image')} Add photo</button><button class="chip" data-act="noop">${I('video')} Add video</button></div>
-    <button class="btn btn-primary block" id="cgo">${I('send')} Submit</button><button class="btn btn-outline block" style="margin-top:10px" id="coff">${I('cloud-off')} Save for later (offline)</button></div>`,
-    mount(v) {
-      const ty = $('#ctype', v); ty.onclick = e => { const x = e.target.closest('[data-v]'); if (!x) return; $$('.chip', ty).forEach(y => y.classList.toggle('on', y === x)); };
-      const add = (st, msg) => { const t = $('#ctt', v).value.trim(); if (!t) { toast('Add a title first', 'info'); return; } S.outbox = S.outbox || []; S.outbox.unshift({ id: Date.now(), t, k: $('#ctype .on', v).dataset.v, st, when: 'Just now' }); save(); toast(msg, 'check'); go('/offline'); };
-      $('#cgo', v).onclick = () => add('pending', 'Submitted - syncing');
-      $('#coff', v).onclick = () => add('pending', 'Saved on this phone');
-    } };
-});
 R('/submit', () => {
   if (!S.authed) return { html: bar('Submit a resource') + `<div class="empty" style="margin-top:50px"><div class="eic">${I('lock')}</div><h3>Sign in to submit a link</h3><button class="btn btn-primary" data-go="/login">Sign in</button></div>` };
   return { html: bar('Submit a resource') + `<div class="scroll" style="padding:0 20px 30px"><p class="muted" style="margin-bottom:18px">Share a report, video or law on commons. A moderator reviews every submission before it appears.</p>

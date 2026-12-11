@@ -33,12 +33,11 @@ const S = {
   onboarded: false
 };
 const KEY = 'ic-mobile-v2';
-const roleLabel = r => ({ Member: 'Registered User', CRP: 'Community Resource Person', Moderator: 'Moderator', Admin: 'Admin User' })[r] || r;
+const roleLabel = () => 'Registered User';
 function seedMine() { if (S.authed && !S.seededMine) { S.seededMine = 1; S.myThreads = JSON.parse(JSON.stringify(SEED_MINE)).concat(S.myThreads); } }
 function load() {
   if (EMBED) {
     S.authed = QS.get('auth') === '1';
-    if (QS.get('role')) S.role = QS.get('role');
     if (QS.get('lang')) S.lang = QS.get('lang');
     seedMine();
     return;

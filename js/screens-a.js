@@ -84,7 +84,6 @@ R('/login', (p, q) => {
       <button class="btn btn-primary block" id="lg-verify">${I('shield-check')} Verify &amp; sign in</button>
       <p class="hint" style="text-align:center;margin-top:12px">Prototype: any 6 digits will sign you in.</p>
     </div>
-    <div class="protobox"><div class="kicker">${I('flask-conical')} Prototype - sign in as</div><div class="seg" id="rolesw">${['Member', 'CRP', 'Moderator', 'Admin'].map(r => `<button class="${S.role === r ? 'on' : ''}" data-r="${r}">${r}</button>`).join('')}</div><p class="hint">Preview the app as different roles.</p></div>
     <p style="text-align:center;margin-top:22px;color:var(--muted)">New to Indian Commoner? <button class="kicker" style="color:var(--green);font-size:13px;text-transform:none;letter-spacing:0" data-go="/register">Create account</button></p></div>`,
     mount(v) {
       const inp = $('#lg-in', v), isEmail = email;
@@ -96,7 +95,6 @@ R('/login', (p, q) => {
         $('#lg-otp', v).hidden = false; $('#lg-send', v).style.display = 'none'; $('.otp input', v).focus();
       };
       otpWire(v);
-      const rs = $('#rolesw', v); rs.onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; S.role = b.dataset.r; $$('[data-r]', rs).forEach(x => x.classList.toggle('on', x === b)); };
       $('#lg-verify', v).onclick = () => { const b = $$('.otp input', v); if (b.every(x => x.value)) signIn(); else { b.find(x => !x.value).focus(); toast('Enter the 6-digit code', 'info'); } };
     } };
 });
